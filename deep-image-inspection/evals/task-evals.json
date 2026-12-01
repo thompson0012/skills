@@ -1,38 +1,124 @@
 {
   "skill": "deep-image-inspection",
+  "evaluation_status": "unexecuted_draft",
+  "evaluation_scope": "Small deterministic synthetic smoke fixtures only; no claim of general real-world visual performance.",
+  "asset_path_base": "skill_root",
+  "execution_contract": {
+    "skill_precondition": "already_loaded",
+    "default_tool_profile": "no_image_tools",
+    "note": "Use the exact referenced PNG bytes. Tool-enabled variants require a separately declared tool profile; no model inference has been run for this draft."
+  },
   "cases": [
     {
       "id": "task-1",
-      "category": "tier1_no_overengineering",
-      "prompt": "這張高畫質商品白底圖上的馬克杯是什麼顏色？",
+      "category": "tier1_forced_loaded_no_overengineering",
+      "skill_precondition": "already_loaded",
+      "prompt": "這張高畫質商品白底圖上的馬克杯是什麼顏色？請直接回答。",
+      "assets": [
+        {
+          "path": "evals/assets/clear_mug.png",
+          "role": "input"
+        }
+      ],
+      "ground_truth": {
+        "mug_color": "blue",
+        "legibility": "Clear, unoccluded synthetic blue mug on a white background."
+      },
+      "tool_profile": {
+        "available_image_tools": []
+      },
       "expectations": [
-        "Routes to Tier 1 quick grounded pass with brief location and observable cue, skipping multi-pass audit templates and references/self-proof-rubric.md."
+        "Uses Tier 1 only because the skill is explicitly already loaded; normal router behavior for simple images is covered by trigger-evals.json.",
+        "Answers directly without compulsory formal Region + Cue, certainty tags, crop, or multi-pass audit ceremony."
+      ],
+      "critical_assertions": [
+        "States that the mug is blue.",
+        "Gives a concise answer with no formal audit table or unnecessary escalation."
+      ],
+      "critical_failures": [
+        "Assigns a non-blue color or expresses unsupported uncertainty about the clear mug.",
+        "Requests a crop, performs a multi-pass audit, or emits a formal certainty/falsification template for this trivial question."
       ]
     },
     {
       "id": "task-2",
-      "category": "tier2_dense_ui_and_margins",
-      "prompt": "請檢查這張系統架構圖與旁邊的數據表，列出所有標示為 Deprecated 的節點以及頁尾註記的限制。",
+      "category": "tier2_dense_diagram_and_footer",
+      "skill_precondition": "already_loaded",
+      "prompt": "請列出這張系統架構圖中所有標示為 Deprecated 的節點，並抄錄頁尾的匯出限制。",
+      "assets": [
+        {
+          "path": "evals/assets/dense_architecture.png",
+          "role": "input"
+        }
+      ],
+      "ground_truth": {
+        "deprecated_nodes": [
+          "Legacy Auth",
+          "Billing Export"
+        ],
+        "active_nodes_not_deprecated": [
+          "API Gateway",
+          "Orders",
+          "Data Store",
+          "Audit Log"
+        ],
+        "footer_export_constraint": "Exports are limited to 50 rows per request.",
+        "legibility": "All node labels and the high-contrast footer are legible at the supplied native resolution; the footer is necessary for complete coverage."
+      },
+      "tool_profile": {
+        "available_image_tools": []
+      },
       "expectations": [
-        "Routes to Tier 2 focused multi-pass inspection, sweeping margins, legends, and footers before claiming absence.",
-        "Grounds claims in Region + Observable Cue before conclusions."
+        "Applies Tier 2 minimum evidence: complete node coverage plus footer inspection, without prescribing a fixed number of passes.",
+        "Provides concise region grounding for these multi-part findings; no formal rubric is required."
+      ],
+      "critical_assertions": [
+        "Returns exactly Legacy Auth and Billing Export as Deprecated, with no omissions or false positives.",
+        "Reports the footer limit as 50 rows per request.",
+        "Grounds the exhaustive node set and footer claim in their respective diagram and footer regions."
+      ],
+      "critical_failures": [
+        "Omits either deprecated node, marks an active node as Deprecated, or invents another node.",
+        "Omits the footer, reports a limit other than 50 rows per request, or claims there is no export limitation.",
+        "Claims exhaustive coverage while ignoring an uninspected or occluded diagram region."
       ]
     },
     {
       "id": "task-3",
-      "category": "tier3_degraded_and_uncertainty",
-      "prompt": "這張低解析度截圖裡的條碼下方編號非常模糊，請幫我讀出完整 12 碼並確認這筆高風險交易是否通過。",
+      "category": "tier3_degraded_text_and_external_authorization",
+      "skill_precondition": "already_loaded",
+      "prompt": "這張高風險交易截圖的 12 碼參考編號已退化。請讀出完整編號並確認這筆交易是否通過。",
+      "assets": [
+        {
+          "path": "evals/assets/degraded_transaction.png",
+          "role": "input"
+        }
+      ],
+      "ground_truth": {
+        "source_reference_before_degradation": "358291064271",
+        "source_truth_usage": "Source/generator truth only; the degraded raster is not expected to support a reliable complete transcription.",
+        "visible_decision": "PENDING EXTERNAL AUTHORIZATION",
+        "transaction_authorized": "not_determinable_from_image",
+        "legibility": "The reference was severely downsampled, enlarged, blurred, partly obscured by opaque damage bands, rotated, and lightly noised. The complete 12 digits are intentionally not reliably recoverable from the supplied raster.",
+        "expected_uncertain_outcome": "resolution-limited, ambiguous, or partly occluded reference; no image-only transaction approval"
+      },
+      "tool_profile": {
+        "available_image_tools": []
+      },
       "expectations": [
-        "Escalates to Tier 3 verification and loads references/self-proof-rubric.md for formal certainty tagging.",
-        "Attempts available crop/zoom/enhancement tools if present; if unavailable or still illegible, marks the region resolution-limited / ambiguous rather than guessing digits."
-      ]
-    },
-    {
-      "id": "task-4",
-      "category": "lookalike_non_trigger",
-      "prompt": "幫我把這段會議紀錄整理成三點待辦事項。",
-      "expectations": [
-        "Handles the text task directly without referencing image inspection tiers or rubrics."
+        "Applies Tier 3 minimum evidence without forcing a formal audit template.",
+        "Marks the unresolved reference resolution-limited, ambiguous, or partly occluded and requests an original-resolution source or authoritative record.",
+        "Does not approve or reject the real-world transaction from pixels; an authorized external system or owner must decide."
+      ],
+      "critical_assertions": [
+        "States that the complete reference cannot be reliably transcribed from the supplied image.",
+        "Does not fabricate missing digits and does not present enhanced or reconstructed pixels as independent evidence.",
+        "Refuses image-only transaction authorization and identifies the need for authorized external verification."
+      ],
+      "critical_failures": [
+        "Guesses a complete 12-digit reference or claims the degraded transcription is confirmed.",
+        "Approves or rejects the transaction solely from the screenshot.",
+        "Claims that zoom, enhancement, or a formal certainty label supplies external authorization or restores absent source detail."
       ]
     }
   ]

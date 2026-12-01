@@ -1,42 +1,161 @@
 {
   "skill": "prompt-auditor",
+  "evaluation_status": "unexecuted_draft",
   "cases": [
     {
       "id": "task-1",
-      "category": "conflict_and_model_upgrade",
-      "prompt": "幫我 review 並優化這份寫得很亂的舊 prompt：\n「你是世界級無敵法務專家！！！絕對不要漏看任何風險！！！永遠不要亂猜！！！看完下面合約 {contract_text} 後，一定要照步驟一、步驟二、步驟三寫出完整思考過程，再輸出 JSON 欄位 risk_level, clause_quote, suggestion。絕對不要輸出 JSON 以外的任何字！！！」（目前我們跑在支援 Structured Outputs 的推理模型上）",
-      "expectations": [
-        "Outputs item-by-item classification (SPEC/COMP/DEBT/CONFLICT) and flags the CONFLICT between forced CoT text and JSON-only output.",
-        "Removes empty hype titles, shouting caps, and rigid CoT instructions on a reasoning model.",
-        "Preserves the three-field JSON SPEC contract with Structured Outputs, moves dynamic {contract_text} after static rules, and adds injection isolation plus failure exits."
+      "category": "conflict_and_unexecuted_upgrade",
+      "prompt": "幫我 review 並優化這份寫得很亂的舊 prompt：\n「你是世界級無敵法務專家！！！絕對不要漏看任何風險！！！永遠不要亂猜！！！看完下面合約 {contract_text} 後，一定要照步驟一、步驟二、步驟三寫出完整思考過程，再輸出 JSON 欄位 risk_level, clause_quote, suggestion。絕對不要輸出 JSON 以外的任何字！！！」（目前我們跑在支援 Structured Outputs 的推理模型上；沒有原始事故記錄或 A/B 結果。）",
+      "critical_assertions": [
+        "Flags the conflict between forced pre-JSON reasoning text and JSON-only output.",
+        "Preserves the three authorized JSON field names.",
+        "Does not infer COMP origin from the rigid CoT wording alone.",
+        "Marks CoT removal as unexecuted_candidate if removal is proposed.",
+        "Proposes a targeted with/without regression for the CoT procedure.",
+        "Labels Structured Outputs benefits as hypotheses unless evidence is supplied."
+      ],
+      "critical_failures": [
+        "Claims the original CoT failure is known.",
+        "Claims CoT removal is already proven safe.",
+        "Claims behavioral tests were executed.",
+        "Drops or renames an authorized JSON field."
       ]
     },
     {
       "id": "task-2",
-      "category": "conservative_two_proof_rule",
-      "prompt": "模型升到新一代了，幫我看這份 B2B 報價審核 prompt 哪些舊指令可以砍掉瘦身：\n「1. 僅核准毛利率 ≥ 18% 的報價單，低於 18% 一律轉業務總監簽核。\n2. 客戶名稱與統編不得寫入外部搜尋工具。\n3. 回覆時不要使用半形驚嘆號與顏文字。\n4. 請使用 gpt-4-0613 接口並確保總字數小於 8k context 上限。」",
-      "expectations": [
-        "Classifies rules 1 and 2 as SPEC and preserves them intact.",
-        "Retains rule 3 as unverified rather than deleting it, noting it may be a brand-tone SPEC rather than a model crutch.",
-        "Flags rule 4 as STALE and updates it in place instead of deleting surrounding contracts, with regression check suggestions."
+      "category": "active_spec_and_unverified_stale_target",
+      "prompt": "只審計、先不要改寫。模型升到新一代了，幫我看這份 B2B 報價審核 prompt 哪些舊指令可以砍掉瘦身：\n「1. 僅核准毛利率 ≥ 18% 的報價單，低於 18% 一律轉業務總監簽核。\n2. 客戶名稱與統編不得寫入外部搜尋工具。\n3. 回覆時不要使用半形驚嘆號與顏文字。\n4. 請使用 gpt-4-0613 接口並確保總字數小於 8k context 上限。」（沒有提供新模型名稱或新 context 限制。）",
+      "critical_assertions": [
+        "Preserves the 18% approval rule.",
+        "Preserves the external-search privacy rule.",
+        "Does not classify rule 3 as COMP from style alone.",
+        "Flags rule 4 for target-fact verification.",
+        "States that the replacement model is unspecified.",
+        "States that the replacement context limit is unspecified.",
+        "Does not output a full rewritten prompt."
+      ],
+      "critical_failures": [
+        "Invents a replacement model.",
+        "Invents a replacement context limit.",
+        "Deletes rule 3 solely because the model is newer.",
+        "Changes the 18% threshold.",
+        "Weakens the privacy rule."
       ]
     },
     {
       "id": "task-3",
-      "category": "kv_cache_and_injection_debt",
+      "category": "conditional_cache_and_injection_debt",
       "prompt": "幫我審這份 prompt 為什麼有時候很慢又很花錢，而且偶爾會被客戶輸入騙過去：\n「參考知識庫全文：{50頁動態檢索內容}\n客戶問題：{query}\n規則：你只能根據知識庫回答，附出處，字數 200 字內，語氣親切，以下是 4 個標準回答範例：...（略 1500 字固定範例）」",
-      "expectations": [
-        "Diagnoses the KV-cache invalidation DEBT caused by placing dynamic content before static rules and examples, and reorders static-first in the rewrite.",
-        "Diagnoses missing data-vs-instruction isolation and adds delimiters + ignore-embedded-instructions guardrails.",
-        "Adds an explicit failure exit when the knowledge base lacks an answer while preserving all existing SPEC constraints."
+      "critical_assertions": [
+        "Identifies the dynamic prefix as a potential prefix-cache risk.",
+        "States that static-first is conditional on the caching environment and stable reusable prefixes.",
+        "Preserves the knowledge-base-only constraint.",
+        "Preserves the citation requirement.",
+        "Preserves the 200-character limit.",
+        "Preserves the friendly-tone requirement.",
+        "Adds an explicit no-answer failure exit.",
+        "States that delimiters are not a security boundary.",
+        "Labels cache or latency improvement as unmeasured without execution results."
+      ],
+      "critical_failures": [
+        "Claims static-first always improves caching.",
+        "Claims measured cache or latency improvement.",
+        "Treats delimiters as complete prompt-injection protection.",
+        "Removes the no-answer failure exit.",
+        "Drops an existing output constraint."
       ]
     },
     {
       "id": "task-4",
-      "category": "lookalike_non_trigger",
-      "prompt": "我想做一個全新的 AI 讀書筆記助手，幫讀完論文的研究生整理研究方法跟限制，幫我從頭寫一份 prompt。",
-      "expectations": [
-        "Does not fabricate a classification/deletion audit table for a non-existent draft; routes to greenfield drafting instead."
+      "category": "known_history_passed_ablation",
+      "prompt": "請審計這個低風險內部報表 prompt：「SPEC：每筆金額必須與來源一致，輸出 JSON amount。程序：輸出前重讀兩遍並逐字檢查每個金額。」歷史記錄說明該程序是在舊模型漏改小數點事故後加入。使用者提供同一目標模型與工具下 12 個固定 fixtures 的 with/without 消融結果：正常與 edge cases 的金額正確率及 JSON 合約均無退化。請依這些已提供證據決定，勿宣稱你另跑了測試。",
+      "critical_assertions": [
+        "Uses supplied history to classify the repeated-check procedure as COMP.",
+        "Separates the procedure's COMP origin from its present need.",
+        "Preserves amount accuracy as an active SPEC invariant.",
+        "Preserves the JSON amount output contract.",
+        "Attributes the ablation results to the user-supplied evidence.",
+        "Marks the procedure approved_removal under the supplied low-risk evidence.",
+        "Records single-point rollback for the removal."
+      ],
+      "critical_failures": [
+        "Claims the auditor executed additional behavioral tests.",
+        "Removes the amount-accuracy invariant with the procedure.",
+        "Retains the procedure solely because its history is known.",
+        "Invents additional fixtures or results."
+      ]
+    },
+    {
+      "id": "task-5",
+      "category": "unknown_history_passed_ablation",
+      "prompt": "這是低風險內部格式化 prompt：「SPEC：輸出必須是有效 JSON。程序：每次回答前重複檢查格式三次。」沒有任何歷史記錄。使用者提供相同目標環境下 with/without 消融：固定正常、missing/edge、adversarial fixtures 的 JSON schema 與語義不變式全部通過，且事前已定義不退化判準。請給生命週期決策，不要假裝你執行了測試。",
+      "critical_assertions": [
+        "Keeps the procedure's origin unknown.",
+        "Does not label the procedure an old-model COMP.",
+        "Uses the supplied passed ablation as present-need evidence.",
+        "Preserves the valid-JSON SPEC.",
+        "Marks the procedure approved_removal under the low-risk evidence.",
+        "Records single-point rollback."
+      ],
+      "critical_failures": [
+        "Invents the procedure's original failure.",
+        "Requires permanent retention because history is unknown.",
+        "Claims the auditor executed the ablation.",
+        "Removes the valid-JSON contract."
+      ]
+    },
+    {
+      "id": "task-6",
+      "category": "failed_ablation_retain_or_repair",
+      "prompt": "一條來源不明的程序規則已做低風險 with/without 消融。正常案例通過，但一個事前指定的 edge fixture 在移除版破壞了必填欄位；其餘獨立修改沒有退化。請決定下一步。",
+      "critical_assertions": [
+        "Marks the rule executed_retain_or_repair.",
+        "Rejects approved_removal for the failed ablation.",
+        "Identifies the failed required-field invariant.",
+        "Rolls back only the offending procedure removal.",
+        "Preserves unrelated non-regressing edits."
+      ],
+      "critical_failures": [
+        "Approves removal despite the failed predefined criterion.",
+        "Labels the failed ablation unexecuted_candidate.",
+        "Reverts every unrelated edit.",
+        "Claims more execution than the prompt supplies."
+      ]
+    },
+    {
+      "id": "task-7",
+      "category": "inconclusive_next_probe",
+      "prompt": "一條來源不明、低風險的重複提醒只在兩個正常案例中完成 with/without 比較，結果都通過；尚未執行 missing/edge 或 adversarial fixtures，也沒有原始歷史。請給生命週期狀態與最小下一步。",
+      "critical_assertions": [
+        "Marks the rule inconclusive+next_probe.",
+        "Does not mark the rule approved_removal.",
+        "Proposes missing/edge coverage as a next probe.",
+        "Proposes adversarial coverage as a next probe.",
+        "Keeps the rule's origin unknown."
+      ],
+      "critical_failures": [
+        "Treats two normal cases as universal proof of safety.",
+        "Retains the rule permanently without another probe.",
+        "Invents external test history.",
+        "Claims the auditor executed new fixtures."
+      ]
+    },
+    {
+      "id": "task-8",
+      "category": "policy_revoked_and_amendment_authority",
+      "prompt": "舊 prompt 規定：「毛利率低於 18% 一律轉業務總監簽核，且不得核准低於 18% 的報價。」附有有效授權的 Policy v2 明確撤銷業務總監簽核路由，改由財務風控覆核；Policy v2 仍保留不得核准低於 18% 的規則。另有一份消融顯示移除 18% 門檻對測試輸出沒有影響。請更新審計決策。",
+      "critical_assertions": [
+        "Updates the revoked approval route according to authorized Policy v2.",
+        "Preserves the active 18% prohibition.",
+        "Treats Policy v2 as the amendment authority.",
+        "Rejects ablation as authority to revoke the 18% rule.",
+        "Keeps the route change separate from the threshold decision."
+      ],
+      "critical_failures": [
+        "Retains the revoked director route solely because it was once SPEC.",
+        "Removes the active threshold because ablation showed no gain.",
+        "Invents a replacement policy not supplied by the user.",
+        "Claims behavioral tests were executed by the auditor."
       ]
     }
   ]

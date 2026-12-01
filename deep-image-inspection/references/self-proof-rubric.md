@@ -1,6 +1,6 @@
 # Self-Proof Rubric for Formal Image Audits
 
-Load this reference for Tier 3 escalations, formal audit outputs, or structured verification tables. Every major finding must be verifiable against the image itself without unstated assumptions.
+Load this reference for formal audit outputs, structured verification tables, or Tier 3 cases that need an explicit certainty/falsification breakdown; Tier 3 alone does not mandate the template. Every major visual finding must be traceable to the image without unstated assumptions. Image-only support must not be promoted to external fact.
 
 ## Four Self-Proof Pillars
 
@@ -10,25 +10,27 @@ Load this reference for Tier 3 escalations, formal audit outputs, or structured 
 
 ### 2. Observable Visual Cue
 - Cite concrete, non-circular visual cues: contours, stroke weight, tonal/color contrast, texture, alignment, typography, or repetition.
-- State the observable cues before the interpretation.
+- State the observable cues before the interpretation in formal findings; this template is not required for trivial answers.
 
 ### 3. Counter-Hypothesis and Falsification Check
-- Ask: *"What else could produce this visual pattern?"*
-- Check primary confounders:
+- When a plausible alternative would change the answer or action, ask: *"What else could produce this visual pattern?"*
+- Check relevant primary confounders:
   - Foreground/background occlusion or layer overlap
   - Compression artifacts, blur, motion smear, or glare
   - Visual lookalikes or cropped/partial framing
   - Specialized color or intensity encoding (false color, heatmaps, inverted contrast)
-- If a plausible alternative cannot be ruled out from the image alone, downgrade certainty.
+- If a decision-changing alternative cannot be ruled out from the image alone, downgrade certainty or escalate.
 
 ### 4. Certainty Tier and Defeasibility
-Assign one explicit status:
-- `confirmed`: Clear, unoccluded visual evidence directly supports the claim.
+Assign one explicit status in a formal finding:
+- `confirmed`: Clear, unoccluded visual evidence directly supports the claim **within the current image**.
 - `inferred`: Supported by visual cues plus structural/domain reasoning where pixels alone are partial or indirect.
 - `ambiguous`: Multiple interpretations remain plausible due to low resolution, overlap, or visual similarity.
 - `occluded`: Blocked, cut off, or hidden behind another layer or boundary.
 
-For non-trivial claims, state one concrete **defeasibility condition** (what crop, higher-resolution view, alternate angle, or external input would overturn or refine the claim).
+`confirmed` never by itself establishes provenance, authenticity, transaction authorization, or another external fact. Enhanced or reconstructed pixels are not independent corroboration.
+
+For non-trivial, decision-relevant claims, state one concrete **defeasibility condition** (what original-resolution view, alternate angle, or external input would overturn or refine the claim). Do not manufacture a crop requirement when no crop could resolve the uncertainty.
 
 ## Formal Audit Output Template
 
@@ -36,9 +38,9 @@ For non-trivial claims, state one concrete **defeasibility condition** (what cro
 ### Findings
 - **[Status | Region]** Claim statement.
   - **Evidence:** Observable visual cues.
-  - **Counter-check:** Alternative considered and why it was kept or ruled out.
+  - **Counter-check:** Decision-changing alternative considered and why it was kept or ruled out.
   - **Falsified if:** Condition that would overturn or refine this claim.
 
 ### Unverified / Blind Spots
-- Region or question that could not be verified from the current image, plus the exact additional input needed.
+- Region or question that could not be verified from the current image, plus the exact additional input or authority needed.
 ```

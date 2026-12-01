@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/clear_mug.png",
+      "sha256": "cfe67b30663d9d9888d50778b72a55ba8a6520da8c325cf5dcff61d73158f9b9",
+      "size": [
+        640,
+        420
+      ]
+    },
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/dense_architecture.png",
+      "sha256": "213fbc1e35842ab458842bca1c7903860a0b2393f64068aba4b709cc14f50ef4",
+      "size": [
+        1100,
+        700
+      ]
+    },
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/degraded_transaction.png",
+      "sha256": "966b336edcdc070e53195c3ea1666703ba98f3c7cf51e8c0ff2fb63915b19a12",
+      "size": [
+        1000,
+        560
+      ]
+    }
+  ],
+  "generator": "evals/generate_assets.py",
+  "schema_version": 1,
+  "synthetic_only": true,
+  "verification_scope": "File bytes and readability only; no model inference or performance claim."
+}

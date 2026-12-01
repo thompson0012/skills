@@ -1,27 +1,33 @@
 ---
 name: prompt-auditor
-description: Audits, diagnoses, compresses, refactors, and model-upgrades existing prompts, system prompts, skills, and human-AI SOPs while protecting business contracts. Use when the user pastes an existing prompt, skill, or SOP to review, remove anti-patterns, fix prompt-injection or cache bugs, or decide what to keep, update, or drop after changing models, tools, data sources, or policies. Do NOT use when the user has no existing draft and wants a new prompt or sub-agent brief written from scratch (use prompt-translator), or when asking to directly execute a project task.
+description: Audits, diagnoses, compresses, refactors, and model-upgrades rule-level semantics of existing prompts, system prompts, SKILL content, and human-AI SOPs while protecting authorized contracts. Use when reviewing an existing artifact, removing anti-patterns, diagnosing injection or cache risks, or deciding what to keep after models, tools, data sources, or policies change. Do NOT use for greenfield prompts or briefs (use prompt-translator), full L1/L2/L3 or trigger/eval/scripts topology redesign (use skill-architect), or direct project execution.
 ---
 
 # prompt-auditor
 
 ## Core Principles
 
-1. **Quality Axis vs. Survival Axis**: A well-written rule may be redundant on a newer model (removable on the survival axis), while a poorly phrased rule may encode an irreplaceable business contract (must be preserved on the survival axis, refining wording only).
-2. **Default Conservative (Keep Unless Proven Removable)**: Unlike greenfield drafting, auditing existing artifacts defaults to **retaining** unclear rules as `unverified` rather than deleting them on assumptions about newer models or neatness.
-3. **Classify Before Cutting**: Tag segments before editing (`SPEC`, `COMP`, `STALE`, `DEBT`, `DUP`, `CONFLICT`) so every removal, edit, or keep decision is auditable and reversible.
+1. **Authorized Contracts Survive Capability Changes**: Active `SPEC` comes from valid authority, policy, or business contracts. Model strength and no-gain ablations do not revoke it; experiments may support an amendment request but cannot grant amendment authority.
+2. **Unknown Is Not Guilty—or Permanent**: Unknown provenance is neither proof of `COMP` nor a reason for permanent retention. Static review can expose contradictions, missing pieces, and risks; it cannot by itself prove net harm or that no external tests ever existed.
+3. **Origin ≠ Present Need**: Record why a rule was added separately from whether it earns its place now. Use primary/secondary tags and extract active invariants before changing the surrounding procedure.
+4. **Default Reversible**: Do not delete on model assumptions or neatness. Convert uncertain changes into explicit lifecycle decisions with non-regression criteria, evidence status, and single-point rollback.
 
 ## Audit Workflow
 
-1. **Identify Mode & Risk Stance**:
-   - **Quality Refactor (Assumptions unchanged)**: Fix structural debt (`DEBT`), duplication (`DUP`), and counterproductive patches (`COMP`) while preserving `SPEC` semantics.
-   - **Upgrade / Assumption-Shift Audit (Model, tool, data source, or policy changed)**: Re-evaluate `COMP` necessity, update `STALE` facts/versions/limits, and isolate pre-existing `DEBT` rather than disguising it as upgrade gains.
-   - Inspect workspace context/tests/history when available. If risk or change vector is unspecified, default to conservative (keep uncertain items) and state the assumption on the first turn; only ask first if no target draft was provided.
-2. **Tag & Apply Two-Proof Rule for `COMP` Removal**:
-   - `SPEC`: Business/domain rules, policies, permissions, output contracts, and priority order—keep and preserve meaning.
-   - `COMP`: Workarounds for old model limits or emotional/repetitive pressure. Delete a `COMP` only when you can state both (a) the **specific failure it originally addressed** and (b) **why the new setup no longer needs it**; otherwise keep and mark `unverified`.
-   - `STALE`: Outdated model names, limits, APIs, dates, or rates—update in place rather than deleting surrounding contracts.
-   - `DEBT`: Missing failure exits, unisolated external inputs, cache-breaking dynamic prefixes, or deterministic tasks left to prose—remediate structurally.
-   - `DUP`: Redundant repetitions—consolidate into a single authoritative place.
-   - `CONFLICT`: Contradictory rules without precedence—surface explicitly rather than silently picking a side.
-3. **Safe Rewrite & Verification**: Preserve all `SPEC` contracts and safety/compliance rules, apply structural fixes, and provide a concise audit summary, per-item classification, refactored draft, key diffs, and targeted regression checks (including failure/edge/injection cases and any removed `COMP` scenario). Load `references/audit-rubric.md` for edge-case classification traps, human-AI SOP auditing, and baseline-free comparison/rollback rules.
+1. **Identify Mode, Risk & One Primary**:
+   - **Quality Refactor**: Fix `DEBT`, `DUP`, and counterproductive procedures while preserving active `SPEC`.
+   - **Upgrade / Assumption Shift**: Recheck present need, verify `STALE` facts, isolate pre-existing `DEBT`, and assess capability opportunities. Any claimed capability, reliability, cost, or autonomy gain requires evidence; otherwise label it a hypothesis.
+   - This skill owns rule-level semantic audits of existing artifacts. `skill-architect` owns full L1/L2/L3, trigger/eval/scripts topology, and cross-skill architecture. For mixed requests, choose one primary from the main deliverable and consult the other without double-hijacking.
+   - Inspect available authority, workspace context, tests, and history. State assumptions and proceed with a bounded audit when facts are missing; never invent target models, limits, or results.
+2. **Tag & Extract Invariants**:
+   - `SPEC`: Currently authorized business/domain rules, policies, permissions, output contracts, and priority order. If policy is revoked, update only from the authorized replacement; preserve unaffected contracts.
+   - `COMP`: A workaround with evidence of its compensatory origin. Fixed numbers, repetition, style, or old wording alone do not prove `COMP`; unresolved procedures remain `HYPOTHESIS` or optional `DEFAULT`.
+   - `STALE`: Verified outdated names, limits, APIs, dates, rates, roles, or revoked policies. Update only from supplied or verified target facts.
+   - `DEBT`: Missing failure exits, weak trust boundaries, conditional cache-hostile ordering, or deterministic work left to prose. `DUP`: redundant repetition. `CONFLICT`: unresolved contradictions—surface rather than silently choosing.
+   - Assign `primary_tag` plus optional `secondary_tags`; separate active invariants from procedures before editing either.
+3. **Apply the Reversible Lifecycle**:
+   - `unexecuted_candidate`: A proposed change with no behavioral execution yet; do not call it safely removable.
+   - `inconclusive+next_probe`: Evidence is insufficient or mixed; name the smallest discriminating next probe and review trigger.
+   - `executed_retain_or_repair`: Executed evidence supports retention or repair, including a failed ablation; roll back only the offending edit.
+   - `approved_removal`: Predefined non-regression checks passed and required authority was obtained. Unknown history may use same-environment with/without ablation plus edge/adversarial regression; high-risk or irreversible removal always requires the valid owner/safety gate.
+4. **Rewrite & Report Proportionately**: Preserve active `SPEC` and safety/compliance rules. Audit-only requests do not automatically receive a full rewrite; scale classification, evidence, diff, and proposed checks to the request. Distinguish supplied evidence, executed checks, and unexecuted proposals. Load `references/audit-rubric.md` for the evidence protocol, classification traps, cache/injection caveats, SOPs, and rollback details.

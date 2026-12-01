@@ -1,5 +1,6 @@
 {
   "skill": "knowledge-navigator",
+  "evaluation_status": "unexecuted_draft",
   "cases": [
     {
       "id": "trig-1",
@@ -36,7 +37,7 @@
       "prompt": "這段 React useEffect 造成無限重渲染了，幫我直接修好這個 bug。",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "Direct code debugging is explicitly excluded."
+      "rationale": "Direct code debugging without a learning request is explicitly excluded."
     },
     {
       "id": "trig-6",
@@ -45,6 +46,13 @@
       "expected_trigger": false,
       "expected_route": "prompt-translator",
       "rationale": "Drafting a prompt template belongs to prompt-translator, not knowledge-navigator."
+    },
+    {
+      "id": "trig-7",
+      "type": "mixed_execution_and_learning",
+      "prompt": "這段 React useEffect 造成無限重渲染，請直接修好，也教我依賴陣列為什麼會造成這個循環。",
+      "expected_trigger": true,
+      "rationale": "The debugging request also contains an explicit structured-learning intent; the learning portion may use knowledge-navigator."
     }
   ]
 }

@@ -1,5 +1,6 @@
 {
   "skill": "prompt-auditor",
+  "evaluation_status": "unexecuted_draft",
   "cases": [
     {
       "id": "trig-1",

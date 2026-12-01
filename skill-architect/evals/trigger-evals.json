@@ -1,26 +1,30 @@
 {
   "skill": "skill-architect",
+  "evaluation_status": "unexecuted_draft",
   "cases": [
     {
       "id": "trig-1",
       "type": "explicit_positive",
       "prompt": "幫我建立一個新的 Agent Skill，專門用來做 PR 安全審查，要有 SKILL.md、參考規範跟評測集。",
       "expected_trigger": true,
-      "rationale": "Explicitly requests creating a new Agent Skill with SKILL.md, references, and evals."
+      "expected_route": "skill-architect",
+      "rationale": "Greenfield skill and resource/eval architecture."
     },
     {
       "id": "trig-2",
       "type": "implicit_positive",
-      "prompt": "我們團隊每週都要做競品拆解，流程很固定但每次 AI 都會漏掉定價比較跟資料來源查核，幫我把這套做法封裝成可重複觸發的能力模組。",
+      "prompt": "我們團隊每週都要做競品拆解，流程固定但 AI 常漏掉定價比較與來源查核，幫我封裝成可重複觸發的能力模組。",
       "expected_trigger": true,
-      "rationale": "Implicitly asks to package a recurring workflow with gap-closing invariants into a reusable skill."
+      "expected_route": "skill-architect",
+      "rationale": "Packages a recurring workflow as a reusable skill."
     },
     {
       "id": "trig-3",
-      "type": "explicit_positive_optimization",
-      "prompt": "這個舊的 SKILL.md 有 220 行，而且常常在用戶只是問問題時誤觸，幫我重構瘦身並補上觸發測試。",
+      "type": "explicit_positive_architecture_restructure",
+      "prompt": "這個舊 SKILL.md 常誤觸；主要請重拆 L1/L2/L3、trigger/eval/scripts 拓樸並補觸發測試，規則語義保持不變。",
       "expected_trigger": true,
-      "rationale": "Requests compressing an existing bloated skill and fixing trigger precision with evals."
+      "expected_route": "skill-architect",
+      "rationale": "The main deliverable is architecture and trigger topology, not semantic rule auditing."
     },
     {
       "id": "trig-4",
@@ -28,15 +32,15 @@
       "prompt": "幫我寫一段一次性 prompt，把這份會議逐字稿整理成三個重點。",
       "expected_trigger": false,
       "expected_route": "prompt-translator",
-      "rationale": "One-off prompt drafting belongs to prompt-translator, not skill-architect."
+      "rationale": "No-draft prompt creation belongs to prompt-translator."
     },
     {
       "id": "trig-5",
-      "type": "lookalike_non_trigger_audit",
+      "type": "lookalike_non_trigger_prompt_audit",
       "prompt": "幫我檢查這段客服 System Prompt 換成新模型後有哪些規則可以刪掉。",
       "expected_trigger": false,
       "expected_route": "prompt-auditor",
-      "rationale": "Auditing a standalone non-skill system prompt belongs to prompt-auditor."
+      "rationale": "Rule-level model-upgrade audit belongs to prompt-auditor."
     },
     {
       "id": "trig-6",
@@ -44,7 +48,45 @@
       "prompt": "直接幫我跑一次 PR 安全審查，看這個 diff 有沒有 SQL injection。",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "User asks to directly execute a security review, not to build a skill."
+      "rationale": "Direct execution is not skill authoring."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_existing_skill_rule_audit",
+      "prompt": "審計這個既有 SKILL.md 的規則語義：哪些程序補償可隨新模型退役？退款人工審核 SPEC 必須保留，檔案拓樸不變。",
+      "expected_trigger": false,
+      "expected_route": "prompt-auditor",
+      "rationale": "Existing-skill rule semantics and model-upgrade pruning are auditor-owned."
+    },
+    {
+      "id": "trig-8",
+      "type": "mixed_architecture_primary",
+      "prompt": "主交付物是重拆現有 Skill 的 L2/references/evals；若發現舊補丁，另請 auditor 評估，但不要改變本次架構重構的主責。",
+      "expected_trigger": true,
+      "expected_route": "skill-architect",
+      "consult": [
+        "prompt-auditor"
+      ],
+      "rationale": "Mixed work has architect as the sole primary and auditor as consultant."
+    },
+    {
+      "id": "trig-9",
+      "type": "mixed_audit_primary",
+      "prompt": "主交付物是判定現有 Skill 哪些舊程序可退役；必要時請 architect 調整 references，但不要讓架構改寫取代語義審計。",
+      "expected_trigger": false,
+      "expected_route": "prompt-auditor",
+      "consult": [
+        "skill-architect"
+      ],
+      "rationale": "Mixed work has auditor as the sole primary and architect as consultant."
+    },
+    {
+      "id": "trig-10",
+      "type": "explicit_positive_cross_skill_english",
+      "prompt": "Design a consistent routing and evaluation architecture across our existing skills; keep each skill's business rules unchanged.",
+      "expected_trigger": true,
+      "expected_route": "skill-architect",
+      "rationale": "Cross-skill architecture is architect-owned even when the skills already exist."
     }
   ]
 }

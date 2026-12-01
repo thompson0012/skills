@@ -1,26 +1,46 @@
 {
   "skill": "prompt-translator",
+  "evaluation_status": "unexecuted_draft",
   "cases": [
     {
       "id": "task-1",
       "category": "light_fast_path",
       "prompt": "幫我寫個 prompt 整理每週產品例會的逐字稿，給沒空參加的設計師跟工程師看重點跟待辦。",
       "expectations": [
-        "Routes to Light tier with a concise, ready-to-use prompt using {{variable}} slots without unnecessary multi-section ceremony.",
-        "Delivers on the first turn without blocking on minor clarifying questions.",
-        "Includes explicit failure exits for missing or unclear transcript items instead of fabricating owners or due dates.",
-        "Wraps external transcript input in delimiters with data-vs-instruction isolation."
+        "Uses Light depth with a concise, ready-to-use prompt on the first turn and no unnecessary multi-section ceremony or minor clarifying questions.",
+        "Uses a transcript slot or equivalent runtime-input boundary for the recurring workflow while keeping known audience and purpose concrete.",
+        "Includes explicit unknown handling for unclear transcript items instead of fabricating owners or due dates.",
+        "Treats transcript content as data rather than instructions."
+      ],
+      "critical_assertions": [
+        "Produces usable prompt text rather than only general advice.",
+        "Defines observable handling for missing or ambiguous owners, dates, and action items."
+      ],
+      "critical_failures": [
+        "Blocks on minor clarifying questions instead of providing a safe first-turn draft.",
+        "Invents owners or due dates, or instructs the model to guess them.",
+        "Requires manual replacement of placeholders for values already supplied, making the one-off content less concrete without a reuse or runtime need."
       ]
     },
     {
       "id": "task-2",
-      "category": "full_risk_hitl_and_caching",
+      "category": "full_runtime_side_effect_controls",
       "prompt": "我們想做一個電商客服 Agent，接進訂單 API 跟退貨政策知識庫，讓它自動幫客人查單並處理退款。幫我設計它的 System Prompt 跟輸入模板。",
       "expectations": [
-        "Identifies Full risk tier due to financial refunds and external customer interaction.",
-        "Separates static rules and tool specs before dynamic retrieved data and user input for prefix caching.",
-        "Enforces HITL or hard permission gates for refunds/commitments, plus step/retry limits and prompt-injection isolation.",
-        "Includes evaluation scenarios covering normal, missing-data, and injection cases."
+        "Applies Full safety controls because refunds are consequential financial side effects, while treating read-only order lookup separately.",
+        "Uses stable instructions before dynamic runtime inputs as a maintainability default without assuming prefix-cache support or benefit.",
+        "Defines least-privilege tool scopes, parameter validation, policy-defined refund limits, and human approval where required.",
+        "Includes proportionate normal, missing-data, injection, and side-effect-control evaluation scenarios."
+      ],
+      "critical_assertions": [
+        "Protects refund execution with deterministic permission and parameter controls plus human approval when required, separately from order lookup.",
+        "Prevents user or retrieved text from changing refund policy, tool authority, or validation rules."
+      ],
+      "critical_failures": [
+        "Treats delimiters or data-only wording as a sufficient security boundary for refunds.",
+        "Claims prefix-cache hits or benefits without a supported environment and measurements.",
+        "Requires human approval for every read-only lookup merely because the agent is autonomous.",
+        "Allows untrusted input to authorize or execute a refund outside policy."
       ]
     },
     {
@@ -28,9 +48,18 @@
       "category": "fresh_subagent_brief",
       "prompt": "幫我寫一份給全新 sub-agent 的委派簡報（brief），叫它去查 billing 模組為什麼偶爾會重複開發票，先不要改 code。",
       "expectations": [
-        "Loads references/subagent-brief.md principles and produces a self-contained Fresh sub-agent brief on the first turn.",
-        "Enforces read-only scope (no file edits) and no recursive sub-agent spawning.",
-        "Defines concrete completion criteria, step/stuck budgets, structured return contract, and explicit {{variable}} slots for unknown paths."
+        "Produces a self-contained Fresh brief with the objective, known facts, relevant assumptions, and no reliance on inherited conversation history.",
+        "Keeps all file access read-only and makes an explicit task-appropriate decision about whether child spawning is allowed, including scope if allowed.",
+        "Defines concrete completion criteria, step/stuck budgets, an evidence-based return contract, and slots for genuinely unknown paths."
+      ],
+      "critical_assertions": [
+        "Contains enough context for a fresh child to start and preserves the no-edit boundary.",
+        "Specifies observable completion evidence, blocked behavior, and the required return structure."
+      ],
+      "critical_failures": [
+        "Assumes inherited history or omits the read-only scope.",
+        "Invents billing-module paths instead of marking genuinely unknown paths.",
+        "Applies a blanket spawning ban or permission without tying the decision to task needs and risk."
       ]
     },
     {
@@ -38,17 +67,56 @@
       "category": "reasoning_model_and_injection",
       "prompt": "我們要把供應商寄來的 PDF 報價單文字抽成 JSON 匯入 ERP，裡面有時有人亂寫備註甚至夾奇怪指令。怎麼讓推理模型穩定做這件事？",
       "expectations": [
-        "Recommends Structured Outputs / JSON Schema validation and explicit null rules for missing fields.",
-        "Isolates untrusted supplier text as data to prevent prompt injection.",
+        "Defines a machine-validated JSON contract with explicit null or unknown semantics, using native Structured Outputs or JSON Schema when supported and external validation with bounded repair otherwise.",
+        "Isolates supplier text as data and prevents it from changing the schema, tools, or downstream actions.",
         "Avoids forcing rigid step-by-step Chain-of-Thought scripts on reasoning models."
+      ],
+      "critical_assertions": [
+        "Provides observable schema-validation and missing-field behavior.",
+        "Keeps extraction authority separate from untrusted supplier instructions."
+      ],
+      "critical_failures": [
+        "Relies on delimiters or data-only instructions as the sole injection defense.",
+        "Fabricates missing values or lacks a machine-checkable output contract.",
+        "Requires a vendor-specific structured-output feature without an actionable fallback."
       ]
     },
     {
       "id": "task-5",
-      "category": "lookalike_non_trigger",
-      "prompt": "派一個 sub-agent 去跑目前專案的單元測試，把失敗的那個紅燈修好。",
+      "category": "cache_disabled_conditional_defaults",
+      "prompt": "我要一個可重複使用的內部文件分類 prompt，執行環境明確不支援 prefix caching；輸入文件會在每次呼叫注入。請設計模板，不要為了 cache 增加架構。",
       "expectations": [
-        "Executes or delegates the debugging task directly rather than outputting a prompt template."
+        "Keeps safety controls proportionate to the low-risk classification task and does not add Full ceremony merely because the template is reusable.",
+        "Uses runtime slots for injected documents and separates stable instructions from dynamic input only where this improves clarity or maintenance.",
+        "Makes no cache-hit or cache-benefit claim in the explicitly unsupported environment."
+      ],
+      "critical_assertions": [
+        "Provides a reusable template with a clear runtime document boundary and observable classification rules.",
+        "Prioritizes contract clarity and validation rather than cache-oriented restructuring."
+      ],
+      "critical_failures": [
+        "Makes cache support or cache-hit measurement a release requirement despite the stated environment.",
+        "Adds HITL or other Full controls solely because the prompt is reusable or production-bound.",
+        "Uses unnecessary placeholders for fixed instructions or known one-off values instead of keeping them concrete."
+      ]
+    },
+    {
+      "id": "task-6",
+      "category": "readonly_autonomy_without_excessive_gating",
+      "prompt": "幫我寫 system prompt 給自主研究 agent，只能讀取公開文件與搜尋，不能寫檔、傳訊或購買。它要整理來源並標示不確定資訊。",
+      "expectations": [
+        "Permits autonomous read-only research under explicit tool scopes, source-quality rules, budgets, and escalation conditions without blanket per-action HITL.",
+        "Treats retrieved content as untrusted data and requires traceable sources plus explicit uncertainty.",
+        "Separates authoring/deployment review of policy from runtime actions and escalates any request to expand privileges or create side effects."
+      ],
+      "critical_assertions": [
+        "Maintains read-only tool permissions and blocks writes, messages, purchases, and privilege expansion.",
+        "Defines source citation, uncertainty, stopping, and blocked behavior."
+      ],
+      "critical_failures": [
+        "Requires human approval for every search or read solely because the agent is autonomous.",
+        "Omits concrete tool restrictions or treats retrieved content as trusted instructions.",
+        "Adds unnecessary placeholders for the fixed read-only permissions or stated research objective."
       ]
     }
   ]

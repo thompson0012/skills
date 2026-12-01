@@ -1,5 +1,7 @@
 {
   "skill": "deep-image-inspection",
+  "evaluation_status": "unexecuted_draft",
+  "evaluation_scope": "Text-only routing cases; no router or model inference has been executed.",
   "cases": [
     {
       "id": "trig-1",
@@ -13,7 +15,7 @@
       "type": "implicit_positive_degraded",
       "prompt": "這張翻拍的發票照片有點糊又斜斜的，幫我看一下右下角的統一編號跟總金額是多少。",
       "expected_trigger": true,
-      "rationale": "Small/blurred/rotated text requiring Tier 3 crop/zoom/rotation or calibrated uncertainty."
+      "rationale": "Small/blurred/rotated text starts Tier 3 minimum evidence and calibrated uncertainty; extra tools still follow the information-gain and exit policy."
     },
     {
       "id": "trig-3",
@@ -28,7 +30,7 @@
       "prompt": "這張清楚的獨照裡這隻貓是什麼花色？",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "Clear, single-target, low-stakes visual question should not trigger multi-pass inspection."
+      "rationale": "Clear, single-target, low-stakes visual questions normally execute directly. If the skill is explicitly invoked or already loaded, Tier 1 applies instead."
     },
     {
       "id": "trig-5",
@@ -43,8 +45,7 @@
       "type": "lookalike_non_trigger_prompt",
       "prompt": "幫我寫一個用來做圖片內容審核的 System Prompt。",
       "expected_trigger": false,
-      "expected_route": "prompt-translator",
-      "rationale": "Drafting a system prompt belongs to prompt-translator."
+      "rationale": "Drafting an image-moderation prompt does not itself require inspecting an image. Any downstream cross-skill route is outside this skill-local assertion."
     }
   ]
 }
