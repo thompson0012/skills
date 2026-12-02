@@ -37,7 +37,7 @@
       "prompt": "這段 React useEffect 造成無限重渲染了，幫我直接修好這個 bug。",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "Direct code debugging without a learning request is explicitly excluded."
+      "rationale": "A fix-only request with no learning request; the description excludes fixes with no learning request."
     },
     {
       "id": "trig-6",
@@ -52,7 +52,14 @@
       "type": "mixed_execution_and_learning",
       "prompt": "這段 React useEffect 造成無限重渲染，請直接修好，也教我依賴陣列為什麼會造成這個循環。",
       "expected_trigger": true,
-      "rationale": "The debugging request also contains an explicit structured-learning intent; the learning portion may use knowledge-navigator."
+      "rationale": "The fix comes with an explicit request to learn why; the description covers learning requests alongside a fix. The fix itself is direct execution."
+    },
+    {
+      "id": "trig-8",
+      "type": "implicit_positive_learning_log",
+      "prompt": "這是我上週的學習紀錄表，今天接著教我還沒真正學會的部分。",
+      "expected_trigger": true,
+      "rationale": "Continues structured learning from a pasted prior learning log."
     }
   ]
 }

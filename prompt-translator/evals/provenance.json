@@ -1,0 +1,28 @@
+{
+  "skill": "prompt-translator",
+  "classified_on": "2026-12-01",
+  "classified_by": "static review during refactor; no executed ablation",
+  "sections": [
+    {
+      "heading": "Target Model and Inputs",
+      "class": "DEFAULT",
+      "basis": "Procedure for resolving the target model and handling missing context; a with/without section ablation decides whether the target model still needs it.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Risk and Safety Contracts",
+      "class": "SPEC",
+      "basis": "Least-privilege tools, approval gates for consequential actions, untrusted-data isolation, and SPEC-over-COMP precedence are safety contracts; removal needs the repository owner.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Drafting Defaults",
+      "class": "DEFAULT",
+      "basis": "Drafting heuristics (failure exits, context over method, static-first ordering, examples); a with/without section ablation decides whether the target model still needs them.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    }
+  ]
+}

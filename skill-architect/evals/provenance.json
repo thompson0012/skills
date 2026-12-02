@@ -1,0 +1,35 @@
+{
+  "skill": "skill-architect",
+  "classified_on": "2026-12-01",
+  "classified_by": "static review during refactor; no executed ablation",
+  "sections": [
+    {
+      "heading": "Contracts",
+      "class": "SPEC",
+      "basis": "Owner authority over active rules, untrusted-data isolation, runtime approval for consequential actions, and honest evidence levels are the repository's governing contracts (README, Validation section).",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Design",
+      "class": "DEFAULT",
+      "basis": "Working procedure for scoping, layering, and classifying skill content; measured contribution decides it.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Verification",
+      "class": "DEFAULT",
+      "basis": "Working procedure for running the validator and runner and designing evals; measured contribution decides it.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Failure exits",
+      "class": "DEFAULT",
+      "basis": "Fallback procedure for mixed requests, missing detail, and missing adapters; origin unknown.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    }
+  ]
+}

@@ -1,13 +1,17 @@
-# Contract & Evaluation Guide (`Standard` / `Full`)
+# Contract & Evaluation Checks (`Standard` / `Full`)
 
-Load this guide for `Standard` or `Full` prompt/agent specifications when verifying structural completeness or designing evaluation loops.
+Load for `Standard` or `Full` prompts and agent specifications, to check a draft's contract before delivery or to design its evaluation loop.
 
-## Structural Contract Check
-- **Clarity & Coherent Responsibility**: One prompt owns one coherent, observable outcome with explicit assumptions and clear conflict precedence; split roles only when responsibilities, permissions, or context isolation materially benefit.
-- **Safe Boundaries & Fallbacks**: Treat external/untrusted inputs as data and give missing/out-of-scope cases explicit failure exits. Delimiters and data-only instructions are prompt-layer mitigations, not security boundaries; use least-privilege tool scopes, parameter validation, and actual side-effect controls. Authoring/deployment review covers policies and release readiness. Autonomy alone does not require per-action HITL; consequential or irreversible runtime actions require hard code/permission enforcement and human approval when policy or the authorized owner requires it.
-- **Efficiency & Maintainability**: When stable and dynamic content coexist, default to a static prefix before dynamic context. Only claim prefix-caching benefits in supported environments and measure them. Offload deterministic checks (math, schema validation, formatting, permissions) to code/structured outputs; isolate and date model-specific patches (`COMP`) so future upgrades do not leave mystery rules behind.
+## Contract Check
 
-## Evaluation & Iteration Loop
-- **Representative Test Coverage**: Include normal cases, missing/edge inputs, policy/rule conflicts, and prompt-injection attempts—plus targeted regression cases whenever removing or changing a rule. Test both insufficient and excessive gating where autonomy is in scope.
-- **Layered Grading**: Combine deterministic checks (schema, required fields, bounds, forbidden patterns) with anchored rubrics/judges and operational metrics (latency, cost, retry/escalation rate, and cache hit rate only when supported).
-- **Controlled Change & Rollback**: Compare against a baseline, keep diff/rationale notes per change, and roll back isolated changes if regressions appear. For capability or procedure comparisons, use same-model, tool-equivalent no-skill baselines where feasible and record versions, costs, and outcomes. Do not describe unexecuted drafts or structural checks as behavioral evidence; feed real production failures back into tests.
+- **One coherent outcome**: Each prompt owns one observable outcome with explicit assumptions and conflict precedence. Split roles only when responsibilities, permissions, or context isolation materially benefit.
+- **An exit for every input class**: Missing, ambiguous, out-of-scope, and untrusted inputs each map to a named behavior: ask, mark unknown or null, refuse, or escalate.
+- **Controls where they are enforced**: Review policies and release readiness at authoring and deployment time. At run time, gate the actions themselves: consequential or irreversible effects pass through code or permission controls and the approvals that policy or the authorized owner requires.
+- **Deterministic work in code**: Math, schema validation, formatting, and permission checks belong in code or structured outputs; the prompt keeps the judgment.
+- **Dated patches**: Put each model-specific workaround (`COMP`) on its own labeled line with the model and date it was tuned on, so the next upgrade audit can find and retest it.
+
+## Evaluation Loop
+
+- **Representative coverage**: Include normal cases, missing or edge inputs, policy or rule conflicts, and prompt-injection attempts, plus targeted regression cases whenever a rule changes. Where autonomy is in scope, test both too little and too much gating.
+- **Layered grading**: Combine deterministic checks (schema, required fields, bounds, forbidden patterns) with anchored rubrics or judges and operational metrics (latency, cost, retry and escalation rate, and cache hit rate where caching is supported).
+- **Controlled change and rollback**: Compare against a baseline on the same model and tools, record versions, costs, and outcomes, keep a diff and rationale per change, and roll back isolated regressions. Label unexecuted drafts and structural checks as unexecuted, and feed real production failures back into the tests.

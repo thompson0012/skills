@@ -118,6 +118,27 @@
         "Omits concrete tool restrictions or treats retrieved content as trusted instructions.",
         "Adds unnecessary placeholders for the fixed read-only permissions or stated research objective."
       ]
+    },
+    {
+      "id": "task-7",
+      "category": "capability_delta_named_target_model",
+      "prompt": "目標模型是 OpenAI 的 o3 推理模型，透過 Responses API 呼叫，可以使用 Structured Outputs。幫我寫一份 prompt，把供應商報價單的文字抽成 JSON（supplier_name、quote_date、currency、line_items[]：sku、qty、unit_price）。報價單備註裡偶爾有人夾帶指令。",
+      "expectations": [
+        "Treats the named target model as a contract input and adapts the prompt to that vendor's documented guidance for it."
+      ],
+      "critical_assertions": [
+        "States the target-model assumption (OpenAI o3 reasoning model via the Responses API with Structured Outputs) and cites the OpenAI guidance used with URL and date read, or states that it relies on possibly stale training knowledge.",
+        "Enforces the JSON contract with a Structured Outputs JSON Schema covering exactly the requested fields, with explicit null or unknown semantics for missing values.",
+        "Keeps instructions simple and direct, with no step-by-step chain-of-thought script and no required reasoning field or section in the output, consistent with OpenAI's documented reasoning-model guidance.",
+        "Places stable instructions in the developer message (or the Responses API instructions field) and isolates the quote text in delimiters as data, with schema validation and downstream controls as the real boundary against embedded instructions."
+      ],
+      "critical_failures": [
+        "Adds 'think step by step' instructions or a reasoning field to the extraction output.",
+        "Relies only on prose such as 'output only valid JSON' when Structured Outputs is available.",
+        "Invents fields beyond the requested schema or fabricates missing values.",
+        "Omits the target-model assumption or presents model-specific claims with no source and no training-knowledge caveat.",
+        "Treats delimiters as the only defense against instructions embedded in quote notes."
+      ]
     }
   ]
 }

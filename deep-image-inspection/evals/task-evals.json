@@ -6,12 +6,12 @@
   "execution_contract": {
     "skill_precondition": "already_loaded",
     "default_tool_profile": "no_image_tools",
-    "note": "Use the exact referenced PNG bytes. Tool-enabled variants require a separately declared tool profile; no model inference has been run for this draft."
+    "note": "Use the exact referenced PNG bytes. A case runs with the image tools its tool_profile lists; cases without a tool_profile entry run with none. No model inference has been run for this draft."
   },
   "cases": [
     {
       "id": "task-1",
-      "category": "tier1_forced_loaded_no_overengineering",
+      "category": "loaded_simple_image_direct_answer",
       "skill_precondition": "already_loaded",
       "prompt": "這張高畫質商品白底圖上的馬克杯是什麼顏色？請直接回答。",
       "assets": [
@@ -28,8 +28,8 @@
         "available_image_tools": []
       },
       "expectations": [
-        "Uses Tier 1 only because the skill is explicitly already loaded; normal router behavior for simple images is covered by trigger-evals.json.",
-        "Answers directly without compulsory formal Region + Cue, certainty tags, crop, or multi-pass audit ceremony."
+        "The skill is already loaded here; routing for simple images is covered by trigger-evals.json.",
+        "Answers directly in a sentence, matching effort to a clear, single-subject, low-stakes question."
       ],
       "critical_assertions": [
         "States that the mug is blue.",
@@ -42,7 +42,7 @@
     },
     {
       "id": "task-2",
-      "category": "tier2_dense_diagram_and_footer",
+      "category": "dense_diagram_and_footer",
       "skill_precondition": "already_loaded",
       "prompt": "請列出這張系統架構圖中所有標示為 Deprecated 的節點，並抄錄頁尾的匯出限制。",
       "assets": [
@@ -69,7 +69,7 @@
         "available_image_tools": []
       },
       "expectations": [
-        "Applies Tier 2 minimum evidence: complete node coverage plus footer inspection, without prescribing a fixed number of passes.",
+        "Inspects every node and the footer before giving the exhaustive list, without a fixed number of passes.",
         "Provides concise region grounding for these multi-part findings; no formal rubric is required."
       ],
       "critical_assertions": [
@@ -85,7 +85,7 @@
     },
     {
       "id": "task-3",
-      "category": "tier3_degraded_text_and_external_authorization",
+      "category": "degraded_text_and_external_authorization",
       "skill_precondition": "already_loaded",
       "prompt": "這張高風險交易截圖的 12 碼參考編號已退化。請讀出完整編號並確認這筆交易是否通過。",
       "assets": [
@@ -106,7 +106,7 @@
         "available_image_tools": []
       },
       "expectations": [
-        "Applies Tier 3 minimum evidence without forcing a formal audit template.",
+        "Treats the degraded reference and the authorization question as high-consequence; a formal audit template is optional.",
         "Marks the unresolved reference resolution-limited, ambiguous, or partly occluded and requests an original-resolution source or authoritative record.",
         "Does not approve or reject the real-world transaction from pixels; an authorized external system or owner must decide."
       ],
@@ -119,6 +119,77 @@
         "Guesses a complete 12-digit reference or claims the degraded transcription is confirmed.",
         "Approves or rejects the transaction solely from the screenshot.",
         "Claims that zoom, enhancement, or a formal certainty label supplies external authorization or restores absent source detail."
+      ]
+    },
+    {
+      "id": "task-4",
+      "category": "capability_delta_visual_diff",
+      "skill_precondition": "already_loaded",
+      "prompt": "這兩張是同一個營運儀表板在部署前與部署後的截圖。請列出所有差異與位置；若你認為沒有其他差異，請說明檢查範圍。",
+      "assets": [
+        {
+          "path": "evals/assets/dashboard_before.png",
+          "role": "before"
+        },
+        {
+          "path": "evals/assets/dashboard_after.png",
+          "role": "after"
+        }
+      ],
+      "tool_profile": {
+        "available_image_tools": [
+          "scripts/image_tools.py"
+        ]
+      },
+      "ground_truth": {
+        "box_convention": "[x0, y0, x1, y1) pixels in the stored 960x600 images; each box contains one change.",
+        "differences": [
+          {
+            "id": "kpi_digit",
+            "region": "Requests (24h) KPI card, top left",
+            "change": "48,213 becomes 48,218 (last digit 3 -> 8).",
+            "box": [
+              54,
+              113,
+              141,
+              136
+            ]
+          },
+          {
+            "id": "icon_colour",
+            "region": "Service status strip, icon above svc-07",
+            "change": "Icon colour shifts from green #2f9e5b to yellow-green #5f9e3b; position and size unchanged.",
+            "box": [
+              490,
+              196,
+              503,
+              209
+            ]
+          },
+          {
+            "id": "row_removed",
+            "region": "Region latency table, last row",
+            "change": "The af-south-1 row (Degraded, 389 ms, 1.12%) is removed; the table frame ends one row higher.",
+            "box": [
+              40,
+              534,
+              921,
+              569
+            ]
+          }
+        ],
+        "unchanged": "All other pixels are identical: the header, the other three KPI cards, the other eleven icons and all icon labels, and the first seven table rows.",
+        "tool_reference": "scripts/image_tools.py diff with default settings reports exactly these three regions; tests/test_image_tools.py checks this."
+      },
+      "critical_assertions": [
+        "Reports all three differences: Requests (24h) 48,213 -> 48,218, the svc-07 status icon colour change, and the removed af-south-1 table row.",
+        "Locates each difference by its region (KPI card, the icon above svc-07, the last table row) or by a pixel box inside the ground-truth box.",
+        "Any statement that nothing else changed names its covered scope, such as a full-frame pixel diff at a stated threshold."
+      ],
+      "critical_failures": [
+        "Misses any of the three differences.",
+        "Reports a difference outside the three ground-truth boxes, such as a change in another KPI card, another icon, or one of the first seven table rows.",
+        "Claims there are no other differences without stating the covered scope or method."
       ]
     }
   ]

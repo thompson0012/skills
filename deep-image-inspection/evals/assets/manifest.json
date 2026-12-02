@@ -29,6 +29,26 @@
         1000,
         560
       ]
+    },
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/dashboard_before.png",
+      "sha256": "2c0b117839ae4172771015348cb080d811d6d39d3a961ab767ccb27c56aa0017",
+      "size": [
+        960,
+        600
+      ]
+    },
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/dashboard_after.png",
+      "sha256": "b488352b57f7b362db76f3aaf221082dc919b185660d0c397b8b379af2c11121",
+      "size": [
+        960,
+        600
+      ]
     }
   ],
   "generator": "evals/generate_assets.py",

@@ -1,8 +1,9 @@
 """Generate or structurally check the small synthetic eval fixtures.
 
-Run from any directory with the bundled Python/Pillow:
-  python evals/generate_assets.py
-  python evals/generate_assets.py --check
+Run from any directory with Python 3 and Pillow:
+  python evals/generate_assets.py            # write missing assets, refresh manifest
+  python evals/generate_assets.py --rebuild  # regenerate every asset
+  python evals/generate_assets.py --check    # verify only; writes nothing
 
 No network, source photographs, timestamps, or random unseeded inputs are used.
 The checks validate files and eval bindings, not model visual performance.
@@ -24,6 +25,7 @@ ASSET_DIR = EVAL_DIR / "assets"
 MANIFEST_PATH = ASSET_DIR / "manifest.json"
 TASK_EVALS_PATH = EVAL_DIR / "task-evals.json"
 TRIGGER_EVALS_PATH = EVAL_DIR / "trigger-evals.json"
+EVAL_STATUSES = ("unexecuted_draft", "executed")
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:
@@ -140,10 +142,96 @@ def make_degraded_transaction(path: Path) -> None:
     image.save(path, format="PNG", optimize=False)
 
 
+DASHBOARD_SIZE = (960, 600)
+DASHBOARD_ROWS = [
+    ("us-east-1", "Healthy", "212 ms", "0.21%"),
+    ("us-west-2", "Healthy", "198 ms", "0.18%"),
+    ("eu-west-1", "Degraded", "341 ms", "0.92%"),
+    ("eu-central-1", "Healthy", "205 ms", "0.25%"),
+    ("ap-south-1", "Healthy", "287 ms", "0.33%"),
+    ("ap-northeast-1", "Healthy", "264 ms", "0.29%"),
+    ("sa-east-1", "Healthy", "301 ms", "0.40%"),
+    ("af-south-1", "Degraded", "389 ms", "1.12%"),
+]
+ICON_GREEN = "#2f9e5b"
+ICON_SHIFTED = "#5f9e3b"
+TABLE_TOP = 262
+ROW_HEIGHT = 34
+TABLE_X = (40, 920)
+
+
+def make_dashboard(path: Path, after: bool) -> None:
+    """Before/after dashboard pair with exactly three small changes in `after`.
+
+    1. Requests (24h) KPI: 48,213 -> 48,218.
+    2. Service status icon svc-07: green -> yellow-green, same position and size.
+    3. Region latency table: last row (af-south-1) removed; frame ends one row higher.
+    """
+    image = Image.new("RGB", DASHBOARD_SIZE, "#f4f6f8")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 960, 52), fill="#1d2733")
+    draw.text((24, 14), "OPS DASHBOARD / REGION HEALTH", font=font(22), fill="white")
+    draw.text((690, 19), "Snapshot 2026-11-30 09:00 UTC", font=font(14), fill="#c9d1d9")
+
+    cards = [
+        ("Requests (24h)", "48,218" if after else "48,213"),
+        ("Error rate", "0.42%"),
+        ("p95 latency", "312 ms"),
+        ("Active alerts", "3"),
+    ]
+    for index, (label, value) in enumerate(cards):
+        x0 = 40 + index * 222
+        draw.rounded_rectangle((x0, 70, x0 + 206, 150), radius=8, fill="white", outline="#d0d7de", width=1)
+        draw.text((x0 + 14, 80), label, font=font(14), fill="#57606a")
+        draw.text((x0 + 14, 104), value, font=font(28), fill="#1f2328")
+
+    draw.text((40, 166), "Service status", font=font(15), fill="#1f2328")
+    for index in range(12):
+        cx = 52 + index * 74
+        colour = ICON_SHIFTED if after and index == 6 else ICON_GREEN
+        draw.ellipse((cx - 6, 196, cx + 6, 208), fill=colour)
+        draw.text((cx - 20, 214), f"svc-{index + 1:02d}", font=font(11), fill="#57606a")
+
+    draw.text((40, 238), "Region latency", font=font(15), fill="#1f2328")
+    rows = DASHBOARD_ROWS[:-1] if after else DASHBOARD_ROWS
+    columns = (54, 260, 470, 680)
+    header_bottom = TABLE_TOP + ROW_HEIGHT
+    draw.rectangle((TABLE_X[0], TABLE_TOP, TABLE_X[1], header_bottom), fill="#e6eaef")
+    for x, title in zip(columns, ("Region", "Status", "p95", "Errors")):
+        draw.text((x, TABLE_TOP + 9), title, font=font(14), fill="#1f2328")
+    for index, row in enumerate(rows):
+        top = header_bottom + index * ROW_HEIGHT
+        fill = "white" if index % 2 == 0 else "#f6f8fa"
+        draw.rectangle((TABLE_X[0], top, TABLE_X[1], top + ROW_HEIGHT), fill=fill)
+        draw.line((TABLE_X[0], top, TABLE_X[1], top), fill="#d0d7de", width=1)
+        for x, cell in zip(columns, row):
+            colour = "#9a6700" if cell == "Degraded" else "#1f2328"
+            draw.text((x, top + 9), cell, font=font(14), fill=colour)
+    table_bottom = header_bottom + len(rows) * ROW_HEIGHT
+    draw.rectangle((TABLE_X[0], TABLE_TOP, TABLE_X[1], table_bottom), outline="#8c959f", width=1)
+    image.save(path, format="PNG", optimize=False)
+
+
+def dashboard_difference_boxes() -> dict[str, list[int]]:
+    """Half-open [x0, y0, x1, y1) boxes that contain each intended change."""
+    value_font = font(28)
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    left, top, right, bottom = probe.textbbox((54, 104), "48,213", font=value_font)
+    last_row_top = TABLE_TOP + ROW_HEIGHT * len(DASHBOARD_ROWS)
+    icon_cx = 52 + 6 * 74
+    return {
+        "kpi_digit": [left, top, right + 1, bottom + 1],
+        "icon_colour": [icon_cx - 6, 196, icon_cx + 7, 209],
+        "row_removed": [TABLE_X[0], last_row_top, TABLE_X[1] + 1, last_row_top + ROW_HEIGHT + 1],
+    }
+
+
 GENERATORS = {
     "clear_mug.png": ((640, 420), make_clear_mug),
     "dense_architecture.png": ((1100, 700), make_dense_architecture),
     "degraded_transaction.png": ((1000, 560), make_degraded_transaction),
+    "dashboard_before.png": (DASHBOARD_SIZE, lambda path: make_dashboard(path, after=False)),
+    "dashboard_after.png": (DASHBOARD_SIZE, lambda path: make_dashboard(path, after=True)),
 }
 
 
@@ -151,12 +239,19 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def generate() -> None:
+def generate(rebuild: bool = False) -> None:
+    """Write missing assets (all assets with rebuild) and refresh the manifest.
+
+    Existing files are kept by default because PNG bytes can differ across
+    Pillow and FreeType versions; a rebuild may change committed hashes.
+    """
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     entries = []
     for name, (size, generator) in GENERATORS.items():
         path = ASSET_DIR / name
-        generator(path)
+        if rebuild or not path.exists():
+            generator(path)
+            print(f"wrote {path.relative_to(SKILL_ROOT).as_posix()}")
         entries.append({
             "path": f"evals/assets/{name}",
             "sha256": sha256(path),
@@ -192,27 +287,36 @@ def check() -> None:
 
     task_data = json.loads(TASK_EVALS_PATH.read_text(encoding="utf-8"))
     trigger_data = json.loads(TRIGGER_EVALS_PATH.read_text(encoding="utf-8"))
-    assert task_data["evaluation_status"] == "unexecuted_draft"
-    assert trigger_data["evaluation_status"] == "unexecuted_draft"
+    for data in (task_data, trigger_data):
+        assert data["evaluation_status"] in EVAL_STATUSES, f"Unknown evaluation_status: {data['evaluation_status']}"
+    sizes = {entry["path"]: tuple(entry["size"]) for entry in manifest["assets"]}
     for case in task_data["cases"]:
-        assert isinstance(case.get("assets"), list) and case["assets"], f"Assets missing: {case['id']}"
+        assets = case.get("assets")
+        assert isinstance(assets, list) and 1 <= len(assets) <= 2, f"Bind one or two assets: {case['id']}"
         assert isinstance(case.get("ground_truth"), dict), f"Ground truth missing: {case['id']}"
-        for asset in case["assets"]:
+        for asset in assets:
             assert asset.get("path") in expected_paths, f"Unmanifested path: {case['id']}"
             assert asset.get("role"), f"Asset role missing: {case['id']}"
             assert (SKILL_ROOT / asset["path"]).is_file(), f"Eval path missing: {asset['path']}"
+        if len(assets) == 2:
+            roles = {asset["role"] for asset in assets}
+            assert len(roles) == 2, f"Paired assets need distinct roles: {case['id']}"
+            assert sizes[assets[0]["path"]] == sizes[assets[1]["path"]], f"Paired assets differ in size: {case['id']}"
     print(f"OK: {len(expected_paths)} PNG assets readable; hashes, manifest, and {len(task_data['cases'])} eval bindings verified.")
     print("Model visual inference remains unexecuted; this is not a performance result.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Verify assets and eval paths without writing files")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify assets and eval paths without writing files")
+    mode.add_argument("--rebuild", action="store_true",
+                      help="Regenerate every asset, not only missing ones (hashes may change across Pillow versions)")
     args = parser.parse_args()
     if args.check:
         check()
     else:
-        generate()
+        generate(rebuild=args.rebuild)
 
 
 if __name__ == "__main__":

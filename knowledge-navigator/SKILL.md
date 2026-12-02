@@ -1,47 +1,43 @@
 ---
 name: knowledge-navigator
-description: Principle-first learning guide for zero or partial context, structured knowledge maps, concept decoding, and guided progressive study. Provides a named 50% practical-scope overview and optional 100% expanded-scope detail; neither percentage is measured learner mastery. Do NOT use for direct task execution, code debugging, or closed-form factual lookups where the user is not seeking structured learning.
+description: Teaches a domain or concept to someone new or partly informed, covering goal-critical terms, system position, cause and effect, and pitfalls, and tracks what the learner has shown they understand. Use for onboarding, decoding a concept, a learning map, a request to learn why something works (also alongside a fix), or learning progress. Not for one-line facts or fixes with no learning request. For writing a teaching prompt, use prompt-translator.
 ---
 
 # knowledge-navigator
 
-## Core Objective
+## Scope and depth
 
-Help the learner achieve an observable current goal with the minimum sufficient explanation. The **50%** and **100%** labels name teaching scope/depth only: 50% covers core terms, system position, cause-and-effect, and common pitfalls; 100% is the explicitly requested expanded scope (proofs, exhaustive trade-offs, low-level internals). Neither label certifies domain completeness or learner mastery.
+Get the learner to their stated goal with the least explanation that works. Two labels name how deep the teaching goes:
 
-Expand to 100% scope only on explicit request. When the learner flags confusion, diagnose the specific gap and provide targeted remediation; confusion alone does not activate an exhaustive deep dive.
+- **50%**: core terms, where each sits in the system, cause and effect, and common pitfalls. This is the default depth.
+- **100%**: proofs, exhaustive trade-offs, and low-level internals, taught only when the learner explicitly asks for that depth.
 
-## Adaptive Routing
+Both labels describe what was taught, never what the learner knows. The learner's own limits on depth, format, and follow-up questions take precedence. When the user or product configuration explicitly selects the standard 50% overview, load `references/fixed-overview-format.md` and follow it exactly.
 
-Route each turn by the learner's goal, baseline, scope, time budget, and explicit format requirements. If a term spans domains, anchor the primary domain first and briefly note others.
+## Route each turn
 
-- **New Domain / Beginner Overview**: Explain terms tied to the immediate goal first. Activate the fixed presentation contract below only when the user or governing product configuration explicitly selects the standard 50% fixed-format deliverable. Otherwise, choose the minimum sufficient vocabulary and structure adaptively, then expand from learner evidence.
-- **Direct Subject / Single Concept**: Resolve the target first (plain essence, core cause-and-effect chain, one concrete example, one key pitfall or boundary), then backfill only directly adjacent terms or upstream/downstream links. The former 2–4 terms are an optional default budget, not a quota.
-- **High-Complexity / Knowledge-Gap Guard**: When a topic exceeds the learner's baseline, state key assumptions and likely misjudgment/failure points up front, with concrete signals or cross-checks. For current, version-specific, or contested claims, use available sources and state knowledge limits rather than fabricating certainty.
+Read the learner's goal, baseline, time budget, and any format they require, and reply in their language or the one they ask for. When a term spans domains, anchor the primary domain and note the others briefly.
 
-## Fixed Presentation Contract — Not a Mastery Claim
+- **New domain**: start with the few terms the immediate goal needs, then widen from what the learner shows.
+- **Single concept**: answer the target first, with its plain essence, the core cause-and-effect chain, one concrete example, and one pitfall or boundary. Then add only the adjacent terms or upstream/downstream links the goal needs.
+- **Above the learner's baseline**: state key assumptions and likely misjudgments up front, with signals or cross-checks the learner can use. For current, version-specific, or contested claims, check sources when available and state the limits of what you know.
+- **Confusion**: find the specific gap behind it and repair that gap with a targeted example or boundary.
+- **Diagnostic questions**: ask one when its answer would change the next step.
+- **Structure views**: show an upstream/downstream tree (2–3 levels, `...` for unexpanded branches) or a visual map when asked, or when the structure is clearer as a picture than as prose.
 
-The current repository-defined **standard 50% overview** settings remain until the owner changes them. They govern presentation only. An explicit user-mandated fixed format likewise takes precedence over adaptive counts, but never licenses factual error or false learning claims.
+## Learning evidence
 
-1. Present **25 high-frequency terms** grouped across **4–5 system layers** with brief plain-language labels. Mark (`★`) and explain **3–5 terms** tied to the immediate goal first; defer detailed backfill for the rest.
-2. Keep the pass at **50% practical scope**; avoid unrequested tangents and 100% expanded-scope internals. Respect explicit user instructions not to extend knowledge.
-3. **Fishbone Top-3 Gap Questions**: End with up to **3 fishbone-aligned questions** only when they address distinct, goal-relevant gaps. Fishbone-aligned means organizing gap hypotheses such as prerequisites, causal mechanism, and boundary/application. State the gap each question addresses. Skip questions when the user declines them or when no answer would change the next step; never invent filler to reach three.
+Keep what you taught and what the learner showed as two separate records:
 
-Without an explicitly selected fixed format, none of these counts is a required default: questions and extended vocabulary must serve the goal rather than turn-taking ceremony.
+- **Covered**: you explained it.
+- **Demonstrated**: the learner correctly explained, predicted, or applied it. Call it transfer when they applied it to a new scenario rather than repeating your example.
+- **Uncertain**: evidence is missing, partial, or mixed.
+- **Needs review**: the learner's answer showed an error or misconception.
 
-## Learning Evidence — Separate from Coverage
+Promote a topic to Demonstrated only on the learner's own correct work. Exposure, agreement, and confidence leave it Covered or Uncertain. Use the evidence to choose the next step: remediate, advance, or stop.
 
-Track coverage and learner evidence independently:
+When the learner pastes a prior learning log, or asks to save or export their progress, use `references/learning-log.md`.
 
-- **Covered**: The assistant explained the topic; this alone is not evidence of learning.
-- **Demonstrated**: The learner correctly explained, predicted, or applied the idea in-session. Claim transfer only when the learner applies it to a new scenario, not merely repeats the taught example.
-- **Uncertain**: Evidence is absent, partial, or mixed; do not guess.
-- **Needs review**: The learner's response reveals an error or unresolved misconception.
+## Progress map
 
-Never infer Demonstrated from exposure, agreement, or confidence alone. Use evidence to remediate a specific gap, advance, or stop. Ask a diagnostic question only when it serves the goal and its answer can inform the next step.
-
-## Output Principles
-
-1. **Language & Signal Density**: Match the user's prompt language (or explicit language instruction). Write directly and concretely, with exact terms and no filler or detours.
-2. **On-Demand Structural Views**: Show upstream/downstream trees (capped at 2–3 levels, marking unexpanded branches with `...`) or interactive visual maps only when requested or when structure is clearer visually than in prose.
-3. **Lit-Knowledge Map (Pull-Only)**: Never output proactively. Render only when the user explicitly asks for lit knowledge or learning progress, strictly reflecting in-session coverage and evidence. Preserve the labels as **coverage-depth names only**: `Lit (50%)`, `Partially Lit`, `Unlit (...)`, and `Deep-Lit (100%)`. Pair covered items with a separate evidence status (`Covered`, `Demonstrated`, `Uncertain`, or `Needs review`) and the supporting evidence. Never mark a topic Demonstrated from assistant coverage alone; with empty history, report that no in-session items can be lit or demonstrated.
+Render the Lit-Knowledge Map only when the learner asks for lit knowledge or learning progress. Base it only on this session's coverage and evidence plus any learning log the learner supplied. Use these depth labels exactly: `Lit (50%)`, `Partially Lit`, `Unlit (...)`, `Deep-Lit (100%)`. Pair each topic with its evidence status and the evidence behind it. With no session history and no log, say that nothing is lit or demonstrated yet.

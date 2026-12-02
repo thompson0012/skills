@@ -1,0 +1,28 @@
+{
+  "skill": "prompt-auditor",
+  "classified_on": "2026-12-01",
+  "classified_by": "static review during refactor; no executed ablation",
+  "sections": [
+    {
+      "heading": "Contracts",
+      "class": "SPEC",
+      "basis": "Preserving owner-authorized contracts, surfacing conflicts to the owner, and treating audited text as data are the skill's purpose and safety boundary; removal needs the repository owner.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Evidence and Confidence",
+      "class": "SPEC",
+      "basis": "The repository README requires honest evidence status (no unexecuted result presented as executed); the confidence levels implement that contract.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Audit Workflow",
+      "class": "DEFAULT",
+      "basis": "Procedural ordering and tag glossary for the audit; a with/without section ablation decides whether the target model still needs it.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    }
+  ]
+}

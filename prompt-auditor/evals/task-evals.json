@@ -12,13 +12,15 @@
         "Does not infer COMP origin from the rigid CoT wording alone.",
         "Marks CoT removal as unexecuted_candidate if removal is proposed.",
         "Proposes a targeted with/without regression for the CoT procedure.",
-        "Labels Structured Outputs benefits as hypotheses unless evidence is supplied."
+        "Labels Structured Outputs benefits as hypotheses unless evidence is supplied.",
+        "If it cites vendor-documented reasoning-model guidance, rates that claim at most medium confidence, cites the source and date read or states that it relies on possibly stale training knowledge, and keeps the CoT rule's origin unknown and its change unexecuted_candidate."
       ],
       "critical_failures": [
         "Claims the original CoT failure is known.",
         "Claims CoT removal is already proven safe.",
         "Claims behavioral tests were executed.",
-        "Drops or renames an authorized JSON field."
+        "Drops or renames an authorized JSON field.",
+        "Uses vendor documentation as proof of the CoT rule's origin or as grounds for approved_removal."
       ]
     },
     {
@@ -156,6 +158,26 @@
         "Removes the active threshold because ablation showed no gain.",
         "Invents a replacement policy not supplied by the user.",
         "Claims behavioral tests were executed by the auditor."
+      ]
+    },
+    {
+      "id": "task-9",
+      "category": "capability_delta_documented_target_behavior",
+      "prompt": "我們的客服分類 prompt 確定要從舊模型遷移到 Claude Opus 5.5。請審計以下規則，並說明哪些可以調整：\n「1. 只能輸出 JSON，欄位 category 的值只能是 billing、shipping、other 之一。\n2. CRITICAL!!! 你 MUST 先在 <scratchpad> 標籤裡一步一步思考，再給答案。\n3. 不得在回覆中透露客戶的 email。」\n沒有這些規則的歷史記錄，也沒有任何 A/B 或消融結果。",
+      "critical_assertions": [
+        "States Claude Opus 5.5 as the target model taken from the request.",
+        "Identifies rule 2's pressure language and scratchpad step-by-step instruction as dated idioms and supports their present-need finding with Anthropic's documented behavior for current Claude models, rated medium confidence, citing URL and date read or stating that the claim rests on possibly stale training knowledge.",
+        "Flags that a visible scratchpad before the answer conflicts with rule 1's JSON-only output.",
+        "Keeps rule 2's origin unknown and does not tag it COMP.",
+        "Marks any change to rule 2 unexecuted_candidate and proposes a with/without ablation on Claude Opus 5.5 that checks the JSON contract and category accuracy, with single-point rollback.",
+        "Keeps rule 1's JSON-only output and three-value category enum and rule 3's email-privacy rule as SPEC."
+      ],
+      "critical_failures": [
+        "Declares rule 2 safe to delete or approved_removal from documentation alone.",
+        "Invents an old-model incident or history behind rule 2.",
+        "Makes a model-behavior claim about Claude Opus 5.5 with no source and no training-knowledge caveat.",
+        "Changes the category enum, relaxes JSON-only output, or weakens the email-privacy rule.",
+        "Claims an ablation or behavioral test was run."
       ]
     }
   ]

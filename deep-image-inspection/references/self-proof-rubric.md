@@ -1,36 +1,34 @@
 # Self-Proof Rubric for Formal Image Audits
 
-Load this reference for formal audit outputs, structured verification tables, or Tier 3 cases that need an explicit certainty/falsification breakdown; Tier 3 alone does not mandate the template. Every major visual finding must be traceable to the image without unstated assumptions. Image-only support must not be promoted to external fact.
+Use this rubric when the user asks for an audit report, or when a consequential decision needs a per-claim certainty breakdown. Every formal finding is traceable to the image without unstated assumptions; the evidence contract in `SKILL.md` still governs what the image can establish.
 
 ## Four Self-Proof Pillars
 
 ### 1. Spatial and Structural Anchor
-- Locate the evidence using clear spatial terms (quadrant, grid cell, relative offset, parent container, or layer).
-- If an item spans multiple regions or overlaps another element, note the overlapping boundaries.
+- Locate the evidence in clear spatial terms: quadrant, grid cell label from `image_tools.py grid`, pixel box from `crop` or `diff`, parent container, or layer.
+- When an item spans several regions or overlaps another element, note the overlapping boundaries.
 
 ### 2. Observable Visual Cue
-- Cite concrete, non-circular visual cues: contours, stroke weight, tonal/color contrast, texture, alignment, typography, or repetition.
-- State the observable cues before the interpretation in formal findings; this template is not required for trivial answers.
+- Cite concrete, non-circular cues: contours, stroke weight, tonal or colour contrast, texture, alignment, typography, or repetition.
+- State the cue first, then the interpretation.
 
-### 3. Counter-Hypothesis and Falsification Check
-- When a plausible alternative would change the answer or action, ask: *"What else could produce this visual pattern?"*
-- Check relevant primary confounders:
+### 3. Counter-Hypothesis Check
+- For each plausible alternative that would change the answer or action, ask what else could produce this visual pattern.
+- Check the confounders that apply:
   - Foreground/background occlusion or layer overlap
   - Compression artifacts, blur, motion smear, or glare
   - Visual lookalikes or cropped/partial framing
-  - Specialized color or intensity encoding (false color, heatmaps, inverted contrast)
-- If a decision-changing alternative cannot be ruled out from the image alone, downgrade certainty or escalate.
+  - Specialized colour or intensity encoding (false colour, heatmaps, inverted contrast)
+- If a decision-changing alternative survives, downgrade certainty or escalate.
 
-### 4. Certainty Tier and Defeasibility
-Assign one explicit status in a formal finding:
-- `confirmed`: Clear, unoccluded visual evidence directly supports the claim **within the current image**.
-- `inferred`: Supported by visual cues plus structural/domain reasoning where pixels alone are partial or indirect.
-- `ambiguous`: Multiple interpretations remain plausible due to low resolution, overlap, or visual similarity.
-- `occluded`: Blocked, cut off, or hidden behind another layer or boundary.
+### 4. Certainty Label and Defeasibility
+Give each formal finding one status:
+- `confirmed`: Clear, unoccluded visual evidence directly supports the claim within the current image.
+- `inferred`: Visual cues plus structural or domain reasoning support the claim where pixels alone are partial or indirect.
+- `ambiguous`: Several interpretations remain plausible because of low resolution, overlap, or visual similarity.
+- `occluded`: The evidence is blocked, cut off, or hidden behind another layer or boundary.
 
-`confirmed` never by itself establishes provenance, authenticity, transaction authorization, or another external fact. Enhanced or reconstructed pixels are not independent corroboration.
-
-For non-trivial, decision-relevant claims, state one concrete **defeasibility condition** (what original-resolution view, alternate angle, or external input would overturn or refine the claim). Do not manufacture a crop requirement when no crop could resolve the uncertainty.
+`confirmed` describes the current image only. For each decision-relevant claim, state one defeasibility condition: the original-resolution view, alternate angle, or external input that would overturn or refine it. Ask for a crop only when a crop could resolve the uncertainty.
 
 ## Formal Audit Output Template
 

@@ -87,6 +87,17 @@
       "expected_trigger": true,
       "expected_route": "skill-architect",
       "rationale": "Cross-skill architecture is architect-owned even when the skills already exist."
+    },
+    {
+      "id": "trig-11",
+      "type": "explicit_positive_upgrade_measurement",
+      "prompt": "新模型上線了，幫我對 knowledge-navigator 跑一次有無 skill 的對照評測，看每個段落在新模型上還有沒有貢獻。",
+      "expected_trigger": true,
+      "expected_route": "skill-architect",
+      "consult": [
+        "prompt-auditor"
+      ],
+      "rationale": "Running paired and per-section evals is architect-owned; deciding which rules retire afterwards is consulted with prompt-auditor."
     }
   ]
 }

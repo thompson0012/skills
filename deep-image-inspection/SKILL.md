@@ -1,44 +1,39 @@
 ---
 name: deep-image-inspection
-description: Principle-first guide for thorough multimodal image inspection on dense UI screenshots, charts/dashboards, small or degraded text, tables, technical diagrams, multi-object counting, visual diffs, occluded scenes, and high-stakes visual verification. Normally use direct execution for clear, single-target, low-stakes visual questions; do not use for general text/code tasks without images.
+description: Thorough image inspection with pixel-measuring tools for dense UI screenshots, charts and dashboards, small or degraded text, tables, technical diagrams, object counts, before/after comparisons, occluded scenes, and visual checks behind consequential decisions. Not for text-only tasks or quick questions about clear, single-subject images.
 ---
 
 # deep-image-inspection
 
-## Core Objective
+Report what an image actually shows, tie every task-critical claim to a visible location, and say plainly what the image cannot settle.
 
-Maximize visual accuracy without wasting tokens: stay fast and direct on clear images, and escalate proportionally on dense, degraded, occluded, or high-stakes visuals.
+## Evidence Contract
 
-## Routing and Minimum Tiers
+- Pixels show content, not authority. Provenance, authenticity, and real-world approval (a payment, an access grant, a safety sign-off) come from an authorized external system, record, or person; name the one the decision needs.
+- Transcribe only what is legible. Mark the rest resolution-limited, ambiguous, or occluded, and name the input that would resolve it (an original-resolution file, another angle, the source record). Leave missing digits and hidden facts blank; never guess them.
+- Crops, upscales, enhancements, grids, and overlays are views of the same pixels. Keep the original in view for context and cite derived views as reading aids; upscaling adds no source detail, and a derived view never counts as independent corroboration.
+- Every exhaustive or absence claim ("all deprecated nodes", "nothing else changed") states its covered scope, including margins, legends, headers, and footers where they apply. Report cut-off or occluded areas that bear on the task as uninspected.
+- When an answer feeds a consequential decision, check the alternative readings that would change it. If one survives, report the uncertainty and route the decision to the external authority.
 
-Task class starts an appropriate minimum; it does not prove completion or require unlimited passes. Tiers coordinate evidence and risk, not invariant private reasoning, tool-call counts, or visible output ceremony. Complexity and consequence are separate axes.
+## Inspection Approach
 
-- **Direct execution — Normal route for clear, single-target, low-stakes queries**: Do not load this skill merely to force an inspection template.
-- **Tier 1 — Quick Grounded Pass (when this skill is explicitly invoked or already loaded)**: Answer directly. Use a brief location or observable cue only when it helps ground the answer; trivial answers do not require formal Region + Cue. Mention task-relevant cutoff or contrast limits, and skip multi-pass templates.
-- **Tier 2 — Focused Inspection (dense/multi-element visuals, extraction, counting, UI/diagrams, or visual diffs)**: Ground key claims and inspect the regions the task requires. For exhaustive or absence claims, define and cover the relevant scope, including applicable margins, legends, headers/footers, and overlaps. Additional passes still follow the exit policy below.
-- **Tier 3 — Escalated Verification (unreliable critical pixels, heavy occlusion, anomaly/tamper questions, or high-consequence decisions)**: Test alternatives that could change the answer or action, and preserve uncertainty. Image inspection alone cannot establish provenance, authenticity, or real-world authorization; high-risk decisions require the appropriate external ground truth, authority, or human gate.
+Match effort to the image's density and to what the answer will be used for. A clear, single-subject question gets a direct answer. Dense layouts, extraction, counts, comparisons, and degraded or high-stakes images get inspected region by region until each task-critical claim has a visible basis.
 
-## Evidence Sufficiency and Exit Policy
+Describe what is drawn before naming what it usually means: altered, cropped, or unusual images often break the familiar template.
 
-Before concluding, ensure that the required evidence is observably sufficient:
+Before an extra pass, crop, or tool run, name the open question and the observation that could change the answer. Stop when the evidence settles the question or when another view would show no new pixels, then report what remains open.
 
-1. Each task-critical claim has a locatable visual basis.
-2. Every exhaustive or absence claim states its covered scope; cutoff and occluded regions are not treated as inspected.
-3. Task-relevant cutoff, occlusion, and unresolved blind spots are disclosed.
-4. Plausible alternatives that would change the answer or action are counter-checked or explicitly escalated.
-5. Real-world high-risk approval or action has external authorization; pixels alone are not approval.
+## Measuring Tools
 
-Before an extra pass, crop, rotation, or enhancement, identify the unresolved question and an observation that could change the answer. Prefer the cheapest reversible capability likely to resolve it. Retain the original/global image for context; derivatives are views of the same evidence, not independent corroboration. Zoom cannot restore absent source detail, and enhanced or reconstructed pixels must never be presented as independent evidence.
+`scripts/image_tools.py` (Python 3 and Pillow) gives exact measurements wherever a shell can run it. Every command prints JSON, with boxes as `[x0, y0, x1, y1)` pixels in the stored image.
 
-Stop when evidence is sufficient. If another view adds no information, stop repeating it. If the critical region remains illegible or occluded, mark it resolution-limited, ambiguous, or occluded and state the exact additional input or authority needed; never guess missing digits or facts. Escalate unresolved high-consequence uncertainty rather than converting it into a confident answer.
+- **Comparing two versions**: `diff BEFORE AFTER --overlay out.png` lists every changed region with its box. Read each region in both images to say what changed, and cite the full-frame pixel diff and its threshold as the scope when stating that nothing else changed. Images of different sizes need a shared crop first.
+- **Counting or locating many items**: `grid IMAGE --rows R --cols C -o out.png` labels cells (A1, A2, ... B1) so counts can be tallied cell by cell and locations named by label.
+- **Small or dense text**: `crop IMAGE --box x0,y0,x1,y1 -o out.png` cuts a native-resolution region; `--scale N` enlarges it for reading.
+- **Unknown resolution or orientation**: `info IMAGE` reports size, mode, format, and EXIF orientation.
 
-## Timeless Inspection Principles
+Without a shell, inspect the image directly under the same evidence contract.
 
-1. **Pixels Over Priors**: Ground observations in concrete, non-circular cues (contours, strokes, contrast, alignment, relative position, encoding) before naming or interpreting them. Never let familiar templates overwrite anomalous, cropped, or altered pixels.
-2. **Task-Matched Lenses**: Use **Spatial**, **Detail**, or **Aesthetic/Encoding** inspection as the task demands; target re-inspection to unresolved regions rather than repeating a fixed ritual.
-3. **Calibrated Uncertainty**: Absence is not established by a quick glance, and fluent reasoning does not increase pixel fidelity. Downgrade certainty when competing interpretations remain plausible.
-4. **Proportional Evidence Output**: Give trivial answers directly. On analytical, contested, or multi-part findings, provide concise **Region + Observable Cue** grounding. Use formal certainty tags and falsification tables only when requested or needed for a consequential audit.
+## Reporting
 
-## Deferred Reference
-
-- Read `references/self-proof-rubric.md` for formal audit reports, structured verification tables, or a needed certainty/falsification breakdown. Tier 3 alone does not require a visible formal template.
+Lead with the answer. For multi-part or contested findings, ground each claim in its region and the visible cue behind it (contour, colour, alignment, text). Use the finding template and certainty labels in `references/self-proof-rubric.md` when the user asks for an audit report or a consequential decision needs a per-claim certainty breakdown.

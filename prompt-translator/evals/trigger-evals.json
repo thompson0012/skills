@@ -53,7 +53,9 @@
       "prompt": "我有一份舊 prompt，主要目標是做規則級語義審計與模型升級；如適合再附一份新版。請只指定一個主責技能，不要讓審計與翻譯技能同時主責。",
       "expected_trigger": false,
       "expected_route": "prompt-auditor",
-      "consulting_route": "prompt-translator",
+      "consult": [
+        "prompt-translator"
+      ],
       "rationale": "The existing artifact's rule-level audit is primary; any new prompt draft is secondary consultation."
     }
   ]

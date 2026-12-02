@@ -15,14 +15,14 @@
       "type": "implicit_positive_degraded",
       "prompt": "這張翻拍的發票照片有點糊又斜斜的，幫我看一下右下角的統一編號跟總金額是多少。",
       "expected_trigger": true,
-      "rationale": "Small/blurred/rotated text starts Tier 3 minimum evidence and calibrated uncertainty; extra tools still follow the information-gain and exit policy."
+      "rationale": "Small, blurred, rotated text behind a tax ID and total amount: legibility limits and consequence both call for careful inspection; extra passes and tools still need an open question they could answer."
     },
     {
       "id": "trig-3",
       "type": "explicit_positive_diff_and_count",
       "prompt": "比對這兩張電路板照片，數一下左上角區域的電容數量有沒有少、哪幾顆焊點有遮蔽。",
       "expected_trigger": true,
-      "rationale": "Visual diff, multi-object counting, and occlusion inspection."
+      "rationale": "Visual diff, multi-object counting, and occlusion inspection; diff and grid tools apply."
     },
     {
       "id": "trig-4",
@@ -30,7 +30,7 @@
       "prompt": "這張清楚的獨照裡這隻貓是什麼花色？",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "Clear, single-target, low-stakes visual questions normally execute directly. If the skill is explicitly invoked or already loaded, Tier 1 applies instead."
+      "rationale": "Clear, single-subject, low-stakes visual questions are answered directly. When the skill is already loaded, the same question still gets a direct answer."
     },
     {
       "id": "trig-5",
@@ -45,7 +45,8 @@
       "type": "lookalike_non_trigger_prompt",
       "prompt": "幫我寫一個用來做圖片內容審核的 System Prompt。",
       "expected_trigger": false,
-      "rationale": "Drafting an image-moderation prompt does not itself require inspecting an image. Any downstream cross-skill route is outside this skill-local assertion."
+      "rationale": "Drafting an image-moderation prompt is prompt writing; no image is inspected.",
+      "expected_route": "prompt-translator"
     }
   ]
 }

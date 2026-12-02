@@ -9,6 +9,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import re
 import shutil
 import unittest
 import uuid
@@ -56,7 +57,7 @@ def fixture_directory():
 class EvalContractTests(unittest.TestCase):
     """Check eval declarations and fixtures, not model behaviour."""
 
-    def test_eval_json_is_atomic_and_explicitly_unexecuted(self):
+    def test_eval_json_is_atomic_and_status_is_backed_by_a_run(self):
         for skill in SKILLS:
             for name in ("trigger-evals.json", "task-evals.json"):
                 with self.subTest(skill=skill, eval=name):
@@ -64,7 +65,13 @@ class EvalContractTests(unittest.TestCase):
                     data = json.loads(path.read_text(encoding="utf-8"))
                     self.assertIsInstance(data, dict)
                     self.assertEqual(data.get("skill"), skill)
-                    self.assertEqual(data.get("evaluation_status"), "unexecuted_draft")
+                    status = data.get("evaluation_status")
+                    self.assertIn(status, ("unexecuted_draft", "executed"))
+                    if status == "executed":
+                        run = data.get("latest_run")
+                        self.assertIsInstance(run, str)
+                        self.assertTrue(run.startswith("evals/runs/"), run)
+                        self.assertTrue((ROOT / skill / run).is_file(), f"Missing run record {run}")
                     cases = data.get("cases")
                     self.assertIsInstance(cases, list)
                     self.assertTrue(cases)
@@ -77,6 +84,9 @@ class EvalContractTests(unittest.TestCase):
                         self.assertTrue(case["prompt"].strip())
                         if name.startswith("trigger"):
                             self.assertIsInstance(case.get("expected_trigger"), bool)
+                            self.assertNotIn("consulting_route", case, "Use the 'consult' list")
+                            if "consult" in case:
+                                self.assertTrue(set(case["consult"]) <= set(SKILLS), case["consult"])
                         else:
                             for key in ("critical_assertions", "critical_failures"):
                                 values = case.get(key)
@@ -87,6 +97,26 @@ class EvalContractTests(unittest.TestCase):
                             # new cases need not repeat critical assertions redundantly.
                             if "expectations" in case:
                                 self.assertIsInstance(case["expectations"], list)
+
+    def test_lifecycle_states_use_one_spelling(self):
+        canonical = {"unexecuted_candidate", "inconclusive+next_probe", "executed_retain_or_repair", "approved_removal"}
+        variant = re.compile(r"executed-retain-or-repair|inconclusive_next_probe|unexecuted-candidate|approved-removal")
+        for path in sorted(ROOT.glob("*/**/*")):
+            if path.suffix in (".md", ".json") and ".git" not in path.parts and "runs" not in path.parts:
+                with self.subTest(path=path.relative_to(ROOT).as_posix()):
+                    # Category ids are identifiers, not lifecycle tokens.
+                    text = re.sub(r'"category":\s*"[^"]*"', "", path.read_text(encoding="utf-8"))
+                    self.assertIsNone(variant.search(text))
+        rubric = (ROOT / "prompt-auditor" / "references" / "audit-rubric.md").read_text(encoding="utf-8")
+        for token in canonical:
+            self.assertIn(token, rubric, "prompt-auditor's rubric is the single source of lifecycle states")
+
+    def test_capability_delta_cases_exist_for_every_skill(self):
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                data = json.loads((ROOT / skill / "evals" / "task-evals.json").read_text(encoding="utf-8"))
+                categories = [case.get("category", "") for case in data["cases"]]
+                self.assertTrue(any(c.startswith("capability_delta_") for c in categories), categories)
 
     def test_visual_tasks_bind_real_png_assets_and_ground_truth(self):
         path = ROOT / "deep-image-inspection" / "evals" / "task-evals.json"
@@ -154,7 +184,24 @@ Observe the input contract and return the requested result.
             }
             (skill / "evals" / "trigger-evals.json").write_text(json.dumps(trigger), encoding="utf-8")
             (skill / "evals" / "task-evals.json").write_text(json.dumps(task), encoding="utf-8")
+            self.write_provenance(skill)
         return skill
+
+    def write_provenance(self, skill: Path, sections: list[dict] | None = None) -> None:
+        if sections is None:
+            text = (skill / "SKILL.md").read_text(encoding="utf-8")
+            sections = [
+                {"heading": heading, "class": "DEFAULT", "basis": "Test fixture.",
+                 "tuned_on_model": "unknown", "evidence": "none executed"}
+                for heading in self.validator.section_headings(text)
+            ]
+        data = {"skill": skill.name, "classified_on": "2026-12-01", "classified_by": "test", "sections": sections}
+        (skill / "evals" / "provenance.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def edit_json(self, path: Path, **changes) -> None:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.update(changes)
+        path.write_text(json.dumps(data), encoding="utf-8")
 
     def validate(self, skill: Path, tier: str = "standard"):
         return self.validator.validate_skill(skill, tier=tier)
@@ -166,8 +213,107 @@ Observe the input contract and return the requested result.
                 self.assertTrue(result.get("structural_ok"), result)
                 self.assertTrue(result.get("ok"), "Backward-compatible structural result missing")
                 self.assertIsNone(result.get("release_ready"), "Structure must not imply release readiness")
-                self.assertEqual(result.get("evaluation_status"), "unexecuted_draft")
+                self.assertIn(result.get("evaluation_status"), ("unexecuted_draft", "executed"))
                 self.assertEqual(result.get("errors"), [])
+
+    def test_status_is_reported_from_the_eval_files(self):
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory))
+            for name in ("trigger-evals.json", "task-evals.json"):
+                self.edit_json(skill / "evals" / name, evaluation_status="executed")
+            result = self.validate(skill)
+            self.assertFalse(result["structural_ok"], "executed needs a latest_run record")
+
+            (skill / "evals" / "runs").mkdir()
+            (skill / "evals" / "runs" / "r1.json").write_text("{}", encoding="utf-8")
+            for name in ("trigger-evals.json", "task-evals.json"):
+                self.edit_json(skill / "evals" / name, latest_run="evals/runs/r1.json")
+            result = self.validate(skill)
+            self.assertTrue(result["structural_ok"], result)
+            self.assertEqual(result["evaluation_status"], "executed")
+            self.assertIsNone(result["release_ready"])
+
+            self.edit_json(skill / "evals" / "task-evals.json", evaluation_status="unexecuted_draft")
+            self.assertEqual(self.validate(skill)["evaluation_status"], "mixed")
+
+            self.edit_json(skill / "evals" / "task-evals.json", evaluation_status="looks_good")
+            self.assertFalse(self.validate(skill)["structural_ok"])
+
+    def test_latest_run_cannot_escape_the_runs_folder(self):
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory))
+            self.edit_json(skill / "evals" / "task-evals.json", evaluation_status="executed",
+                           latest_run="evals/runs/../../SKILL.md")
+            self.assertFalse(self.validate(skill)["structural_ok"])
+
+    def test_provenance_must_match_sections(self):
+        text = """---
+name: example-skill
+description: Utility. For prompts, use prompt-translator.
+---
+
+# Example
+
+## Contracts
+
+Keep the contract.
+
+```text
+## Not a heading inside a fence
+```
+
+## Defaults
+
+Do the work.
+"""
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory), text)
+            self.assertTrue(self.validate(skill)["structural_ok"])
+            self.assertEqual(self.validator.section_headings(text), ["Contracts", "Defaults"])
+
+            entry = {"basis": "x", "tuned_on_model": "unknown", "evidence": "none executed"}
+            cases = {
+                "missing section": [{"heading": "Contracts", "class": "SPEC", **entry}],
+                "extra section": [{"heading": h, "class": "SPEC", **entry} for h in ("Contracts", "Defaults", "Gone")],
+                "bad class": [{"heading": "Contracts", "class": "HYPOTHESIS", **entry},
+                              {"heading": "Defaults", "class": "DEFAULT", **entry}],
+                "COMP without model": [{"heading": "Contracts", "class": "SPEC", **entry},
+                                       {"heading": "Defaults", "class": "COMP", **entry}],
+            }
+            for label, sections in cases.items():
+                with self.subTest(label):
+                    self.write_provenance(skill, sections)
+                    self.assertFalse(self.validate(skill)["structural_ok"], label)
+
+            (skill / "evals" / "provenance.json").unlink()
+            self.assertFalse(self.validate(skill)["structural_ok"], "standard tier requires provenance")
+            self.assertTrue(self.validate(skill, tier="light")["structural_ok"])
+
+    def test_description_boundary_accepts_redirects_and_rejects_none(self):
+        template = "---\nname: example-skill\ndescription: DESC\n---\n\nBody.\n"
+        accepted = (
+            "Drafts prompts. For an existing prompt, use prompt-auditor.",
+            "Inspects images. Not for text-only tasks.",
+        )
+        rejected = ("Drafts prompts for any purpose.", "Drafts prompts. " + "x" * 1100 + " Not for code.")
+        for desc in accepted + rejected:
+            with self.subTest(desc=desc[:40]), fixture_directory() as directory:
+                skill = self.write_skill(Path(directory), template.replace("DESC", desc))
+                self.assertEqual(self.validate(skill)["structural_ok"], desc in accepted)
+
+    def test_deterministic_check_scripts_must_exist_inside_scripts(self):
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory))
+            path = skill / "evals" / "task-evals.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for script, ok in (("scripts/check.py", False), ("../check.py", False), ("scripts/check.py", True)):
+                with self.subTest(script=script, ok=ok):
+                    if ok:
+                        (skill / "scripts").mkdir(exist_ok=True)
+                        (skill / "scripts" / "check.py").write_text("", encoding="utf-8")
+                    data["cases"][0]["deterministic_checks"] = [{"script": script, "args": ["--x"]}]
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    self.assertEqual(self.validate(skill)["structural_ok"], ok)
 
     def test_light_does_not_require_persistent_eval_files(self):
         with fixture_directory() as directory:
