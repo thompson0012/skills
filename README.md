@@ -26,7 +26,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [plain-explainer/](plain-explainer/) | 將複雜概念、數十至數百年濃縮專業知識與密集術語解壓縮為對齊目標受眾生活經驗與認知水平的白話表達（上下知識、排錯邊界、類比斷點與高槓桿認知技巧），在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP，保護 `SPEC`，分離歷史來源與現況需求，以三級信心與四態生命週期決定去留。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 從模糊或口語需求起草新的 Prompt、System Prompt、Agent 指令與 Sub-agent 委派簡報，依風險分級設定控制邊界與目標模型適配契約。 | 純文字無 Shell（連網為可選） |
-| [skill-architect/](skill-architect/) | 以 TASA 原則設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、provenance 分類、升級消融解讀）。 | 純文字無 Shell |
+| [skill-architect/](skill-architect/) | 以 TASA 原則與步速分層（慢：契約、中：設計與消融啟發、快：開放格式綁定）設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、含 `guards`/`retire_when` 的 provenance 分類、升級消融解讀）。 | 純文字無 Shell |
 
 ## 倉庫拓樸
 
@@ -43,18 +43,20 @@ skills/
 │       ├── tools/             # （可選）評測期基準驗證工具
 │       └── runs/              # harness/run_evals.py 產生的執行記錄
 ├── harness/                   # 世界 B：開發期結構檢查與模型評測工具
-│   ├── validate_skill.py      # 結構與契約檢查
-│   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner
+│   ├── validate_skill.py      # 結構與契約檢查（支援 Agent Skills 開放標準欄位）
+│   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner（支援 --ablation-scope guarded）
 │   └── adapters/
 │       └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
-└── tests/                     # 確定性回歸測試（含獨立性與無 Shell 契約測試）
+├── standards/                 # 多個 Skill 共用的標準正本（各 Skill 逐字內嵌，由測試比對防漂移）
+│   └── lifecycle-states.md    # 規則退役四態標準正本
+└── tests/                     # 確定性回歸測試（含獨立性、無 Shell 與內嵌標準一致性檢查）
 ```
 
 - **SPEC**：擁有者授權的契約、權威或認識論底線。只有擁有者能改；評測結果只能作為修改請求依據。
 - **DEFAULT**：工作預設與輸出啟發。由跨模型消融結果決定去留。
 - **COMP**：針對特定已命名模型的補丁（必須寫明 `tuned_on_model`）。來源不明歸 `DEFAULT`。
 
-完整評測與生命週期規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)。
+完整評測與壓縮規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)，格式與 schema 綁定見 [binding.md](skill-architect/references/binding.md)，跨 Skill 共用的四態生命週期正本見 [lifecycle-states.md](standards/lifecycle-states.md)。
 
 ## 驗證（開發與評測期）
 

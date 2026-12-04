@@ -2,16 +2,20 @@
 
 Load for lifecycle entry criteria, classification boundaries, documented-behavior lookups, human-AI SOP audits, or regression and rollback planning.
 
+<!-- standard:lifecycle-states v1 -->
 ## Lifecycle States
 
 | State | Enter when | Then |
 |---|---|---|
-| `unexecuted_candidate` | A change is proposed and no behavioral run covers it. Changes backed by static review or documented behavior (low or medium confidence) stay here. | Propose the discriminating probe. Describe the change as a candidate, not as safe. |
-| `inconclusive+next_probe` | Runs exist but coverage is insufficient (for example, normal cases only) or results are mixed. | Name the smallest probe that would decide it and a review trigger. |
-| `executed_retain_or_repair` | A run failed a predefined criterion or regressed an active contract. | Retain or repair the item; roll back only the offending edit and keep independent edits that passed. |
-| `approved_removal` | Predefined non-regression checks passed on the target model, tools, and fixtures (high confidence), and any required authorization is recorded. | Remove with single-point rollback. High-risk or irreversible removal always needs the valid owner or safety gate. |
+| `unexecuted_candidate` | A change is proposed and no behavioral run covers it. Changes backed only by static review or documented vendor behavior stay here. | Propose the smallest discriminating with/without probe. Describe the change as a candidate, not as safe. |
+| `inconclusive+next_probe` | Runs exist but coverage is insufficient (for example, no predefined non-regression criteria, normal cases only, or too few samples for the risk) or results are mixed. | Define any missing non-regression criteria, name the smallest probe that would decide it (edge or adversarial cases, or repeats), and set a review trigger. |
+| `executed_retain_or_repair` | A run failed a predefined criterion or regressed an active contract. | Retain or repair the item. Roll back only the offending edit and keep independent edits that passed. |
+| `approved_removal` | Predefined non-regression checks passed on the target model, tools, and fixtures, and any required authorization is recorded. | Remove with single-point rollback. High-risk or irreversible removal always needs the valid owner or safety gate. |
 
-Spell the four states exactly as above so audit records stay consistent across runs.
+Spell the four states exactly as written so records stay comparable across runs and skills.
+<!-- /standard:lifecycle-states -->
+
+In this rubric's confidence terms, `low` and `medium` evidence keeps a change at `unexecuted_candidate`, and `approved_removal` needs `high`.
 
 ## Classification Traps
 

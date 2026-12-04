@@ -108,9 +108,44 @@ class EvalContractTests(unittest.TestCase):
                     # Category ids are identifiers, not lifecycle tokens.
                     text = re.sub(r'"category":\s*"[^"]*"', "", path.read_text(encoding="utf-8"))
                     self.assertIsNone(variant.search(text))
-        rubric = (ROOT / "prompt-auditor" / "references" / "audit-rubric.md").read_text(encoding="utf-8")
+        standard_path = ROOT / "standards" / "lifecycle-states.md"
+        standard_text = standard_path.read_text(encoding="utf-8")
         for token in canonical:
-            self.assertIn(token, rubric, "prompt-auditor's rubric is the single source of lifecycle states")
+            self.assertIn(token, standard_text, "standards/lifecycle-states.md is the canonical source of lifecycle states")
+
+    def test_embedded_standards_match_canonical_verbatim(self):
+        block_re = re.compile(
+            r"(<!-- standard:([a-z0-9-]+) v\d+ -->\n.*?\n<!-- /standard:\2 -->)",
+            re.DOTALL,
+        )
+        canonical_blocks: dict[str, str] = {}
+        for std_file in sorted((ROOT / "standards").glob("*.md")):
+            matches = block_re.findall(std_file.read_text(encoding="utf-8"))
+            self.assertEqual(len(matches), 1, f"{std_file} must define exactly one standard block")
+            full_block, name = matches[0]
+            canonical_blocks[name] = full_block
+        self.assertIn("lifecycle-states", canonical_blocks)
+
+        embedded_sites: dict[str, list[str]] = {name: [] for name in canonical_blocks}
+        for skill in SKILLS:
+            for doc in [ROOT / skill / "SKILL.md"] + sorted((ROOT / skill / "references").glob("*.md")):
+                text = doc.read_text(encoding="utf-8")
+                rel = doc.relative_to(ROOT).as_posix()
+                for full_block, name in block_re.findall(text):
+                    self.assertIn(name, canonical_blocks, f"{rel} embeds unknown standard '{name}'")
+                    self.assertEqual(
+                        full_block,
+                        canonical_blocks[name],
+                        f"{rel} embedded standard '{name}' drifted from standards/{name}.md",
+                    )
+                    embedded_sites[name].append(rel)
+        self.assertEqual(
+            sorted(embedded_sites["lifecycle-states"]),
+            [
+                "prompt-auditor/references/audit-rubric.md",
+                "skill-architect/references/eval-and-compression.md",
+            ],
+        )
 
     def test_capability_delta_cases_exist_for_every_skill(self):
         for skill in SKILLS:
@@ -463,6 +498,113 @@ Read POINTER.
             self.assertEqual(exit_code, 0)
             self.assertIn("STRUCTURE", output.getvalue().upper())
             self.assertNotIn("[PASS]", output.getvalue())
+
+    def test_open_standard_frontmatter_fields_and_host_extension_warning(self):
+        text = """---
+name: example-skill
+description: Utility for testing. Not for direct execution.
+license: Apache-2.0
+compatibility: Requires network access
+allowed-tools: Read Grep
+metadata:
+  author: example-org
+  version: "3.0"
+---
+
+# Example
+
+## Rules
+
+Keep the contract.
+"""
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory), text)
+            fm = self.validator.parse_frontmatter(text)
+            self.assertEqual(fm["license"], "Apache-2.0")
+            self.assertEqual(fm["metadata"], {"author": "example-org", "version": "3.0"})
+            result = self.validate(skill)
+            self.assertTrue(result["structural_ok"], result)
+
+        host_text = """---
+name: example-skill
+description: Human-only utility summary.
+disable-model-invocation: true
+---
+
+# Example
+
+## Rules
+
+Keep the contract.
+"""
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory), host_text)
+            result = self.validate(skill)
+            self.assertTrue(result["structural_ok"], result)
+            self.assertTrue(any("host extension" in w.lower() for w in result["warnings"]), result)
+
+        bad_meta = """---
+name: example-skill
+description: Utility. Not for direct execution.
+metadata:
+  version: 3.0
+---
+
+Body.
+"""
+        with self.assertRaises(self.validator.FrontmatterError):
+            self.validator.parse_frontmatter(bad_meta)
+
+        bad_compat = "---\nname: example-skill\ndescription: Utility. Not for direct execution.\ncompatibility: " + ("x" * 501) + "\n---\n\nBody.\n"
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory), bad_compat)
+            self.assertFalse(self.validate(skill)["structural_ok"])
+
+    def test_provenance_guards_and_retire_when_validation(self):
+        text = """---
+name: example-skill
+description: Utility. Not for direct execution.
+---
+
+# Example
+
+## Contracts
+
+Keep the contract.
+
+## Defaults
+
+Do the work.
+"""
+        with fixture_directory() as directory:
+            skill = self.write_skill(Path(directory), text)
+            base = {"basis": "x", "tuned_on_model": "unknown", "evidence": "none executed"}
+            good = [
+                {"heading": "Contracts", "class": "SPEC", **base, "guards": ["task-1"], "retire_when": "owner revokes"},
+                {"heading": "Defaults", "class": "DEFAULT", **base, "guards": ["task-1"], "retire_when": "ablation passes"},
+            ]
+            self.write_provenance(skill, good)
+            result = self.validate(skill)
+            self.assertTrue(result["structural_ok"], result)
+
+            bad_cases = {
+                "unknown guard id": [
+                    {"heading": "Contracts", "class": "SPEC", **base, "guards": ["task-1"], "retire_when": "owner revokes"},
+                    {"heading": "Defaults", "class": "DEFAULT", **base, "guards": ["task-999"], "retire_when": "ablation passes"},
+                ],
+                "empty DEFAULT guards": [
+                    {"heading": "Contracts", "class": "SPEC", **base, "guards": ["task-1"], "retire_when": "owner revokes"},
+                    {"heading": "Defaults", "class": "DEFAULT", **base, "guards": [], "retire_when": "ablation passes"},
+                ],
+                "blank retire_when": [
+                    {"heading": "Contracts", "class": "SPEC", **base, "guards": ["task-1"], "retire_when": ""},
+                    {"heading": "Defaults", "class": "DEFAULT", **base, "guards": ["task-1"], "retire_when": "ablation passes"},
+                ],
+            }
+            for label, sections in bad_cases.items():
+                with self.subTest(label):
+                    self.write_provenance(skill, sections)
+                    self.assertFalse(self.validate(skill)["structural_ok"], label)
 
 
 if __name__ == "__main__":

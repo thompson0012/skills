@@ -389,8 +389,40 @@ def compare(rate: dict[tuple[str, str], float], cases: list[str], with_: str, wi
     }
 
 
+def load_provenance(skill_dir: Path) -> dict[str, dict[str, Any]]:
+    path = skill_dir / "evals" / "provenance.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries: dict[str, dict[str, Any]] = {}
+    for entry in data.get("sections", []):
+        if isinstance(entry, dict) and isinstance(entry.get("heading"), str):
+            entries[entry["heading"]] = entry
+    return entries
+
+
+def cases_for_variant(
+    variant: str,
+    task_cases: list[dict[str, Any]],
+    provenance_entries: dict[str, dict[str, Any]],
+    regression_sample: list[str],
+    ablation_scope: str,
+) -> list[dict[str, Any]]:
+    if ablation_scope != "guarded" or not variant.startswith("minus:"):
+        return task_cases
+    heading = variant[len("minus:"):]
+    entry = provenance_entries.get(heading, {})
+    guards = entry.get("guards")
+    if not isinstance(guards, list) or not guards:
+        return task_cases
+    wanted_ids = set(guards) | set(regression_sample)
+    selected = [c for c in task_cases if c.get("id") in wanted_ids]
+    return selected or task_cases
+
+
 def summarize(task: list[dict[str, Any]], trigger: list[dict[str, Any]], variants: list[str],
-              provenance: dict[str, str], repeat: int) -> dict[str, Any]:
+              provenance: dict[str, str], repeat: int,
+              provenance_entries: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     summary: dict[str, Any] = {"variants": {}, "notes": []}
     for variant in variants:
         own = [s for s in task if s["variant"] == variant]
@@ -408,6 +440,7 @@ def summarize(task: list[dict[str, Any]], trigger: list[dict[str, Any]], variant
     if "full" in variants and "none" in variants:
         summary["skill_effect"] = compare(rate, case_ids, "full", "none")
     sections = {}
+    entries = provenance_entries or {}
     for variant in variants:
         if not variant.startswith("minus:") or "full" not in variants:
             continue
@@ -415,6 +448,11 @@ def summarize(task: list[dict[str, Any]], trigger: list[dict[str, Any]], variant
         result = compare(rate, case_ids, "full", variant)
         result["class"] = provenance.get(heading, "unclassified")
         result["no_measured_contribution"] = bool(result["compared_cases"]) and not result["cases_helped"]
+        entry = entries.get(heading, {})
+        if isinstance(entry.get("guards"), list):
+            result["guards"] = entry["guards"]
+        if isinstance(entry.get("retire_when"), str):
+            result["retire_when"] = entry["retire_when"]
         sections[heading] = result
         if result["no_measured_contribution"] and result["class"] == "SPEC":
             summary["notes"].append(f"'{heading}' is SPEC: removal needs its owner whatever this run shows.")
@@ -480,6 +518,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--references", choices=("inline", "omit"), default="inline",
                         help="inline approximates on-demand loading by giving the model every reference file.")
+    parser.add_argument("--ablation-scope", choices=("all", "guarded"), default="all",
+                        help="guarded runs each minus:<section> only on its provenance guards + regression_sample.")
     parser.add_argument("--model-label", default="", help="Model id to record when the adapter does not report one.")
     parser.add_argument("--skills-root", type=Path, help="Folder of sibling skills for trigger routing (default: parent).")
     parser.add_argument("--out", type=Path, help="Run record path (default: <skill>/evals/runs/<run-id>.json).")
@@ -504,15 +544,26 @@ def main(argv: list[str] | None = None) -> int:
         wanted = set(args.cases.split(",")) if args.cases else None
         evals = {kind: load_evals(skill_dir, kind) for kind in kinds}
         cases = {kind: [c for c in evals[kind]["cases"] if wanted is None or c.get("id") in wanted] for kind in kinds}
+        provenance_entries = load_provenance(skill_dir)
+        regression_sample = (
+            [cid for cid in evals["task"].get("regression_sample", []) if isinstance(cid, str)]
+            if "task" in evals else []
+        )
         catalog = skill_catalog(args.skills_root.resolve() if args.skills_root else skill_dir.parent)
-        task_units = [(c, v, s) for c in cases.get("task", []) for v in variants for s in range(args.repeat)]
+        task_units = [
+            (c, v, s)
+            for v in variants
+            for c in cases_for_variant(v, cases.get("task", []), provenance_entries, regression_sample, args.ablation_scope)
+            for s in range(args.repeat)
+        ]
         trigger_units = [(c, s) for c in cases.get("trigger", []) for s in range(args.repeat)]
         for case in cases.get("task", []):
             resolve_assets(skill_dir, case)
         systems = {v: build_system(skill_dir, v, args.references) for v in variants}
         if args.dry_run:
             plan = {
-                "skill": skill_dir.name, "variants": variants, "references": args.references,
+                "skill": skill_dir.name, "variants": variants, "ablation_scope": args.ablation_scope,
+                "references": args.references,
                 "task_cases": len(cases.get("task", [])), "trigger_cases": len(cases.get("trigger", [])),
                 "repeat": args.repeat, "adapter_calls": len(task_units) + len(trigger_units),
                 "judge_calls": len(task_units) if args.judge else 0,
@@ -549,11 +600,7 @@ def main(argv: list[str] | None = None) -> int:
     for kind in results:
         results[kind].sort(key=lambda s: (s["case_id"], s["variant"], s["sample"]))
 
-    provenance_path = skill_dir / "evals" / "provenance.json"
-    provenance = {}
-    if provenance_path.is_file():
-        data = json.loads(provenance_path.read_text(encoding="utf-8"))
-        provenance = {e.get("heading"): e.get("class") for e in data.get("sections", []) if isinstance(e, dict)}
+    provenance = {h: e.get("class") for h, e in provenance_entries.items()}
     models = sorted({s["adapter"]["model"] for s in results["task"] + results["trigger"] if s["adapter"].get("model")})
     label = args.model_label or (models[0] if len(models) == 1 else "unlabeled")
     run_id = f"{started:%Y%m%dT%H%M%SZ}-{re.sub(r'[^A-Za-z0-9._-]+', '-', label).strip('-') or 'unlabeled'}"
@@ -563,7 +610,7 @@ def main(argv: list[str] | None = None) -> int:
         "started_at": started.isoformat(), "finished_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "model_label": label, "models_reported": models,
         "adapter_command": redact(ctx["adapter"]), "judge_command": redact(ctx["judge"]) if ctx["judge"] else None,
-        "variants": variants, "references": args.references, "repeat": args.repeat,
+        "variants": variants, "ablation_scope": args.ablation_scope, "references": args.references, "repeat": args.repeat,
         "skill_md_sha256": sha256(skill_dir / "SKILL.md"),
         "eval_sha256": {k: sha256(skill_dir / "evals" / f"{k}-evals.json") for k in kinds},
         "limitations": [
@@ -571,7 +618,7 @@ def main(argv: list[str] | None = None) -> int:
             "Results hold for this SKILL.md hash, these eval files, and the reported model only.",
             "--references inline gives the model every reference file, more than on-demand loading would.",
         ],
-        "summary": summarize(results["task"], results["trigger"], variants, provenance, args.repeat),
+        "summary": summarize(results["task"], results["trigger"], variants, provenance, args.repeat, provenance_entries),
         "task_samples": results["task"], "trigger_samples": results["trigger"],
     }
     out.parent.mkdir(parents=True, exist_ok=True)

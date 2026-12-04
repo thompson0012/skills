@@ -1,35 +1,89 @@
 {
   "skill": "skill-architect",
   "classified_on": "2026-12-04",
-  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
+  "classified_by": "static review during pace-layered v3.0 restructure; no executed ablation",
   "sections": [
     {
-      "heading": "Governance and Evidence Contracts",
+      "heading": "Owner and Evidence Contracts",
       "class": "SPEC",
       "basis": "Owner authority over active rules, untrusted-data isolation, non-silent conflict handling, runtime approval for consequential actions, and honest evidence separation are governing safety contracts.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-3",
+        "task-4",
+        "task-5",
+        "task-8"
+      ],
+      "retire_when": "owner revokes"
     },
     {
-      "heading": "Timeless Atomic Design",
+      "heading": "Portability Contracts",
       "class": "SPEC",
-      "basis": "Core architectural invariants of TASA: ASI Test filtering, zero cross-skill dependency, shell-free runtime kernel, L1/L2/L3 SSOT layering, single-class ablation sections, and deterministic boundaries for high-risk checks.",
+      "basis": "Standalone zero-dependency copying, shell-free prose kernel with mechanism contracts, and deterministic offloading with fail-closed exits for high-risk checks are owner-set portability and safety invariants.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-9",
+        "task-11"
+      ],
+      "retire_when": "owner revokes"
     },
     {
-      "heading": "Design and Upgrade Workflow",
+      "heading": "What a Skill Keeps",
       "class": "DEFAULT",
-      "basis": "Working procedure for risk scoping, eval design, and model-upgrade ablation interpretation; ablation decides whether stronger models still need it.",
+      "basis": "Authoring heuristic (ASI Test and Chesterton's fence provenance discipline); a stronger model may follow it unprompted.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-7",
+        "task-9"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Layering and Risk",
+      "class": "DEFAULT",
+      "basis": "Working procedure for progressive disclosure, format-binding separation, risk scoping, and invocation choice; ablation governs retention.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-6",
+        "task-11"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Evals and Retirement",
+      "class": "DEFAULT",
+      "basis": "Working procedure for paired eval design, guard coverage, and lifecycle-governed section retirement; ablation governs retention.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-7",
+        "task-8",
+        "task-9"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },
     {
       "heading": "Failure Exits",
       "class": "DEFAULT",
-      "basis": "Fallback procedure for shell-free delivery, missing domain context, and mixed requests; ablation decides its ongoing contribution.",
+      "basis": "Fallback procedure for shell-free delivery, missing domain context, and wholesale replacement or mixed scope; ablation governs retention.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-10"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     }
   ]
 }

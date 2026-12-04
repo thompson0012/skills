@@ -23,19 +23,30 @@ NEG_BOUNDARY_RE = re.compile(r"\b(do not use|don't use|not for|never use)\b", re
 KEBAB_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 H2_RE = re.compile(r"^##\s+(.+?)\s*#*\s*$")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
+NAME_MAX_CHARS = 64
 DESCRIPTION_MAX_CHARS = 1024
+COMPATIBILITY_MAX_CHARS = 500
 EVAL_STATUSES = ("unexecuted_draft", "executed")
 PROVENANCE_CLASSES = ("SPEC", "DEFAULT", "COMP")
 YAML_NON_STRING_RE = re.compile(
     r"^(?:~|null|true|false|[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)$",
     re.IGNORECASE,
 )
-SUPPORTED_FRONTMATTER_KEYS = {"name", "description", "disable-model-invocation"}
+OPEN_STANDARD_FRONTMATTER_KEYS = {
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "metadata",
+    "allowed-tools",
+}
+HOST_EXTENSION_FRONTMATTER_KEYS = {"disable-model-invocation"}
+SUPPORTED_FRONTMATTER_KEYS = OPEN_STANDARD_FRONTMATTER_KEYS | HOST_EXTENSION_FRONTMATTER_KEYS
 POINTER_PREFIXES = ("references/", "scripts/", "evals/", "assets/")
 
 
 class FrontmatterError(ValueError):
-    """Raised for YAML outside the explicitly supported flat scalar subset."""
+    """Raised for YAML outside the explicitly supported Agent Skills frontmatter subset."""
 
 
 def _parse_quoted_scalar(key: str, value: str, line_number: int) -> str:
@@ -68,7 +79,7 @@ def _parse_scalar(key: str, raw_value: str, line_number: int) -> str:
         return ""
     if value.startswith(("[", "{", "|", ">", "&", "*", "!", "- ", "? ", ": ")):
         raise FrontmatterError(
-            f"Frontmatter line {line_number} uses unsupported YAML (only flat string/boolean scalars are supported)."
+            f"Frontmatter line {line_number} uses unsupported YAML (only string/boolean scalars and flat string-to-string metadata are supported)."
         )
     if value.startswith(("'", '"')):
         return _parse_quoted_scalar(key, value, line_number)
@@ -91,21 +102,56 @@ def _parse_scalar(key: str, raw_value: str, line_number: int) -> str:
     return value
 
 
-def parse_frontmatter(text: str) -> dict[str, str] | None:
-    """Parse a deliberately small, flat YAML subset; reject everything ambiguous."""
+def parse_frontmatter(text: str) -> dict[str, Any] | None:
+    """Parse the Agent Skills YAML frontmatter subset (flat scalars + one-level string-to-string metadata)."""
     match = FRONTMATTER_RE.match(text)
     if not match:
         return None
 
-    data: dict[str, str] = {}
+    data: dict[str, Any] = {}
+    in_metadata = False
+    metadata_indent: int | None = None
     for line_number, raw_line in enumerate(match.group(1).splitlines(), start=2):
         stripped = raw_line.strip()
         if not stripped or stripped.startswith("#"):
             continue
         if raw_line[:1].isspace():
-            raise FrontmatterError(
-                f"Frontmatter line {line_number} is indented; nested/block YAML is unsupported."
-            )
+            if not in_metadata:
+                raise FrontmatterError(
+                    f"Frontmatter line {line_number} is indented; nested/block YAML is only supported under 'metadata'."
+                )
+            indent = len(raw_line) - len(raw_line.lstrip(" "))
+            if "\t" in raw_line[: len(raw_line) - len(raw_line.lstrip())]:
+                raise FrontmatterError(f"Frontmatter line {line_number} uses tabs for indentation.")
+            if metadata_indent is None:
+                metadata_indent = indent
+            elif indent != metadata_indent:
+                raise FrontmatterError(
+                    f"Frontmatter line {line_number} has mismatched indentation inside 'metadata' (nested maps are unsupported)."
+                )
+            if ":" not in stripped:
+                raise FrontmatterError(
+                    f"Frontmatter metadata line {line_number} is not a 'key: value' entry."
+                )
+            mkey, mraw = stripped.split(":", 1)
+            mkey = mkey.strip()
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", mkey):
+                raise FrontmatterError(f"Frontmatter metadata line {line_number} has an invalid key.")
+            meta_map: dict[str, str] = data["metadata"]
+            if mkey in meta_map:
+                raise FrontmatterError(
+                    f"Frontmatter metadata contains duplicate key '{mkey}' (line {line_number})."
+                )
+            mval = _parse_scalar(f"metadata.{mkey}", mraw, line_number)
+            if not mval:
+                raise FrontmatterError(
+                    f"Frontmatter metadata.{mkey} (line {line_number}) must be a non-empty string value."
+                )
+            meta_map[mkey] = mval
+            continue
+
+        in_metadata = False
+        metadata_indent = None
         if ":" not in raw_line:
             raise FrontmatterError(
                 f"Frontmatter line {line_number} is not a supported 'key: value' scalar."
@@ -118,8 +164,17 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
             raise FrontmatterError(f"Frontmatter contains duplicate key '{key}' (line {line_number}).")
         if key not in SUPPORTED_FRONTMATTER_KEYS:
             raise FrontmatterError(
-                f"Frontmatter key '{key}' is unsupported by this flat schema (line {line_number})."
+                f"Frontmatter key '{key}' is unsupported by the Agent Skills schema (line {line_number})."
             )
+        if key == "metadata":
+            rest = raw_value.strip()
+            if rest and not rest.startswith("#"):
+                raise FrontmatterError(
+                    f"Frontmatter 'metadata' (line {line_number}) must be a block map of string keys to string values."
+                )
+            data["metadata"] = {}
+            in_metadata = True
+            continue
         data[key] = _parse_scalar(key, raw_value, line_number)
     return data
 
@@ -323,7 +378,12 @@ def section_headings(text: str) -> list[str]:
 
 
 def _validate_provenance(
-    skill_dir: Path, text: str, tier: str, errors: list[str], warnings: list[str]
+    skill_dir: Path,
+    text: str,
+    tier: str,
+    errors: list[str],
+    warnings: list[str],
+    known_case_ids: set[str] | None = None,
 ) -> None:
     path = skill_dir / "evals" / "provenance.json"
     label = "evals/provenance.json"
@@ -362,6 +422,35 @@ def _validate_provenance(
             errors.append(f"{label} '{heading}' requires 'tuned_on_model' (use 'unknown' when unknown).")
         elif klass == "COMP" and model.strip().lower() == "unknown":
             errors.append(f"{label} '{heading}' is COMP but names no model; COMP needs a known compensated model.")
+        if "guards" in entry:
+            guards = entry["guards"]
+            if not isinstance(guards, list) or not all(isinstance(g, str) and g.strip() for g in guards):
+                errors.append(f"{label} '{heading}' field 'guards' must be a list of non-empty case id strings.")
+            else:
+                if len(set(guards)) != len(guards):
+                    errors.append(f"{label} '{heading}' field 'guards' contains duplicate case ids.")
+                if klass in ("DEFAULT", "COMP") and tier in ("standard", "full") and not guards:
+                    errors.append(
+                        f"{label} '{heading}' ({klass}) must name at least one guard case id at {tier} tier."
+                    )
+                if known_case_ids is not None:
+                    missing = [g for g in guards if g not in known_case_ids]
+                    if missing:
+                        errors.append(
+                            f"{label} '{heading}' guards reference unknown eval case id(s): {', '.join(missing)}."
+                        )
+        elif klass in ("DEFAULT", "COMP") and tier in ("standard", "full"):
+            warnings.append(
+                f"{label} '{heading}' ({klass}) lacks 'guards' (recommended so ablation targets the cases it guards)."
+            )
+        if "retire_when" in entry:
+            retire = entry["retire_when"]
+            if not isinstance(retire, str) or not retire.strip():
+                errors.append(f"{label} '{heading}' field 'retire_when' must be a non-empty string.")
+        elif tier in ("standard", "full"):
+            warnings.append(
+                f"{label} '{heading}' lacks 'retire_when' (recommended sunset condition)."
+            )
 
     actual = section_headings(text)
     for heading in sorted(set(declared)):
@@ -443,9 +532,17 @@ def validate_skill(skill_dir: Path, tier: str = "standard") -> dict[str, Any]:
         desc = fm.get("description", "")
         user_only = fm.get("disable-model-invocation") == "true"
 
+        for host_key in sorted(HOST_EXTENSION_FRONTMATTER_KEYS & set(fm)):
+            warnings.append(
+                f"Frontmatter '{host_key}' is a host extension outside the Agent Skills open standard "
+                "(strict open-standard loaders reject unknown top-level keys)."
+            )
+
         if not name:
             errors.append("Frontmatter missing required non-empty string 'name'.")
         else:
+            if len(name) > NAME_MAX_CHARS:
+                errors.append(f"Frontmatter 'name' is {len(name)} characters; the limit is {NAME_MAX_CHARS}.")
             if not KEBAB_RE.fullmatch(name):
                 errors.append(f"Frontmatter 'name' ({name}) must be kebab-case.")
             if name != skill_dir.name:
@@ -464,14 +561,39 @@ def validate_skill(skill_dir: Path, tier: str = "standard") -> dict[str, Any]:
                     "(e.g., 'For an existing prompt, use prompt-auditor.') or state a short exclusion ('not for ...')."
                 )
 
+        if "compatibility" in fm:
+            compat = fm["compatibility"]
+            if not compat:
+                errors.append("Frontmatter 'compatibility' must be a non-empty string when present.")
+            elif len(compat) > COMPATIBILITY_MAX_CHARS:
+                errors.append(
+                    f"Frontmatter 'compatibility' is {len(compat)} characters; the limit is {COMPATIBILITY_MAX_CHARS}."
+                )
+
+        if "license" in fm and not fm["license"]:
+            errors.append("Frontmatter 'license' must be a non-empty string when present.")
+
+        if "allowed-tools" in fm:
+            allowed = fm["allowed-tools"]
+            if not allowed:
+                errors.append("Frontmatter 'allowed-tools' must be a non-empty space-separated string when present.")
+            elif "," in allowed:
+                warnings.append(
+                    "Frontmatter 'allowed-tools' contains a comma; the open standard specifies a space-separated string."
+                )
+
+        if "metadata" in fm and not fm["metadata"]:
+            errors.append("Frontmatter 'metadata' must contain at least one key: value pair when present.")
+
     if line_count > 60:
         warnings.append(
             f"SKILL.md is {line_count} lines (review budget default 25-60; this is not a semantic quality gate)."
         )
 
     _validate_pointers(skill_dir, text, errors)
-    _validate_provenance(skill_dir, text, tier, errors, warnings)
     statuses: list[str] = []
+    known_case_ids: set[str] = set()
+    task_case_ids: set[str] = set()
 
     trig_path = skill_dir / "evals" / "trigger-evals.json"
     task_path = skill_dir / "evals" / "task-evals.json"
@@ -493,6 +615,8 @@ def validate_skill(skill_dir: Path, tier: str = "standard") -> dict[str, Any]:
             positive = 0
             negative = 0
             for index, case in enumerate(cases):
+                if isinstance(case.get("id"), str) and case["id"].strip():
+                    known_case_ids.add(case["id"])
                 _require_prompt(case, label, index, errors)
                 expected = case.get("expected_trigger")
                 if not isinstance(expected, bool):
@@ -520,9 +644,31 @@ def validate_skill(skill_dir: Path, tier: str = "standard") -> dict[str, Any]:
         if task_data is not None:
             statuses.append(_validate_eval_root(task_data, label, skill_dir, errors, warnings))
             for index, case in enumerate(_validate_cases(task_data, label, errors)):
+                if isinstance(case.get("id"), str) and case["id"].strip():
+                    known_case_ids.add(case["id"])
+                    task_case_ids.add(case["id"])
                 _require_prompt(case, label, index, errors)
                 _validate_task_oracle(case, index, errors)
                 _validate_deterministic_checks(case, index, skill_dir, errors)
+            if "regression_sample" in task_data:
+                sample = task_data["regression_sample"]
+                if not _validate_string_list(sample):
+                    errors.append(f"{label} field 'regression_sample' must be a non-empty list of task case ids.")
+                else:
+                    unknown = [cid for cid in sample if cid not in task_case_ids]
+                    if unknown:
+                        errors.append(
+                            f"{label} 'regression_sample' references unknown task case id(s): {', '.join(unknown)}."
+                        )
+
+    _validate_provenance(
+        skill_dir,
+        text,
+        tier,
+        errors,
+        warnings,
+        known_case_ids if (trig_path.is_file() or task_path.is_file()) else None,
+    )
 
     # Report what the eval files declare; disagreement is reported, never averaged.
     if not statuses:
