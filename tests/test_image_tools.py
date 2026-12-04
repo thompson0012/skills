@@ -1,6 +1,6 @@
-"""Deterministic checks for deep-image-inspection/scripts/image_tools.py.
+"""Deterministic checks for deep-image-inspection/evals/tools/image_tools.py.
 
-These tests measure the tool against synthetic fixtures with known ground
+These tests measure the eval-time tool against synthetic fixtures with known ground
 truth. They say nothing about how well a model inspects images.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover - environment without Pillow
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "deep-image-inspection"
-TOOL = SKILL / "scripts" / "image_tools.py"
+TOOL = SKILL / "evals" / "tools" / "image_tools.py"
 ASSETS = SKILL / "evals" / "assets"
 BEFORE = ASSETS / "dashboard_before.png"
 AFTER = ASSETS / "dashboard_after.png"

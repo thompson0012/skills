@@ -25,7 +25,7 @@ SKILLS = (
     "knowledge-navigator",
     "deep-image-inspection",
 )
-VALIDATOR_PATH = ROOT / "skill-architect" / "scripts" / "validate_skill.py"
+VALIDATOR_PATH = ROOT / "harness" / "validate_skill.py"
 
 
 def load_validator():
@@ -139,6 +139,43 @@ class EvalContractTests(unittest.TestCase):
                 self.assertIn("role", asset)
                 bound_assets.append(relative)
         self.assertGreaterEqual(len(set(bound_assets)), 3, "Need small but genuine visual regression fixtures")
+
+    def test_skills_are_shell_free_and_standalone(self):
+        forbidden_runtime_tokens = (
+            "run_evals.py",
+            "validate_skill.py",
+            "image_tools.py",
+            "check_overview.py",
+            "scripts/",
+            "python3 ",
+            "python ",
+            "pip install",
+            "README.md",
+        )
+        for skill in SKILLS:
+            skill_dir = ROOT / skill
+            with self.subTest(skill=skill):
+                self.assertFalse(
+                    (skill_dir / "scripts").exists(),
+                    f"{skill} must not ship a runtime scripts/ directory; put eval tooling under evals/ or harness/.",
+                )
+                doc_paths = [skill_dir / "SKILL.md"] + sorted((skill_dir / "references").glob("*.md"))
+                siblings = [other for other in SKILLS if other != skill]
+                for path in doc_paths:
+                    text = path.read_text(encoding="utf-8")
+                    rel = path.relative_to(ROOT).as_posix()
+                    for sibling in siblings:
+                        self.assertNotIn(
+                            sibling,
+                            text,
+                            f"{rel} has a cross-skill dependency on sibling '{sibling}'.",
+                        )
+                    for token in forbidden_runtime_tokens:
+                        self.assertNotIn(
+                            token,
+                            text,
+                            f"{rel} must stay shell-free and harness-independent (found {token!r}).",
+                        )
 
 
 class ValidatorTests(unittest.TestCase):
@@ -301,16 +338,22 @@ Do the work.
                 skill = self.write_skill(Path(directory), template.replace("DESC", desc))
                 self.assertEqual(self.validate(skill)["structural_ok"], desc in accepted)
 
-    def test_deterministic_check_scripts_must_exist_inside_scripts(self):
+    def test_deterministic_check_scripts_must_exist_inside_allowed_dirs(self):
         with fixture_directory() as directory:
             skill = self.write_skill(Path(directory))
             path = skill / "evals" / "task-evals.json"
             data = json.loads(path.read_text(encoding="utf-8"))
-            for script, ok in (("scripts/check.py", False), ("../check.py", False), ("scripts/check.py", True)):
+            for script, ok in (
+                ("evals/checks/check.py", False),
+                ("../check.py", False),
+                ("evals/checks/check.py", True),
+                ("scripts/legacy.py", True),
+            ):
                 with self.subTest(script=script, ok=ok):
                     if ok:
-                        (skill / "scripts").mkdir(exist_ok=True)
-                        (skill / "scripts" / "check.py").write_text("", encoding="utf-8")
+                        target = skill / script
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_text("", encoding="utf-8")
                     data["cases"][0]["deterministic_checks"] = [{"script": script, "args": ["--x"]}]
                     path.write_text(json.dumps(data), encoding="utf-8")
                     self.assertEqual(self.validate(skill)["structural_ok"], ok)

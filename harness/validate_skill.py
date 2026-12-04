@@ -298,8 +298,8 @@ def _validate_deterministic_checks(
             continue
         script = check.get("script")
         target = _inside(skill_dir, script) if isinstance(script, str) else None
-        if target is None or not script.startswith("scripts/"):
-            errors.append(f"{label}[{position}] 'script' must be a path under scripts/.")
+        if target is None or not script.startswith(("evals/checks/", "scripts/")):
+            errors.append(f"{label}[{position}] 'script' must be a path under evals/checks/ (or scripts/).")
         elif not target.is_file():
             errors.append(f"{label}[{position}] script '{script}' does not exist.")
         args = check.get("args", [])

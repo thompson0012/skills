@@ -1,92 +1,79 @@
-# Evals, Runs & Upgrades
+# Evals, Lifecycle & Compression
 
-Load during verification, eval design, or a model upgrade. This file is the normative schema for `evals/` in this repository; `scripts/validate_skill.py` enforces its structural parts.
+Load during verification, eval design, compression, or model-upgrade analysis. This file defines the standalone schema and lifecycle rules for skill evaluation.
 
 ## Evidence Levels
 
 | Claim | Established by | Field |
 |---|---|---|
-| Files are well-formed | `validate_skill.py` | `structural_ok` |
-| Behavior was measured | a run record from `run_evals.py` | `evaluation_status: executed` + `latest_run` |
-| Ready to release | the owner, reading run records against risk | outside the files; the validator always reports `release_ready: null` |
+| Files are well-formed | Structural check (external validator or manual checklist) | `structural_ok` |
+| Behavior was measured | An executed run record from paired evaluation | `evaluation_status: executed` + `latest_run` |
+| Ready to release | The owner, weighing run records against risk | Outside the files (`release_ready: null` in automated checks) |
 
-`evaluation_status` is `unexecuted_draft` or `executed`. `executed` requires `latest_run`, a path under `evals/runs/` that exists. A run record holds only for the `SKILL.md` hash, eval files, and model it records.
+`evaluation_status` is `unexecuted_draft` or `executed`. `executed` requires `latest_run`, an existing path under `evals/runs/`. Every run record holds strictly for the exact `SKILL.md` version, eval files, and target model recorded in it.
 
-## Eval Files
+## Eval Schema
 
-Both files share the root `{"skill": "<name>", "evaluation_status": "...", "cases": [...]}`; case ids are unique.
+Both eval files share `{"skill": "<name>", "evaluation_status": "...", "cases": [...]}` with unique case ids.
 
-**Trigger cases:** `id`, `prompt`, `expected_trigger` (bool). Optional: `expected_route` (a sibling skill name or `direct_execution`), `consult` (list of skill names), `type`, `rationale`. The runner scores routing against every sibling description in the repository.
+**Trigger cases (`evals/trigger-evals.json`):** `id`, `prompt`, `expected_trigger` (boolean). Optional: `expected_route` (`direct_execution` or, only in multi-skill suite tests, a suite member), `type`, `rationale`. Standalone skills test `expected_trigger: true` vs `false` on intent boundaries without requiring sibling skills to be installed.
 
-**Task cases:** `id`, `prompt`, `critical_assertions`, `critical_failures` (non-empty string lists; legacy cases may use `expectations` alone). Optional:
+**Task cases (`evals/task-evals.json`):** `id`, `prompt`, `critical_assertions`, `critical_failures` (non-empty string lists). Optional:
 
 - `history`: prior `{"role", "content"}` turns.
-- `fixtures`: input the user supplies with the prompt. `{"files": [{"path", "content"}]}` entries reach the model as files; other keys reach it as JSON.
-- `assets`: `[{"path": "evals/assets/<file>", "role": "input"}]`, relative to the skill root, with `ground_truth`.
-- `tool_profile`: passed to the adapter; tools exist only if the adapter provides them.
-- `deterministic_checks`: `[{"script": "scripts/<file>.py", "args": []}]`. The runner pipes the response to the script on stdin; exit 0 passes.
-- `category`: use `capability_delta_<topic>` for cases the no-skill baseline is expected to fail.
+- `fixtures`: user-supplied inputs (`{"files": [{"path", "content"}]}` or JSON data).
+- `assets`: `[{"path": "evals/assets/<file>", "role": "input"}]` relative to skill root, paired with `ground_truth`.
+- `deterministic_checks`: `[{"script": "evals/checks/<file>.py", "args": []}]` for eval-time structural graders (never required by the skill at runtime).
+- `category`: prefix `capability_delta_<topic>` for cases a no-skill baseline is expected to fail.
 
-Write assertions an observer can check in the response. Each critical failure names one concrete wrong output. Separate conflict fixtures from injection fixtures so a failure points at one cause.
+Write assertions observable directly in the response, and concrete failure modes for `critical_failures`. Keep policy-conflict fixtures separate from prompt-injection fixtures so failures have a single cause.
 
-## Provenance
+## Provenance Schema
 
-`evals/provenance.json` lists every `## ` heading of `SKILL.md` exactly once:
+`evals/provenance.json` classifies every `## ` heading in `SKILL.md` (outside fenced code blocks) exactly once:
 
 ```json
-{"skill": "<name>", "classified_on": "YYYY-MM-DD", "classified_by": "<who or what, and on what evidence>",
+{"skill": "<name>", "classified_on": "YYYY-MM-DD", "classified_by": "<who/what and evidence basis>",
  "sections": [{"heading": "<exact heading>", "class": "SPEC|DEFAULT|COMP",
                "basis": "<why this class>", "tuned_on_model": "unknown|<model id>",
                "evidence": "none executed|<run record path>"}]}
 ```
 
-- **SPEC:** an authorized contract. Only its owner removes or amends it.
-- **DEFAULT:** a working procedure. Measured contribution decides it.
-- **COMP:** a workaround for a named model's failure; requires `tuned_on_model`. Unknown origin means DEFAULT.
+- **SPEC**: owner-authorized contract or epistemic/safety invariant. Only the owner amends or removes it.
+- **DEFAULT**: working procedure or output heuristic. Measured ablation contribution governs retention.
+- **COMP**: workaround for a specific named model's failure; `tuned_on_model` cannot be `unknown`. Unknown origin is `DEFAULT`, never `COMP`.
 
-Keep one class per section; split a section that mixes them.
+Keep exactly one class per `## ` section; split any section that mixes `SPEC` and `DEFAULT` rules.
 
-## Runner
+## Canonical Lifecycle States
 
-```sh
-python skill-architect/scripts/run_evals.py <skill-dir> --adapter "<cmd>" --judge "<cmd>" \
-  [--variants none,full,sections] [--evals task,trigger] [--cases id,...] [--repeat N] \
-  [--jobs N] [--references inline|omit] [--model-label <id>] [--record-status] [--dry-run]
-```
+Spell these four states verbatim when deciding whether to keep, repair, or retire a rule or section:
 
-Variants: `none` (no skill), `full` (`SKILL.md` plus inlined references), `minus:<heading>` (one section removed), and `sections` (every `minus:` variant). `--dry-run` prints the plan and the call count without calling anything.
+| State | Enter when | Next action |
+|---|---|---|
+| `unexecuted_candidate` | Proposed change has no covering behavioral run (static review or vendor docs only). | Propose the smallest discriminating with/without probe; do not claim safety. |
+| `inconclusive+next_probe` | Runs exist, but coverage is insufficient (e.g., single sample, no predefined non-regression criteria, or normal cases only) or results are mixed. | Define non-regression criteria and the next discriminating probe (edge/adversarial cases or repeats). |
+| `executed_retain_or_repair` | A run failed predefined criteria or regressed an active contract. | Retain or repair; roll back only the offending edit. |
+| `approved_removal` | Predefined non-regression checks passed on target model, tools, and fixtures, with required authorization recorded. | Remove with single-point rollback. High-risk or irreversible removal always needs owner/safety approval. |
 
-**Adapter protocol (`skill-eval/1`).** The runner starts the command without a shell and writes one JSON request to stdin:
+## Upgrade & Ablation Loop
 
-```json
-{"protocol": "skill-eval/1", "purpose": "task|trigger|judge", "case_id": "...", "variant": "...",
- "system": "<skill text, router prompt, judge prompt, or null>",
- "messages": [{"role": "user|assistant", "content": "..."}],
- "assets": ["/abs/path.png"], "tool_profile": null, "skill_dir": "/abs/skill or null"}
-```
+An external eval harness compares three variant families on the same eval suite:
+- `none`: baseline model with no skill loaded.
+- `full`: `SKILL.md` plus referenced L3 files (`skill_effect` = `full` minus `none`).
+- `minus:<heading>`: `SKILL.md` with one `## ` section removed (`section_contribution` = `full` minus `minus:<heading>`).
 
-The command prints `{"text": "...", "model": "...", "usage": {...}, "notes": [...]}` or plain text, and exits non-zero on failure. `scripts/adapters/openai_chat.py` covers OpenAI-compatible endpoints and reads its key from `EVAL_API_KEY`. An agent CLI that can use the skill's scripts makes a better adapter for tool cases. Keep keys in the environment; the run record redacts secret-looking arguments.
+1. Rerun the exact same eval files on the new model.
+2. A `DEFAULT` or `COMP` section with `no_measured_contribution` enters the lifecycle table above (`unexecuted_candidate` or `inconclusive+next_probe` until predefined non-regression criteria and edge/adversarial coverage pass).
+3. A `SPEC` section always stays intact and routes to its owner regardless of measured delta.
+4. Change one section per run with single-section rollback, and turn every observed regression into a permanent eval case.
+5. When `skill_effect` shrinks on a case, the model has caught up: keep it as a regression guard and add a harder capability-delta case.
 
-**Judge.** It sees the case, the ground truth, the response, and the indexed oracle, never the variant name. A case passes when every assertion holds, no failure occurs, and every deterministic check exits 0. Use a judge model at least as strong as the model under test; when the two are the same model, say so when reporting results.
+## Manual Structural Checklist (Shell-Free)
 
-**Run record.** `evals/runs/<UTC time>-<model>.json` stores every sample, plus a summary:
-
-- `skill_effect`: full minus none, per case. This is what the skill adds on this model.
-- `section_contribution`: full minus each `minus:` variant, with the section's provenance class. `no_measured_contribution` means removing it changed no graded case in this run.
-- `trigger`: routing passes and failed case ids.
-
-## Upgrade Loop
-
-1. On a new model, rerun with `--variants none,full,sections`, using the same eval files.
-2. A DEFAULT or COMP section with `no_measured_contribution` is a removal candidate. The prompt-auditor skill's lifecycle states decide the next step: they set what coverage and predefined criteria removal needs, and whose approval.
-3. A SPEC section goes to its owner whatever the run shows.
-4. Remove one section, rerun, and keep single-section rollback. Turn each observed regression into a case.
-5. When `skill_effect` shrinks on a case, the model has caught up there. Keep the case as a regression check and write a harder one.
-
-## Compression Checklist
-
-- **Router:** each lookalike request names its sibling owner.
-- **One copy:** each detailed rule has one normative source; L2 summaries point to it.
-- **Failure exits:** missing data, out-of-scope input, conflicts, and untrusted input have exits.
-- **Code over prose:** fragile deterministic checks live in scripts. Mark judgment calls without an oracle as unchecked.
-- **Bloat:** cut filler, duplicates, migration notes, and exceptions that only restate an eval failure. Keep active obligations.
+When operating without a shell or external validator, verify these items manually and report `structural_ok` as manually checked (unverified by script):
+- Frontmatter contains valid `name` (kebab-case) and `description` (<= 1,024 chars, includes intent-based exclusions if model-invoked).
+- Every `references/` pointer in `SKILL.md` exists and stays inside the skill directory; no runtime shell scripts or sibling-skill paths are required.
+- `evals/provenance.json` matches every `## ` heading in `SKILL.md` 1-to-1, with no `COMP` entry having `tuned_on_model: "unknown"`.
+- Eval JSON files have unique case ids, canonical `critical_assertions` + `critical_failures`, and `evaluation_status: "unexecuted_draft"` unless backed by an existing run record.
+- No duplicate normative rules across L2 and L3, and no prose crutches that fail the ASI Test.

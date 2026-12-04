@@ -1,4 +1,4 @@
-"""Tests for knowledge-navigator/scripts/check_overview.py (format checks only)."""
+"""Tests for knowledge-navigator/evals/checks/check_overview.py (format checks only)."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "knowledge-navigator" / "scripts" / "check_overview.py"
+SCRIPT = ROOT / "knowledge-navigator" / "evals" / "checks" / "check_overview.py"
 
 
 @contextmanager

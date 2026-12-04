@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic image measurements for deep-image-inspection.
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pillow"]
+# ///
+"""Deterministic image measurements for deep-image-inspection evals and offline verification.
 
 Commands:
   info  IMAGE                                   size, mode, format, hash, EXIF orientation

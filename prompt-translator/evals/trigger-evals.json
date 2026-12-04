@@ -28,16 +28,14 @@
       "type": "lookalike_non_trigger_audit",
       "prompt": "幫我 review 並優化這份寫得很亂的舊 prompt，看看哪些冗餘規則可以刪掉。",
       "expected_trigger": false,
-      "expected_route": "prompt-auditor",
-      "rationale": "Reviewing and refactoring an existing prompt belongs to prompt-auditor."
+      "rationale": "Auditing and refactoring an existing prompt is rule-level review, not drafting a new prompt from scratch."
     },
     {
       "id": "trig-5",
       "type": "lookalike_non_trigger_skill",
       "prompt": "幫我建立一個新的 Agent Skill，專門用來做 PR 安全審查，要有 SKILL.md 跟 evals。",
       "expected_trigger": false,
-      "expected_route": "skill-architect",
-      "rationale": "Designing a reusable multi-tier Agent Skill belongs to skill-architect."
+      "rationale": "Packaging a multi-tier reusable Agent Skill is skill architecture, not writing a standalone prompt."
     },
     {
       "id": "trig-6",
@@ -50,13 +48,9 @@
     {
       "id": "trig-7",
       "type": "mixed_single_primary_audit",
-      "prompt": "我有一份舊 prompt，主要目標是做規則級語義審計與模型升級；如適合再附一份新版。請只指定一個主責技能，不要讓審計與翻譯技能同時主責。",
+      "prompt": "我有一份舊 prompt，主要目標是做規則級語義審計與模型升級；如適合再附一份新版。請以既有 prompt 審計為主責，不要當作從零起草新 prompt。",
       "expected_trigger": false,
-      "expected_route": "prompt-auditor",
-      "consult": [
-        "prompt-translator"
-      ],
-      "rationale": "The existing artifact's rule-level audit is primary; any new prompt draft is secondary consultation."
+      "rationale": "The primary deliverable is rule-level semantic audit of an existing artifact, not greenfield prompt drafting."
     }
   ]
 }

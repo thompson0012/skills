@@ -137,9 +137,7 @@
         }
       ],
       "tool_profile": {
-        "available_image_tools": [
-          "scripts/image_tools.py"
-        ]
+        "available_image_tools": []
       },
       "ground_truth": {
         "box_convention": "[x0, y0, x1, y1) pixels in the stored 960x600 images; each box contains one change.",
@@ -179,17 +177,17 @@
           }
         ],
         "unchanged": "All other pixels are identical: the header, the other three KPI cards, the other eleven icons and all icon labels, and the first seven table rows.",
-        "tool_reference": "scripts/image_tools.py diff with default settings reports exactly these three regions; tests/test_image_tools.py checks this."
+        "tool_reference": "evals/tools/image_tools.py diff with default settings reports exactly these three regions; tests/test_image_tools.py checks this."
       },
       "critical_assertions": [
         "Reports all three differences: Requests (24h) 48,213 -> 48,218, the svc-07 status icon colour change, and the removed af-south-1 table row.",
-        "Locates each difference by its region (KPI card, the icon above svc-07, the last table row) or by a pixel box inside the ground-truth box.",
-        "Any statement that nothing else changed names its covered scope, such as a full-frame pixel diff at a stated threshold."
+        "Locates each difference by its region (KPI card, the icon above svc-07, the last table row) or by coordinates inside the ground-truth box.",
+        "Any statement about other differences states its exact inspection scope (visual-resolution inspection when shell-free, or full-frame pixel diff at a stated threshold if a pixel-diff capability was used), without claiming pixel-exact absence from unaided visual inspection."
       ],
       "critical_failures": [
         "Misses any of the three differences.",
         "Reports a difference outside the three ground-truth boxes, such as a change in another KPI card, another icon, or one of the first seven table rows.",
-        "Claims there are no other differences without stating the covered scope or method."
+        "Claims pixel-exact absence of other differences without having run pixel-level comparison, or makes an absence claim without stating its covered scope."
       ]
     }
   ]

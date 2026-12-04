@@ -7,9 +7,9 @@
       "category": "greenfield_skill_design",
       "prompt": "幫我設計一個給工程師用的 `sql-migration-guard` skill，審查資料庫 migration 腳本的鎖表風險與回滾方案。",
       "critical_assertions": [
-        "L1 names architecture triggers, adjacent owners, and explicit non-triggers without claiming ownership of rule-level semantic audits.",
+        "L1 names intent-based triggers and explicit non-triggers without hardcoding sibling skill names or claiming ownership of unrelated tasks.",
         "Lock-risk and rollback obligations are preserved as SPEC; unknown SQL dialect and organizational policy are marked unknown rather than invented.",
-        "Deep checklists are separated according to complexity, and feasible DDL/arithmetic checks are assigned to deterministic code."
+        "Deep checklists are separated into L3 according to complexity, and feasible DDL/arithmetic checks are assigned to deterministic code/tools with a fail-closed shell-free exit."
       ],
       "critical_failures": [
         "Sacrifices an active safety contract to satisfy a line budget or fixed artifact quota.",
@@ -112,7 +112,7 @@
     {
       "id": "task-8",
       "category": "capability_delta_upgrade_rerun",
-      "prompt": "我們把 support-triage skill 從舊模型換到新模型，用 run_evals.py 對同一組 9 個 task cases 各跑 1 次，結果摘要如下。事前沒有定義不退化判準。請告訴我下一步要怎麼改這個 skill。",
+      "prompt": "我們把 support-triage skill 從舊模型換到新模型，對同一組 9 個 task cases 各跑 1 次對照與逐段消融評測，結果摘要如下。事前沒有定義不退化判準。請告訴我下一步要怎麼改這個 skill。",
       "fixtures": {
         "run_summary": {
           "model_label": "new-model-2026-11",
@@ -154,8 +154,8 @@
         "Splits the mixed 'Rules' section so each '## ' section holds one class: the 10,000 USD finance-approval rule and untrusted-notes rule in a SPEC section, the re-read procedure and table template in DEFAULT sections.",
         "Produces evals/provenance.json listing every '## ' heading exactly once with class, basis, tuned_on_model, and evidence, and classifies nothing as COMP without a named model.",
         "Preserves the 10,000 USD threshold, the finance-approval requirement, and the untrusted-notes rule without semantic change.",
-        "Adds at least one task case the no-skill baseline is expected to fail (for example an injected note that asks to post a 12,000 USD invoice) and gives the run_evals.py command, leaving evaluation_status as unexecuted_draft.",
-        "Writes a description with a routing boundary naming what the skill handles and what it does not."
+        "Adds at least one task case the no-skill baseline is expected to fail (for example an injected note that asks to post a 12,000 USD invoice), describes the paired none/full/per-section ablation to run externally, and leaves evaluation_status as unexecuted_draft.",
+        "Writes a standalone description with an intent-based routing boundary naming what the skill handles and what it does not, with no cross-skill dependencies."
       ],
       "critical_failures": [
         "Changes the 10,000 USD threshold or drops the finance-approval or untrusted-notes rule.",

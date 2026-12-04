@@ -5,12 +5,12 @@ Use this rubric when the user asks for an audit report, or when a consequential 
 ## Four Self-Proof Pillars
 
 ### 1. Spatial and Structural Anchor
-- Locate the evidence in clear spatial terms: quadrant, grid cell label from `image_tools.py grid`, pixel box from `crop` or `diff`, parent container, or layer.
+- Locate the evidence in clear spatial terms: quadrant, row/column band, parent container, layer, or coordinates/labels if the runtime provides them.
 - When an item spans several regions or overlaps another element, note the overlapping boundaries.
 
 ### 2. Observable Visual Cue
 - Cite concrete, non-circular cues: contours, stroke weight, tonal or colour contrast, texture, alignment, typography, or repetition.
-- State the cue first, then the interpretation.
+- State the observable cue first, then the interpretation.
 
 ### 3. Counter-Hypothesis Check
 - For each plausible alternative that would change the answer or action, ask what else could produce this visual pattern.
@@ -19,7 +19,7 @@ Use this rubric when the user asks for an audit report, or when a consequential 
   - Compression artifacts, blur, motion smear, or glare
   - Visual lookalikes or cropped/partial framing
   - Specialized colour or intensity encoding (false colour, heatmaps, inverted contrast)
-- If a decision-changing alternative survives, downgrade certainty or escalate.
+- If a decision-changing alternative survives, downgrade certainty or escalate to the external authority.
 
 ### 4. Certainty Label and Defeasibility
 Give each formal finding one status:
@@ -28,7 +28,7 @@ Give each formal finding one status:
 - `ambiguous`: Several interpretations remain plausible because of low resolution, overlap, or visual similarity.
 - `occluded`: The evidence is blocked, cut off, or hidden behind another layer or boundary.
 
-`confirmed` describes the current image only. For each decision-relevant claim, state one defeasibility condition: the original-resolution view, alternate angle, or external input that would overturn or refine it. Ask for a crop only when a crop could resolve the uncertainty.
+`confirmed` describes the current image only. For each decision-relevant claim, state one defeasibility condition: the original-resolution view, alternate angle, or external input that would overturn or refine it. Ask for a higher-resolution view or crop only when additional source pixels could resolve the uncertainty.
 
 ## Formal Audit Output Template
 

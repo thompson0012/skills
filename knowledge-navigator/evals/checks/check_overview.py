@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a response against the fixed 50% overview markup.
+"""Eval-time structural check for the fixed 50% overview markup.
 
 Reads the response text on stdin and prints a JSON report on stdout.
 Exit 0: the markup holds. Exit 1: at least one violation. Exit 2: bad arguments.

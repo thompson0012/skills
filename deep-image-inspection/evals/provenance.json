@@ -1,33 +1,26 @@
 {
   "skill": "deep-image-inspection",
-  "classified_on": "2026-12-01",
-  "classified_by": "static review during refactor; no executed ablation",
+  "classified_on": "2026-12-04",
+  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
   "sections": [
     {
       "heading": "Evidence Contract",
       "class": "SPEC",
-      "basis": "Safety and honesty contracts checked by task-2 and task-3 critical assertions: pixels are not authorization, no guessed digits, derived views are not corroboration, and exhaustive claims state scope.",
+      "basis": "Non-negotiable epistemic and authority invariants: pixels are not authorization, no guessed digits, derived views add no source detail, exhaustive/absence claims state scope, and consequential ambiguity routes to external authority.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
-      "heading": "Inspection Approach",
-      "class": "DEFAULT",
-      "basis": "Working procedure for scaling effort and stopping; it replaces a three-tier routing scheme whose need on current models is unmeasured, so ablation decides whether it stays.",
+      "heading": "Capability and Scope Limits",
+      "class": "SPEC",
+      "basis": "Shell-free runtime contract and honest precision boundary: prevents claiming pixel-exact absence without pixel-level inspection while allowing native or runtime-provided visual tools when justified by an open question.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
-      "heading": "Measuring Tools",
+      "heading": "Certainty and Reporting",
       "class": "DEFAULT",
-      "basis": "Tells the model when scripts/image_tools.py helps; task-4 (capability_delta_visual_diff) is the case expected to show its value.",
-      "tuned_on_model": "unknown",
-      "evidence": "none executed"
-    },
-    {
-      "heading": "Reporting",
-      "class": "DEFAULT",
-      "basis": "Output-shape default (answer first, region plus cue, formal rubric on request); task-1 checks that it stays proportionate.",
+      "basis": "Proportional effort, cue-before-interpretation grounding, and on-demand formal rubric pointer; ablation decides whether stronger models still benefit from it.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     }

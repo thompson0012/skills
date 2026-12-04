@@ -1,111 +1,99 @@
 # Skills
 
-個人 skill 與筆記的集中地。每個目錄一件事，不互相混合。
+個人 Agent Skill 倉庫。每個目錄都是**完全獨立、無跨 skill 依賴、純文字無 Shell（Shell-Free）**的原子能力模組，可單獨複製到任何執行環境（網頁對話、API System Prompt、IDE Agent）直接運作。
 
-設計目標：模型升級時 skill 變得更有用，而不是更礙事。所以 skill 主要提供模型自己推不出來的東西：業務契約、環境事實、工具腳本與可執行的檢查。工作方法則每換一次模型就重新量測，保留仍有貢獻的部分。
+## 核心設計原則（TASA：Timeless Atomic Skill Architecture）
+
+設計目標：**模型越強，Skill 越有價值，且不需要為了模型升級反覆改寫本體。**
+
+Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個原子原語（**The ASI Test**），剝離會隨模型進化腐爛的步驟拐杖與帶日期模型雜訊：
+
+1. **Boundary（意圖邊界）**：只用意圖與交付物界定觸發與排除條件，不硬編碼其他 skill 名稱。
+2. **Ontology（概念透鏡）**：精簡且無歧義的領域分類詞彙（如 `SPEC / COMP / DEBT`、`Covered / Demonstrated`、`confirmed / inferred / ambiguous / occluded`）。
+3. **Invariants（憲法與認識論底線）**：擁有者權威、資料 ≠ 指令、覆蓋 ≠ 學會、像素 ≠ 授權、未實測不得宣稱增益。
+4. **Failure Exits（誠實退路）**：缺資料、規則衝突、不可驗證或無工具／無連網時的唯一合法出口。
+
+**雙世界隔離**：
+- **世界 A — Skill 本體（`<skill>/SKILL.md` + `references/`）**：100% 純文字、100% Shell-Free、零跨 skill 依賴。
+- **世界 B — 評測架（`harness/` + `<skill>/evals/`）**：開發期與模型升級專用的驗證器、對照消融 runner、API adapter 與確定性評分腳本。Skill 本體不依賴也不引用評測架。
 
 ## 內容
 
-| 路徑 | 說明 | 腳本 |
+| 路徑 | 說明 | 執行環境需求 |
 |---|---|---|
-| [deep-image-inspection/](deep-image-inspection/) | 密集截圖、圖表、表格、技術圖、小字或失真文字、計數、視覺比對與高風險視覺核對。像素不等於授權；不猜缺失的數字。 | `scripts/image_tools.py`：`info`、`crop`、`grid`、`diff` |
-| [knowledge-navigator/](knowledge-navigator/) | 目標導向的學習引導。分開記錄 `Covered`（已教）與 `Demonstrated`（學習者已展現），可用學習記錄跨 session 延續。 | `scripts/check_overview.py`：檢查固定 50% 總覽格式 |
-| [prompt-auditor/](prompt-auditor/) | 逐條審核既有 Prompt、Skill 或 SOP，並做模型升級。以信心等級（靜態訊號／廠商文件／實際消融）判斷規則是否仍需要。 | 使用 skill-architect 的 `run_evals.py` |
-| [prompt-translator/](prompt-translator/) | 從模糊需求寫出新的 Prompt、System Prompt、Agent 指令與 Sub-agent 委派簡報。目標模型是合約輸入，執行時查該廠商的最新指南。 | — |
-| [skill-architect/](skill-architect/) | 設計、重構與評測 Agent Skill：L1/L2/L3 分層、觸發描述、檔案拓樸，以及在每個新模型上量測 skill 的貢獻。 | `validate_skill.py`、`run_evals.py`、`adapters/openai_chat.py` |
+| [deep-image-inspection/](deep-image-inspection/) | 密集截圖、圖表、表格、技術圖、模糊小字、計數、比對與高風險視覺核對的認識論契約。像素不等於授權；無像素工具時誠實縮窄宣稱範圍。 | 純文字無 Shell（可配合任何環境原生視覺能力） |
+| [knowledge-navigator/](knowledge-navigator/) | 目標導向學習與概念導航。嚴格區分 `Covered`（已教）與 `Demonstrated`（學習者已展現），支援可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
+| [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP，保護 `SPEC`，分離歷史來源與現況需求，以三級信心與四態生命週期決定去留。 | 純文字無 Shell（連網為可選） |
+| [prompt-translator/](prompt-translator/) | 從模糊或口語需求起草新的 Prompt、System Prompt、Agent 指令與 Sub-agent 委派簡報，依風險分級設定控制邊界與目標模型適配契約。 | 純文字無 Shell（連網為可選） |
+| [skill-architect/](skill-architect/) | 以 TASA 原則設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、provenance 分類、升級消融解讀）。 | 純文字無 Shell |
 
-## 路由分工
+## 倉庫拓樸
 
-這是各 skill 之間分工的唯一正本；各 skill 的 description 只寫自己的轉介。每個任務只有一個 primary，需要時諮詢另一方：
-
-| 主交付物 | Primary | 常見諮詢對象 |
-|---|---|---|
-| 新的 Prompt、System Prompt 或委派簡報（沒有既有草稿） | prompt-translator | — |
-| 既有 Prompt、SOP 或 SKILL 的逐條語義審計、規則退役、模型升級 | prompt-auditor | skill-architect（需要重排檔案或評測時） |
-| Skill 的分層、觸發、evals、scripts 拓樸，跨 skill 架構，或在新模型上重跑評測 | skill-architect | prompt-auditor（決定哪些段落可退役時） |
-| 學習與概念理解 | knowledge-navigator | prompt-translator（要寫教學用 prompt 時） |
-| 需要仔細檢查的圖片 | deep-image-inspection | — |
-
-## Skill 結構
-
-```
-<skill-name>/
-├── SKILL.md              # 入口：frontmatter（name、description）+ 契約與決策
-├── references/           # 需要時才讀的細節
-├── scripts/              # 確定性的驗證、解析或計算
-└── evals/
-    ├── trigger-evals.json
-    ├── task-evals.json
-    ├── provenance.json   # 每個 `## ` 段落的分類：SPEC / DEFAULT / COMP
-    └── runs/             # run_evals.py 產生的執行記錄
+```text
+skills/
+├── <skill-name>/              # 世界 A：可單獨複製部署的原子 Skill
+│   ├── SKILL.md               # L1 frontmatter + L2 契約、透鏡與退路（Shell-Free）
+│   ├── references/            # L3 按需載入的規格與模板（Shell-Free）
+│   └── evals/                 # 該 Skill 的評測資料（僅供世界 B 使用）
+│       ├── trigger-evals.json
+│       ├── task-evals.json
+│       ├── provenance.json    # 每個 `## ` 段落的單一分類：SPEC / DEFAULT / COMP
+│       ├── checks/            # （可選）評測期確定性格式檢查腳本
+│       ├── tools/             # （可選）評測期基準驗證工具
+│       └── runs/              # harness/run_evals.py 產生的執行記錄
+├── harness/                   # 世界 B：開發期結構檢查與模型評測工具
+│   ├── validate_skill.py      # 結構與契約檢查
+│   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner
+│   └── adapters/
+│       └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
+└── tests/                     # 確定性回歸測試（含獨立性與無 Shell 契約測試）
 ```
 
-- **SPEC**：擁有者授權的契約或安全規則。只有擁有者能改；評測結果只能當作修改請求的依據。
-- **DEFAULT**：工作方法。由量測結果決定去留。
-- **COMP**：針對某個已知模型的補丁，必須寫明模型。來源不明就歸 DEFAULT。
+- **SPEC**：擁有者授權的契約、權威或認識論底線。只有擁有者能改；評測結果只能作為修改請求依據。
+- **DEFAULT**：工作預設與輸出啟發。由跨模型消融結果決定去留。
+- **COMP**：針對特定已命名模型的補丁（必須寫明 `tuned_on_model`）。來源不明歸 `DEFAULT`。
 
-Evals 與 provenance 的完整格式見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)。
+完整評測與生命週期規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)。
 
-## 慣例
+## 驗證（開發與評測期）
 
-- 一個目錄一個職責。有兩種不相容的輸入介面（例如「從需求產出」與「審核既有成品」）就分成兩個，不要用「模式」硬塞。
-- 一個資料夾需要 3 處以上「這種情況除外」，表示分類錯了，應該拆。
-- 低頻、一次性的事寫成可複製的短指令，不要固化成 skill。
-- 筆記與 skill 分開放，不混。
-- 寫目標，不寫例外清單。評測的 `critical_failures` 留在 evals 裡當考題，不要改寫成 SKILL.md 裡的「不要……」。
-- 每個段落只放一種分類（SPEC 或 DEFAULT），這樣才能一次拿掉一段來量測。
-
-## 驗證
-
-需要 Python 3；影像工具與素材檢查另需 Pillow。
+僅在開發、回歸測試與模型升級評測時需要 Python 3（影像素材工具另需 Pillow，已宣告 PEP 723 依賴）。
 
 ```sh
 # 結構檢查（只代表檔案格式正確）
-python -B skill-architect/scripts/validate_skill.py <skill-dir> --tier standard
+python3 -B harness/validate_skill.py <skill-dir> --tier standard
 
-# 確定性回歸測試
-python -B -m unittest discover -s tests -p "test_*.py"
+# 確定性回歸測試（包含獨立性與無 Shell 契約檢查）
+python3 -B -m unittest discover -s tests -p "test_*.py"
 
 # 影像素材的 PNG、SHA-256、manifest 與 eval binding
-python -B deep-image-inspection/evals/generate_assets.py --check
+python3 -B deep-image-inspection/evals/generate_assets.py --check
 ```
 
 ## 行為評測與模型升級
 
-`run_evals.py` 對每個 task case 跑三種版本：不載入 skill（`none`）、完整 skill（`full`）、拿掉某一段的 skill（`minus:<段落>`），再用 judge 依 `critical_assertions` / `critical_failures` 評分，並把 trigger case 放進所有 skill 的 description 中做路由。
+`harness/run_evals.py` 對每個 task case 跑三組對照：不載入 skill（`none`）、完整 skill（`full`）、拿掉單一段落的 skill（`minus:<段落>`），並以 judge 依 `critical_assertions` / `critical_failures` 評分，同時測試 trigger 邊界。
 
 ```sh
 # 先看計畫與呼叫次數，不會呼叫模型
-python -B skill-architect/scripts/run_evals.py prompt-auditor --dry-run
+python3 -B harness/run_evals.py prompt-auditor --dry-run
 
 # 以 OpenAI 相容端點執行；金鑰只放環境變數
 export EVAL_API_KEY=... EVAL_MODEL=<model-id>   # 可選 EVAL_BASE_URL
-A="python skill-architect/scripts/adapters/openai_chat.py"
-python -B skill-architect/scripts/run_evals.py prompt-auditor --adapter "$A" --judge "$A" --record-status
+A="python3 harness/adapters/openai_chat.py"
+python3 -B harness/run_evals.py prompt-auditor --adapter "$A" --judge "$A" --record-status
 ```
 
-Adapter 是任何從 stdin 讀一個 JSON 請求、輸出 `{"text": ...}` 的指令，協定見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)。內附的 adapter 是單輪呼叫，不提供工具；需要用工具（例如 `image_tools.py`）的 case，請改用能執行腳本的 agent CLI 當 adapter。
-
-執行記錄寫在 `<skill>/evals/runs/`，裡面有：
-
-- `skill_effect`：完整 skill 比沒有 skill 多通過幾題，也就是這個 skill 在該模型上的價值。
-- `section_contribution`：拿掉每一段後的差異，附上該段的分類。
+執行記錄寫在 `<skill>/evals/runs/`，包含：
+- `skill_effect`：完整 skill 減去 `none` 的通過率差異。
+- `section_contribution`：移除各 `## ` 段落後的差異與對應 provenance 分類。
 
 換新模型時：
-
 1. 用同一組 evals 重跑 `--variants none,full,sections`。
-2. 沒有量測貢獻的 DEFAULT 段落成為退役候選，依 prompt-auditor 的生命週期狀態處理；SPEC 段落交給擁有者決定。
-3. 一次只改一段，保留單點回滾；觀察到的退化加進 evals。
-4. 某題 `skill_effect` 變小，表示模型已經追上；保留該題當回歸測試，另寫更難的題目。
+2. 沒有量測貢獻的 `DEFAULT` / `COMP` 段落進入標準生命週期（`unexecuted_candidate` → `inconclusive+next_probe` → `executed_retain_or_repair` / `approved_removal`）；`SPEC` 段落一律交由擁有者決定。
+3. 每次只改一段並保留單點回滾；觀察到的退化加進 evals。
+4. 若某題 `skill_effect` 縮小，代表新模型已追上；保留為回歸保護，並補寫更難的 `capability_delta_*` 案例。
 
 ## 目前狀態
 
-所有 eval 檔都是 `evaluation_status: unexecuted_draft`：本倉庫還沒有任何模型執行記錄。這不代表外部沒有測試過。只有在 `evals/runs/` 有對應記錄時，`--record-status` 才會改成 `executed`。即使如此，validator 仍回報 `release_ready: null`，是否可發佈由擁有者看執行記錄決定。少量案例的結果只是下一步的線索，不是統計保證；`deep-image-inspection` 的合成 PNG 也不能取代真實圖片評測。
-
-## 版控
-
-```
-git log --oneline
-```
-
-`.DS_Store`、`__pycache__/`、`tests/.tmp-*/` 已由 `.gitignore` 排除。
+所有 eval 檔目前皆為 `evaluation_status: unexecuted_draft`（尚未在本倉庫寫入模型執行記錄）。只有在 `evals/runs/` 存在對應記錄時，`--record-status` 才會更新為 `executed`；且 validator 永遠回報 `release_ready: null`，發佈與否由擁有者依執行記錄決定。

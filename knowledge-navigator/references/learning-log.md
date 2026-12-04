@@ -5,7 +5,7 @@ A learning log is the learner's own record of what was taught and what they show
 ## When to use it
 
 - **Read** a log when the learner pastes one or points to a log file.
-- **Write** a log when the learner asks to save, export, or keep their progress. Show it in the reply so they can paste it next time. Write a file only at the path the learner names.
+- **Write** a log when the learner asks to save, export, or keep their progress. Show it inline in the reply so they can paste it next time; write a file only if the runtime supports file output and the learner explicitly names a path.
 
 ## Format
 

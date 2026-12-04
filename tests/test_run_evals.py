@@ -1,4 +1,4 @@
-"""Tests for skill-architect/scripts/run_evals.py using a scripted fake model.
+"""Tests for harness/run_evals.py using a scripted fake model.
 
 The fake adapter is deterministic, so these tests check the runner's plumbing
 (variants, ablation, grading, records), not any model's behaviour.
@@ -17,7 +17,7 @@ from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_PATH = ROOT / "skill-architect" / "scripts" / "run_evals.py"
+RUNNER_PATH = ROOT / "harness" / "run_evals.py"
 
 SKILL_MD = """---
 name: demo-skill
@@ -85,15 +85,14 @@ def workspace():
 
 def make_skill(root: Path) -> Path:
     skill = root / "demo-skill"
-    (skill / "evals").mkdir(parents=True)
-    (skill / "scripts").mkdir()
+    (skill / "evals" / "checks").mkdir(parents=True)
     (skill / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
-    (skill / "scripts" / "check.py").write_text(CHECK_SCRIPT, encoding="utf-8")
+    (skill / "evals" / "checks" / "check.py").write_text(CHECK_SCRIPT, encoding="utf-8")
     task = {"skill": "demo-skill", "evaluation_status": "unexecuted_draft", "cases": [
         {"id": "t1", "prompt": "Do it.", "critical_assertions": ["Says GOOD."], "critical_failures": ["Says bad."],
          "fixtures": {"files": [{"path": "in.txt", "content": "FIXTURE_BODY"}], "note": "extra"}},
         {"id": "t2", "prompt": "Count.", "critical_assertions": ["Says GOOD."], "critical_failures": ["Says bad."],
-         "deterministic_checks": [{"script": "scripts/check.py", "args": []}]},
+         "deterministic_checks": [{"script": "evals/checks/check.py", "args": []}]},
     ]}
     trigger = {"skill": "demo-skill", "evaluation_status": "unexecuted_draft", "cases": [
         {"id": "g1", "prompt": "please demo this", "expected_trigger": True},

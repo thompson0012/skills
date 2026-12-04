@@ -13,7 +13,7 @@ Two user-supplied commands do the model work. Each reads one JSON request on std
   --judge    grades a response against the case's critical assertions and failures
 
 The run record goes to <skill>/evals/runs/<run-id>.json. The runner measures. It does not
-remove rules (prompt-auditor's lifecycle decides that) or declare a skill release-ready.
+remove rules (canonical lifecycle states decide that) or declare a skill release-ready.
 """
 
 from __future__ import annotations
@@ -430,7 +430,8 @@ def summarize(task: list[dict[str, Any]], trigger: list[dict[str, Any]], variant
         }
     summary["notes"].append(
         f"{len(case_ids)} task cases x {repeat} sample(s): a difference here is a signal for the next probe, "
-        "not a statistical guarantee. Lifecycle decisions follow prompt-auditor's states."
+        "not a statistical guarantee. Lifecycle decisions follow canonical states "
+        "(unexecuted_candidate, inconclusive+next_probe, executed_retain_or_repair, approved_removal)."
     )
     return summary
 

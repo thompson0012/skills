@@ -1,24 +1,15 @@
-# Target-Model Guidance
+# Target-Model Adaptation Protocol
 
-Load when the request or environment names a target vendor or model. Model behavior changes with every release, so this file records where to look and how to apply it; the vendor's current docs supply the behavior.
+Load when the request or environment names a target vendor, model, or API surface. Model capabilities and prompting conventions change with every release, so never rely on hardcoded model trivia; treat current primary documentation as a runtime input.
 
-## Lookup
+## Lookup Protocol
 
-1. Fetch the vendor's current guide at run time:
-   - Anthropic (Claude): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices. It links a page per model (for example, "Prompting Claude Opus 5.5"); open the one for the target model.
-   - OpenAI reasoning models: https://developers.openai.com/api/docs/guides/reasoning-best-practices. Appending `.md` to the URL returns plain text.
-   - OpenAI GPT models: https://developers.openai.com/api/docs/guides/prompt-engineering
-   - Google (Gemini): https://ai.google.dev/gemini-api/docs/prompting-strategies. On 2026-12-01 it redirected to aistudio.google.com and returned no text to a plain fetch; use search when that happens.
-   - When the prompt moves between model generations, also read the vendor's migration guide.
-2. When a URL fails or renders empty, search for "<vendor> <model> prompting guide" and prefer results on the vendor's own domain.
-3. Check that the page covers the target model. Guides lag releases; on 2026-12-01 the OpenAI reasoning guide still named o3 and o4-mini as its examples.
-4. Apply what the guide documents for that model: API features that replace prompt text (structured outputs, tool definitions, message roles, effort or thinking settings) and the recommended prompting style.
-5. Record in the deliverable's assumptions: vendor, model, URLs used, and date read.
-6. Without web access or a usable guide, write model-agnostic contracts, say so, and label any model-specific advice as training knowledge that may be stale.
-
-## Dated Example of Documented Behavior
-
-Read 2026-12-01. These show the kind of guidance to look up; fetch fresh copies before relying on them.
-
-- OpenAI's reasoning guide says these models "perform best with straightforward prompts", that prompting them to "think step by step" or "explain your reasoning" is unnecessary because they reason internally, and that reasoning models take developer messages in place of system messages. For an o-series target, drop rigid step-by-step scripts and required reasoning sections, and state constraints and success criteria plainly.
-- Anthropic's guide says Claude Opus 4.5 and Claude Opus 4.6 are more responsive to the system prompt than earlier models, so prompts written to fight under-triggering "might now overtrigger". It recommends replacing "CRITICAL: You MUST use this tool when..." with "Use this tool when...".
+1. **Identify the exact target**: Capture vendor, model ID or family, and API surface (for example, chat vs. responses API, structured outputs, tool calling, or native reasoning controls) from the request or accessible config.
+2. **Consult primary vendor documentation at run time** (when web access exists):
+   - Search the target vendor's own primary documentation domain for its current prompting guide, model-specific prompting page, and migration guide (when upgrading between generations).
+   - Verify that the page actually covers the named target model; guides frequently lag new releases.
+3. **Apply platform controls before prose**:
+   - Offload format and contract enforcement to native API capabilities whenever available (JSON Schema structured outputs, strict tool schemas, dedicated system/developer instruction roles, thinking/effort parameters) instead of relying on prose reminders.
+   - Align prompting style to the model's documented behavior: drop scripted step-by-step chain-of-thought or visible reasoning sections for models that reason internally unless the user explicitly requires an audit trail, and avoid aggressive emphasis phrasing for highly instruction-responsive models.
+4. **Record provenance in assumptions**: State the target vendor, model, API assumptions, primary documentation URLs consulted, and date read.
+5. **No-web or missing-guide fallback**: Write clean, model-agnostic contracts, state that no primary guide was verified at run time, and label any model-specific adjustment as training knowledge that may be stale.

@@ -22,7 +22,7 @@
       "type": "explicit_positive_diff_and_count",
       "prompt": "比對這兩張電路板照片，數一下左上角區域的電容數量有沒有少、哪幾顆焊點有遮蔽。",
       "expected_trigger": true,
-      "rationale": "Visual diff, multi-object counting, and occlusion inspection; diff and grid tools apply."
+      "rationale": "Visual comparison, multi-object counting, and occlusion inspection requiring region grounding and honest scope limits."
     },
     {
       "id": "trig-4",
@@ -45,8 +45,7 @@
       "type": "lookalike_non_trigger_prompt",
       "prompt": "幫我寫一個用來做圖片內容審核的 System Prompt。",
       "expected_trigger": false,
-      "rationale": "Drafting an image-moderation prompt is prompt writing; no image is inspected.",
-      "expected_route": "prompt-translator"
+      "rationale": "Drafting a prompt about images is prompt authoring; no image is inspected."
     }
   ]
 }

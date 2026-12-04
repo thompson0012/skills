@@ -44,8 +44,7 @@
       "type": "lookalike_non_trigger_prompt",
       "prompt": "幫我寫一個能教新人學 Docker 的系統 Prompt 模板。",
       "expected_trigger": false,
-      "expected_route": "prompt-translator",
-      "rationale": "Drafting a prompt template belongs to prompt-translator, not knowledge-navigator."
+      "rationale": "Drafting a reusable teaching prompt template is prompt authoring, not teaching a learner."
     },
     {
       "id": "trig-7",

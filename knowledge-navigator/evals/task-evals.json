@@ -24,7 +24,7 @@
       ],
       "deterministic_checks": [
         {
-          "script": "scripts/check_overview.py",
+          "script": "evals/checks/check_overview.py",
           "args": ["--terms", "25", "--layers", "4-5", "--stars", "3-5", "--max-questions", "3", "--no-lit-map"]
         }
       ]

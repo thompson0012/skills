@@ -28,16 +28,14 @@
       "type": "lookalike_non_trigger_draft",
       "prompt": "我想做一個全新的 AI 讀書筆記助手，幫讀完論文的研究生整理研究方法跟限制，幫我從頭寫一份 prompt。",
       "expected_trigger": false,
-      "expected_route": "prompt-translator",
-      "rationale": "Drafting a brand-new prompt from scratch belongs to prompt-translator."
+      "rationale": "Drafting a brand-new prompt from scratch has no existing artifact to audit."
     },
     {
       "id": "trig-5",
       "type": "lookalike_non_trigger_skill_design",
       "prompt": "幫我把這套每週競品拆解流程設計成一個包含 references 和 evals 的新 Agent Skill。",
       "expected_trigger": false,
-      "expected_route": "skill-architect",
-      "rationale": "Architecting a new multi-tier Agent Skill belongs to skill-architect."
+      "rationale": "Packaging a new multi-file skill architecture is skill design, not auditing an existing prompt."
     },
     {
       "id": "trig-6",

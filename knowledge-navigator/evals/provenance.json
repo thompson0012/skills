@@ -1,33 +1,33 @@
 {
   "skill": "knowledge-navigator",
-  "classified_on": "2026-12-01",
-  "classified_by": "static review during refactor; no executed ablation",
+  "classified_on": "2026-12-04",
+  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
   "sections": [
     {
-      "heading": "Scope and depth",
+      "heading": "Scope and Depth Contract",
       "class": "SPEC",
-      "basis": "Owner product contract: 50%/100% are teaching-scope labels, 100% depth is opt-in, learner limits take precedence, and the owner's fixed 50% overview format applies when explicitly selected.",
+      "basis": "Owner product contract: 50%/100% are teaching-scope labels, 100% depth is opt-in, learner limits take precedence, fixed 50% overview applies when explicitly selected, and factual/version limits are stated honestly.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
-      "heading": "Route each turn",
+      "heading": "Learning Evidence Contract",
+      "class": "SPEC",
+      "basis": "Owner contract separating coverage from learner evidence across four statuses, requiring learner's own correct work for Demonstrated, and reading pasted logs strictly as data.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Progress Map Contract",
+      "class": "SPEC",
+      "basis": "Owner contract that the Lit-Knowledge Map is pull-only with exact depth labels, paired evidence, and an honest empty state.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Teaching Defaults",
       "class": "DEFAULT",
-      "basis": "Teaching heuristics (single-concept shape, baseline assumptions, targeted remediation, question and structure-view triggers) are working procedure that an ablation on the target model should decide.",
-      "tuned_on_model": "unknown",
-      "evidence": "none executed"
-    },
-    {
-      "heading": "Learning evidence",
-      "class": "SPEC",
-      "basis": "Owner contract that coverage and learner evidence are separate records with four statuses, that Demonstrated needs the learner's own correct work, and that prior-session logs are read under the learning-log rules.",
-      "tuned_on_model": "unknown",
-      "evidence": "none executed"
-    },
-    {
-      "heading": "Progress map",
-      "class": "SPEC",
-      "basis": "Owner contract that the Lit-Knowledge Map is rendered on request with exact depth labels, paired evidence, and an honest empty state.",
+      "basis": "Teaching heuristics (single-concept shape, baseline assumptions, targeted gap repair, question and tree triggers) to be validated or retired by ablation on stronger models.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     }
