@@ -23,6 +23,7 @@ SKILLS = (
     "prompt-auditor",
     "prompt-translator",
     "knowledge-navigator",
+    "plain-explainer",
     "deep-image-inspection",
 )
 VALIDATOR_PATH = ROOT / "harness" / "validate_skill.py"

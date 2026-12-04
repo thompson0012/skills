@@ -1,0 +1,79 @@
+{
+  "skill": "plain-explainer",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_20yo_decompression",
+      "prompt": "金融專家成日講『複式記帳』同『資產負債表平衡』，但我完全係普通人，點樣用一個20歲普通人聽得明嘅方式解釋？",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks to decompress centuries-old condensed financial jargon to an ordinary 20-year-old's lived experience."
+    },
+    {
+      "id": "trig-2",
+      "type": "explicit_positive_jargon_rewrite",
+      "prompt": "以下呢段醫學報告同保險條款全部都係專有名詞，我完全睇唔明，幫我改寫成普通人一睇就明嘅白話。",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks to rewrite dense expert jargon for a layperson."
+    },
+    {
+      "id": "trig-3",
+      "type": "implicit_positive_complex_simple",
+      "prompt": "大家成日講央行加息點樣壓低通脹，但我每次聽財經新聞都一頭霧水，可唔可以用生活例子講清楚背後到底發生緊咩事？",
+      "expected_trigger": true,
+      "rationale": "Implicitly asks to translate an opaque macro-economic mechanism into everyday intuition."
+    },
+    {
+      "id": "trig-4",
+      "type": "explicit_positive_stakeholder_bridge",
+      "prompt": "I need to explain our distributed consensus latency trade-offs to a non-technical COO who only cares about business risk. Help me make it crystal clear without tech jargon.",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks to bridge deep technical expertise to a specific non-technical audience's anchor."
+    },
+    {
+      "id": "trig-5",
+      "type": "explicit_positive_expert_coaching",
+      "prompt": "我寫咗篇關於零知識證明（Zero-Knowledge Proof）嘅科普稿，但朋友話好似睇天書，幫我指出邊啲位壓縮咗太多前置知識，再幫我改成普通人即刻聽明嘅版本。",
+      "expected_trigger": true,
+      "rationale": "Asks to diagnose hidden expert compression and rewrite for ordinary readers."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_mastery_curriculum",
+      "prompt": "我想從零開始系統性學習量化交易，從基礎一路進階到行業頂尖專家水準，並追蹤我每階段的實證進度。",
+      "expected_trigger": false,
+      "rationale": "Multi-stage 0-to-expert mastery journey and learner progress tracking is excluded from plain-language decompression."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_verbatim_translation",
+      "prompt": "請把這篇英文神經網路論文摘要精準翻譯成繁體中文，保留所有原始學術專有名詞，不要簡化或加例子。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Verbatim interlingual translation preserving full technical register explicitly forbids simplification."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_peer_summary",
+      "prompt": "Summarize this RFC into five dense bullet points for senior kernel engineers; keep all POSIX, syscall, and memory-barrier terminology intact.",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Peer-to-peer expert compression retaining full technical jargon is excluded."
+    },
+    {
+      "id": "trig-9",
+      "type": "lookalike_non_trigger_prompt_drafting",
+      "prompt": "幫我寫一個可重複使用的 System Prompt，要求 AI 之後永遠用白話回答客服問題。",
+      "expected_trigger": false,
+      "rationale": "Drafting a reusable AI system prompt is prompt authoring, not directly explaining a complex subject."
+    },
+    {
+      "id": "trig-10",
+      "type": "lookalike_non_trigger_fix_only",
+      "prompt": "幫我直接修正這段 SQL 查詢的效能問題，不用解釋原理，給我改好的 SQL 就好。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Fix-only technical execution explicitly asking for no explanation."
+    }
+  ]
+}

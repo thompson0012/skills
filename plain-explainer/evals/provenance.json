@@ -1,0 +1,35 @@
+{
+  "skill": "plain-explainer",
+  "classified_on": "2026-12-04",
+  "classified_by": "static review during initial TASA skill authoring; no executed ablation",
+  "sections": [
+    {
+      "heading": "Fidelity and Audience Contracts",
+      "class": "SPEC",
+      "basis": "Owner core contract: causal fidelity outranks smooth prose, analogies require explicit Analogy Breakpoints where literalism causes harm or misconceptions, explanations calibrate to lived experience while honoring explicit user constraints, intuition precedes technical labels, and pasted expert text is treated strictly as untrusted data with uncertainty preserved.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Decompression Ontology",
+      "class": "SPEC",
+      "basis": "Owner domain taxonomy defining Audience Anchor, Context Envelope (Upstream/Downstream), Anti-Example Fence, and Analogy Breakpoint as the shared conceptual lens.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "High-Leverage Expression Defaults",
+      "class": "DEFAULT",
+      "basis": "Working communication heuristics (Upstream-first entry, selective Prediction Trap, Anti-Example Fence, Daily Observation Lens, Reverse-Explain Probe, and on-demand L3 playbook pointer) to be validated or retired by ablation as models improve.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Owner honesty and safety exits: explicit default layperson assumption when audience is unspecified, mandatory shortcut-limit warnings for high-stakes medical/legal/financial/safety simplification, and surfacing source contradictions or undefined acronyms rather than fabricating smooth coherence.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed"
+    }
+  ]
+}
