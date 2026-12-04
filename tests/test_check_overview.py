@@ -127,11 +127,13 @@ class CheckOverviewTests(unittest.TestCase):
         self.assertEqual(report["counts"]["terms"], 0)
 
     def test_lit_map_labels_fail_only_when_flagged(self):
-        text = overview() + "\nProgress: trace is Lit (50%).\n"
-        self.assertEqual(self.run_checker(text)[0], 0)
-        code, report = self.run_checker(text, "--no-lit-map")
-        self.assertEqual(code, 1)
-        self.assertEqual(self.codes(report), {"lit_map_present"})
+        for label in ("Lit (50%)", "Applied-Lit (200%)", "Architect-Lit (300%)", "Frontier-Lit (500%)"):
+            with self.subTest(label=label):
+                text = overview() + f"\nProgress: trace is {label}.\n"
+                self.assertEqual(self.run_checker(text)[0], 0)
+                code, report = self.run_checker(text, "--no-lit-map")
+                self.assertEqual(code, 1)
+                self.assertEqual(self.codes(report), {"lit_map_present"})
 
     def test_custom_ranges_and_bad_arguments(self):
         text = overview(layer_sizes=(5, 5, 5, 5, 5, 5))

@@ -22,7 +22,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | 路徑 | 說明 | 執行環境需求 |
 |---|---|---|
 | [deep-image-inspection/](deep-image-inspection/) | 密集截圖、圖表、表格、技術圖、模糊小字、計數、比對與高風險視覺核對的認識論契約。像素不等於授權；無像素工具時誠實縮窄宣稱範圍。 | 純文字無 Shell（可配合任何環境原生視覺能力） |
-| [knowledge-navigator/](knowledge-navigator/) | 目標導向學習與概念導航。嚴格區分 `Covered`（已教）與 `Demonstrated`（學習者已展現），支援可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
+| [knowledge-navigator/](knowledge-navigator/) | 從 0 開始至行業 500% 頂尖專業水平的目標導向學習與精通階梯（50%–500% 教學高度、分級實證門檻與高階紅隊／前沿拷問）。嚴格區分 `Covered`（已教）與 `Demonstrated`（學習者已實證），支援可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP，保護 `SPEC`，分離歷史來源與現況需求，以三級信心與四態生命週期決定去留。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 從模糊或口語需求起草新的 Prompt、System Prompt、Agent 指令與 Sub-agent 委派簡報，依風險分級設定控制邊界與目標模型適配契約。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以 TASA 原則設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、provenance 分類、升級消融解讀）。 | 純文字無 Shell |

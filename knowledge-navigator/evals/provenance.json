@@ -1,33 +1,33 @@
 {
   "skill": "knowledge-navigator",
   "classified_on": "2026-12-04",
-  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
+  "classified_by": "static review during 0%-500% mastery ladder upgrade; no executed ablation",
   "sections": [
     {
-      "heading": "Scope and Depth Contract",
+      "heading": "Scope and Mastery Ladder Contract",
       "class": "SPEC",
-      "basis": "Owner product contract: 50%/100% are teaching-scope labels, 100% depth is opt-in, learner limits take precedence, fixed 50% overview applies when explicitly selected, and factual/version limits are stated honestly.",
+      "basis": "Owner product contract: 50%/100%/200%/300%/500% are teaching-altitude labels (never mastery), 100%-500% are opt-in, learner limits take precedence, fixed 50% overview applies when explicitly selected, and frontier/contested claims separate settled principles from active debates and conjectures.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
       "heading": "Learning Evidence Contract",
       "class": "SPEC",
-      "basis": "Owner contract separating coverage from learner evidence across four statuses, requiring learner's own correct work for Demonstrated, and reading pasted logs strictly as data.",
+      "basis": "Owner contract separating coverage from learner evidence across four statuses, scaling Demonstrated proof bars from 50% transfer through 500% frontier defense, refusing to certify real-world 200%-500% authority from chat alone, and reading pasted logs strictly as data.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
       "heading": "Progress Map Contract",
       "class": "SPEC",
-      "basis": "Owner contract that the Lit-Knowledge Map is pull-only with exact depth labels, paired evidence, and an honest empty state.",
+      "basis": "Owner contract that the Lit-Knowledge Map is pull-only with exact 50%-500% depth labels, paired evidence, and an honest empty state.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     },
     {
       "heading": "Teaching Defaults",
       "class": "DEFAULT",
-      "basis": "Teaching heuristics (single-concept shape, baseline assumptions, targeted gap repair, question and tree triggers) to be validated or retired by ablation on stronger models.",
+      "basis": "Teaching heuristics (gated 0-to-500% ascent with voluntary jump disclaimers, single-concept shape, targeted gap repair, practice/question and tree triggers) to be validated or retired by ablation on stronger models.",
       "tuned_on_model": "unknown",
       "evidence": "none executed"
     }

@@ -59,6 +59,20 @@
       "prompt": "這是我上週的學習紀錄表，今天接著教我還沒真正學會的部分。",
       "expected_trigger": true,
       "rationale": "Continues structured learning from a pasted prior learning log."
+    },
+    {
+      "id": "trig-9",
+      "type": "explicit_positive_zero_to_500_mastery",
+      "prompt": "我想從零開始學量化交易，最終目標是達到這個行業的 500% 頂尖專業水平，請開始帶我系統性進階。",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks for a structured 0-to-500% mastery journey in a new industry."
+    },
+    {
+      "id": "trig-10",
+      "type": "implicit_positive_red_team_crucible",
+      "prompt": "我想練到系統架構師 300% 以上的水準：給我一個充滿衝突約束的真實故障案例，讓我提出設計並由你用資深專家視角紅隊拷問我。",
+      "expected_trigger": true,
+      "rationale": "Requests high-rung deliberate-practice case and adversarial red-team coaching."
     }
   ]
 }

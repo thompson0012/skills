@@ -27,7 +27,9 @@ TERM_RE = re.compile(r"^[-*]\s+(★\s*)?\*\*(.+?)\*\*\s*[:：]\s*(\S.*)$")
 LIST_ITEM_RE = re.compile(r"^[-*]\s+")
 QUESTION_RE = re.compile(r"^\d+[.)]\s+(.*)$")
 GAP_TAG_RE = re.compile(r"^\[([^\]]*)\]\s*(.*)$")
-LIT_LABEL_RE = re.compile(r"Lit \(50%\)|Partially Lit|Deep-Lit \(100%\)|Unlit \(")
+LIT_LABEL_RE = re.compile(
+    r"Lit \(50%\)|Partially Lit|Deep-Lit \(100%\)|Applied-Lit \(200%\)|Architect-Lit \(300%\)|Frontier-Lit \(500%\)|Unlit \("
+)
 
 
 def _range(text: str) -> tuple[int, int]:
