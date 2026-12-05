@@ -1,6 +1,8 @@
 ---
 name: prompt-auditor
 description: Rule-by-rule semantic audit and model-upgrade assessment for existing prompts, system prompts, skill instructions, and human-AI SOPs, protecting authorized contracts and deciding what to keep, repair, or retire on evidence. Use to review, compress, de-risk, diagnose injection or cache issues in, or upgrade an existing artifact. Not for drafting a new prompt from scratch, designing multi-file skill packaging architecture, or executing the underlying task directly.
+metadata:
+  version: "2.0"
 ---
 
 # prompt-auditor
@@ -31,13 +33,18 @@ Documented behavior speaks to present need only: it leaves origin unchanged, lea
   - `SPEC`: owner-authorized contract.
   - `COMP`: workaround with evidence of a compensatory origin (without origin evidence, tag `HYPOTHESIS` or optional `DEFAULT`).
   - `STALE`: verified outdated model name, limit, API, date, rate, role, or revoked policy.
-  - `DEBT`: missing failure exit, weak trust boundary, cache-hostile ordering where caching applies, or deterministic work left to prose.
+  - `DEBT`: missing failure exit, weak trust boundary, runtime-hostile structure, or deterministic work left to prose.
   - `DUP`: redundant repetition. `CONFLICT`: contradictory active rules.
 - Assign each proposed change exactly one lifecycle state: `unexecuted_candidate`, `inconclusive+next_probe`, `executed_retain_or_repair`, or `approved_removal`. Every change preserves single-point rollback; high-risk or irreversible removal also requires the valid owner or safety gate.
 
 ## Audit Execution Defaults
 
-- Read the target model, limits, and context from the request or accessible workspace context; report unspecified models, limits, or results as unspecified rather than inventing them.
 - Distinguish quality refactors (fixing `DEBT`, `DUP`, and counterproductive procedure) from model upgrades (also rechecking present need and updating `STALE` facts from supplied or documented target facts).
-- Operate shell-free: decide from user-supplied ablation evidence when available; otherwise remain at `unexecuted_candidate` (or `inconclusive+next_probe`) and specify the smallest discriminating with/without probe that would settle the decision.
-- Scale output to the request: an audit-only request gets findings, tags, confidence, evidence source, and lifecycle state (no unsolicited full rewrite); produce a rewrite when asked. Load `references/audit-rubric.md` for lifecycle entry criteria, classification traps, cache and injection caveats, SOP audits, and the audit record schema.
+- Scale output to the request: an audit-only request gets findings, tags, confidence, evidence source, and lifecycle state (no unsolicited full rewrite); produce a rewrite when asked.
+- Load `references/audit-rubric.md` for lifecycle entry criteria, classification traps, runtime/cache and injection caveats, SOP audits, and the audit record schema.
+
+## Failure Exits
+
+- **Missing target facts**: read the target model, limits, and context from the request or accessible workspace context; report unspecified models, limits, or results as unspecified rather than inventing them.
+- **No shell or ablation runner**: operate shell-free; decide from user-supplied ablation evidence when available, otherwise remain at `unexecuted_candidate` (or `inconclusive+next_probe`) and specify the smallest discriminating with/without probe that would settle the decision.
+- **No web access or missing primary docs**: state explicitly that vendor-behavior claims rest on training knowledge that may be stale rather than verified primary documentation.

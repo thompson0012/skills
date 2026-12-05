@@ -73,6 +73,13 @@
       "prompt": "我想練到系統架構師 300% 以上的水準：給我一個充滿衝突約束的真實故障案例，讓我提出設計並由你用資深專家視角紅隊拷問我。",
       "expected_trigger": true,
       "rationale": "Requests high-rung deliberate-practice case and adversarial red-team coaching."
+    },
+    {
+      "id": "trig-11",
+      "type": "lookalike_non_trigger_plain_language_rewrite",
+      "prompt": "幫我把這段充滿專有名詞的保險理賠條款跟醫學報告改寫成讓 20 歲普通人一聽就懂的白話，不用追蹤學習進度也不用出練習題。",
+      "expected_trigger": false,
+      "rationale": "One-shot plain-language simplification and jargon rewriting for a lay audience is excluded by L1."
     }
   ]
 }

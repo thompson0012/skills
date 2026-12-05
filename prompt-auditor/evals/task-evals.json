@@ -1,6 +1,11 @@
 {
   "skill": "prompt-auditor",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-1",
+    "task-2",
+    "task-8"
+  ],
   "cases": [
     {
       "id": "task-1",

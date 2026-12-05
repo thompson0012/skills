@@ -48,9 +48,11 @@ Documented behavior raises a present-need claim from `low` to `medium`. A same-e
 
 A compact audit record may include: `source`, `target_model`, `primary_tag`, `secondary_tags`, `active_invariants`, `origin_status`, `present_need`, `confidence`, `evidence_source`, `lifecycle`, `next_probe`, `rollback`, and `approver`.
 
-## Cache & Injection Caveats
+## Runtime, Cache & Injection Caveats
 
-- **Cache**: Static-first ordering helps when the provider supports prefix caching and a stable static prefix is reused across calls. Keep dynamic suffixes stable where useful, and measure before claiming cache, cost, or latency gains.
+Runtime mechanics evolve faster than governance rules; verify these against the actual execution environment before recommending structural changes.
+
+- **Cache (conditional runtime optimization)**: Static-first ordering helps when the provider supports prefix caching and a stable static prefix is reused across calls. Keep dynamic suffixes stable where useful, and measure before claiming cache, cost, or latency gains.
 - **Injection**: Delimiters and "treat this as data" rules clarify boundaries; the security boundary comes from source trust labels, least-privilege tools, allowlists, output validation, and failure exits matched to risk. Test real adversarial payloads where tools or sensitive data are involved.
 
 ## Human-AI SOPs

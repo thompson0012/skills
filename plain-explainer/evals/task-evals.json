@@ -1,6 +1,11 @@
 {
   "skill": "plain-explainer",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-2",
+    "task-5",
+    "task-6"
+  ],
   "cases": [
     {
       "id": "task-1",

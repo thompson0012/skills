@@ -48,7 +48,8 @@ skills/
 │   └── adapters/
 │       └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
 ├── standards/                 # 多個 Skill 共用的標準正本（各 Skill 逐字內嵌，由測試比對防漂移）
-│   └── lifecycle-states.md    # 規則退役四態標準正本
+│   ├── lifecycle-states.md    # 規則退役四態標準正本
+│   └── risk-tiers.md          # Light / Standard / Full 風險分級標準正本
 └── tests/                     # 確定性回歸測試（含獨立性、無 Shell 與內嵌標準一致性檢查）
 ```
 
@@ -56,7 +57,7 @@ skills/
 - **DEFAULT**：工作預設與輸出啟發。由跨模型消融結果決定去留。
 - **COMP**：針對特定已命名模型的補丁（必須寫明 `tuned_on_model`）。來源不明歸 `DEFAULT`。
 
-完整評測與壓縮規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)，格式與 schema 綁定見 [binding.md](skill-architect/references/binding.md)，跨 Skill 共用的四態生命週期正本見 [lifecycle-states.md](standards/lifecycle-states.md)。
+完整評測與壓縮規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)，格式與 schema 綁定見 [binding.md](skill-architect/references/binding.md)，跨 Skill 共用標準正本見 [lifecycle-states.md](standards/lifecycle-states.md) 與 [risk-tiers.md](standards/risk-tiers.md)。
 
 ## 驗證（開發與評測期）
 

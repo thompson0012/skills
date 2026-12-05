@@ -2,17 +2,25 @@
 
 Load during skill scoping: risk tier, invocation mode, and the failure exits a new skill needs.
 
+<!-- standard:risk-tiers v1 -->
 ## Risk Tiers (`Light / Standard / Full`)
 
-Risk follows real-world consequences, independent of drafting complexity. A short skill with high-impact or irreversible effects is `Full`.
+Scale controls to real-world consequences, independent of drafting complexity, reuse, or autonomy; the highest applicable consequence sets the tier.
 
-| Tier | Criteria | Artifacts and evidence | Runtime posture |
-|---|---|---|---|
-| **Light** | Low-stakes, local, reversible, narrow | `SKILL.md`; reproducible smoke evidence; persistent evals optional | Deliver directly without artificial line or eval quotas |
-| **Standard** | Multi-step business or team workflows with bounded failures | `SKILL.md`, on-demand `references/`, trigger/task evals, `evals/provenance.json` with guard cases | Cover material failure modes and clear intent-based routing boundaries |
-| **Full** | High-impact, regulated, privileged, destructive, or irreversible operations | Standard artifacts plus deterministic code/tool controls at execution boundaries | Owner and safety gates; runtime approval tied to the actual side effect and policy |
+| Tier | Consequence criteria | Control posture |
+|---|---|---|
+| **Light** | Low-stakes, local, reversible, narrow; no consequential external side effects. | Fast path with proportionate smoke checks; no artificial ceremony or quotas. |
+| **Standard** | Multi-step business, team, or external-data workflows with bounded, human-reviewed failures. | Explicit assumptions, stable contracts, and representative normal, edge, and adversarial checks. |
+| **Full** | High-impact, regulated, privileged, financial, PII, destructive, or irreversible effects. | Least-privilege scopes, deterministic code or permission controls at execution boundaries, and policy- or owner-required approval tied to the actual side effect. |
 
-Untrusted input is orthogonal to tier: isolate it as data at every tier. Approval gates attach to consequential side effects, never to harmless read-only inspection solely because input is untrusted. When a `Full` skill has no deterministic executor available at run time, record the control as unverified and fail closed before side effects.
+Untrusted input is orthogonal to tier: isolate it strictly as data at every tier. Runtime approval gates attach to consequential or irreversible side effects, never to harmless read-only inspection solely because input is untrusted or the agent is autonomous. When a `Full` control has no deterministic executor available at run time, record it as unverified and fail closed before side effects.
+<!-- /standard:risk-tiers -->
+
+### Skill Artifacts by Tier
+
+- **Light**: `SKILL.md` plus reproducible smoke evidence; persistent eval files remain optional. Deliver directly without artificial line or eval quotas.
+- **Standard**: `SKILL.md`, on-demand `references/`, trigger and task evals, and `evals/provenance.json` with guard cases covering material failure modes and clear intent-based routing boundaries.
+- **Full**: Standard artifacts plus deterministic code or tool controls at execution boundaries, with owner and safety gates tied to the actual side effect.
 
 Treat soft guidelines (such as keeping `SKILL.md` around 25–60 lines or having at least three non-trigger cases) as review prompts, never as empirical proof of quality or justification to drop an active `SPEC`.
 

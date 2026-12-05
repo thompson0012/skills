@@ -2,7 +2,7 @@
 name: skill-architect
 description: Agent Skill design and maintenance, covering trigger descriptions, body-versus-reference layering, per-section provenance, and paired evals. Use when turning a recurring workflow into a skill, restructuring a skill that misfires or has grown bloated, or deciding from model-upgrade or ablation results which parts of a skill stay. Not for writing a one-off prompt, auditing an existing prompt or skill rule by rule without restructuring it, or doing the underlying task directly.
 metadata:
-  version: "3.0"
+  version: "3.1"
 ---
 
 # skill-architect

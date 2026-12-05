@@ -146,6 +146,13 @@ class EvalContractTests(unittest.TestCase):
                 "skill-architect/references/eval-and-compression.md",
             ],
         )
+        self.assertEqual(
+            sorted(embedded_sites["risk-tiers"]),
+            [
+                "prompt-translator/references/contract-and-eval.md",
+                "skill-architect/references/design-and-risk.md",
+            ],
+        )
 
     def test_capability_delta_cases_exist_for_every_skill(self):
         for skill in SKILLS:

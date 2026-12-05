@@ -1,6 +1,12 @@
 {
   "skill": "knowledge-navigator",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-1",
+    "task-3",
+    "task-10",
+    "task-12"
+  ],
   "cases": [
     {
       "id": "task-1",

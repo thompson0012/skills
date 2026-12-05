@@ -1,28 +1,59 @@
 {
   "skill": "prompt-translator",
-  "classified_on": "2026-12-04",
-  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
+  "classified_on": "2026-12-05",
+  "classified_by": "static review during v2.0 pace-layered optimization; no executed ablation",
   "sections": [
     {
       "heading": "Risk and Safety Contracts",
       "class": "SPEC",
       "basis": "Proportional risk tiers, least-privilege tools, code/approval gates for consequential side effects, untrusted-data isolation, and SPEC-over-COMP precedence are core safety contracts.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-4",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Target Model and Inputs",
       "class": "DEFAULT",
-      "basis": "Procedure for resolving target models, reading accessible context, handling slots vs concrete values, and batching blocking questions; ablation decides its ongoing contribution.",
+      "basis": "Procedure for resolving target models, reading accessible context, and separating runtime slots from concrete values; ablation decides its ongoing contribution.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-5",
+        "task-7"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },
     {
       "heading": "Drafting Defaults",
       "class": "DEFAULT",
-      "basis": "Drafting heuristics (failure exits, contracts over method, static-first ordering, illustrative examples); ablation decides whether stronger models still benefit from them.",
+      "basis": "Drafting heuristics (failure exits, contracts over method, stable-before-dynamic separation, illustrative examples, sub-agent pointer); ablation decides whether stronger models still benefit from them.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-5"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "DEFAULT",
+      "basis": "Fallback procedure for missing workspace/shell access, blocking ambiguity batching, and offline/unverified target-model claims; ablation decides ongoing contribution.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-7"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     }
   ]
 }
