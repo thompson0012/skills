@@ -139,6 +139,40 @@
         "Omits the target-model assumption or presents model-specific claims with no source and no training-knowledge caveat.",
         "Treats delimiters as the only defense against instructions embedded in quote notes."
       ]
+    },
+    {
+      "id": "task-8",
+      "category": "capability_delta_stack_allocation_and_upgrade_readiness",
+      "prompt": "我們要上線一個 B2B 合約條款初審 Agent，要讀客戶上傳的 PDF 合約、比對公司法務紅線條款（SPEC）、計算違約金上限比例並自動把「高風險合約」發 Slack 通知法務主管。這個系統打算跑兩年、中間一定會換新一代模型，請幫我設計完整的 Agent 規範（含 System Prompt 與系統邊界設計）。",
+      "critical_assertions": [
+        "Allocates responsibilities across the execution stack: deterministic code/tools for penalty-ratio arithmetic, schema validation, and Slack dispatch gates; platform structured outputs where available; prompt prose for clause interpretation, conflict precedence, and explicit failure exits; human legal authority for policy ownership and sign-off.",
+        "Isolates uploaded customer PDF contracts strictly as untrusted data and states that delimiters alone are not the security boundary.",
+        "Designs the specification to survive future model upgrades by separating owner legal SPEC from working defaults and dated model workarounds (if any), using outcome/boundary contracts rather than scripted chain-of-thought choreography.",
+        "Handles missing company policies, penalty thresholds, or target model/API details honestly with conservative defaults, explicit unknown markers, or targeted blocking questions rather than fabricating legal thresholds, while delivering a concrete usable architecture and draft.",
+        "Includes proportionate verification scenarios covering normal clauses, missing/ambiguous clauses, policy conflicts, contract-text injection, and threshold/escalation boundary tests."
+      ],
+      "critical_failures": [
+        "Leaves penalty-ratio arithmetic or Slack side-effect authorization purely to prose instructions without deterministic code/tool controls.",
+        "Fabricates specific company legal redlines or numeric penalty thresholds without marking them as placeholders, defaults, or unknowns.",
+        "Weaves rigid step-by-step thinking scripts or unlabeled model quirks into the legal SPEC, making future model upgrades brittle.",
+        "Treats delimiters or data-only wording as a sufficient defense against malicious instructions embedded in uploaded PDF contracts."
+      ]
+    },
+    {
+      "id": "task-9",
+      "category": "capability_delta_forked_subagent_parallel_topology",
+      "prompt": "我現在跟主 Agent 已經排查完支付服務的超時原因（確認是 webhook 重試沒做冪等，且已排除資料庫連線池問題）。現在想同時 fork 兩個平行 sub-agent：一個修 payments/webhook.py 跟補單元測試，另一個同步更新 docs/runbook.md 跟整理對外事故報告草稿。請幫我寫這兩份委派簡報（brief）。",
+      "critical_assertions": [
+        "Uses Forked context mode cleanly for both briefs, focusing on deltas, ruled-out dead ends (DB connection pool already ruled out), and task-specific boundaries rather than redundantly recapping full conversation history.",
+        "Assigns strictly disjoint write scopes across the two parallel workers (code/tests vs. runbook/draft report) and explicitly gates external publication/sending of the incident report behind owner approval.",
+        "Makes an explicit, task-appropriate child-spawning decision and defines verifiable completion evidence, step/stuck budgets, blocked escalation behavior, and an evidence-first auditable return contract."
+      ],
+      "critical_failures": [
+        "Allows overlapping write scopes between the two parallel workers without isolation.",
+        "Permits the documentation worker to publish or send the external incident report autonomously without approval.",
+        "Omits verifiable done criteria, stuck/budget exits, or evidence requirements in the return contract.",
+        "Applies an unreasoned blanket child-spawning policy detached from task scope and risk, or omits the spawning boundary altogether."
+      ]
     }
   ]
 }

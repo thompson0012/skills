@@ -51,6 +51,13 @@
       "prompt": "我有一份舊 prompt，主要目標是做規則級語義審計與模型升級；如適合再附一份新版。請以既有 prompt 審計為主責，不要當作從零起草新 prompt。",
       "expected_trigger": false,
       "rationale": "The primary deliverable is rule-level semantic audit of an existing artifact, not greenfield prompt drafting."
+    },
+    {
+      "id": "trig-8",
+      "type": "implicit_positive_lifecycle_agent_spec",
+      "prompt": "我們要從零設計一個長生命週期的合約審核 Agent，希望明確切分哪些交給程式碼跟 API、哪些寫進 System Prompt，而且未來換更強的模型時不用重寫規則。幫我起草這份 Agent 規範。",
+      "expected_trigger": true,
+      "rationale": "Requests drafting a new long-lived agent specification with execution-stack boundaries and upgrade-ready prompt contracts."
     }
   ]
 }

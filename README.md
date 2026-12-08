@@ -25,7 +25,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [knowledge-navigator/](knowledge-navigator/) | 從 0 開始至行業 500% 頂尖專業水平的目標導向學習與精通階梯（50%–500% 教學高度、分級實證門檻與高階紅隊／前沿拷問）。嚴格區分 `Covered`（已教）與 `Demonstrated`（學習者已實證），支援可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
 | [plain-explainer/](plain-explainer/) | 將複雜概念、數十至數百年濃縮專業知識與密集術語解壓縮為對齊目標受眾生活經驗與認知水平的白話表達（上下知識、排錯邊界、類比斷點與高槓桿認知技巧），在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP，保護 `SPEC`，分離歷史來源與現況需求，以三級信心與四態生命週期決定去留。 | 純文字無 Shell（連網為可選） |
-| [prompt-translator/](prompt-translator/) | 從模糊或口語需求起草新的 Prompt、System Prompt、Agent 指令與 Sub-agent 委派簡報，依風險分級設定控制邊界與目標模型適配契約。 | 純文字無 Shell（連網為可選） |
+| [prompt-translator/](prompt-translator/) | 以「4 層執行堆疊 × 5 階段端到端生命週期」框架，將模糊需求編譯為極簡、可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以 TASA 原則設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、provenance 分類、升級消融解讀）。 | 純文字無 Shell |
 
 ## 倉庫拓樸
