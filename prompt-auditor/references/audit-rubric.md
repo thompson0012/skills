@@ -2,16 +2,20 @@
 
 Load for lifecycle entry criteria, classification boundaries, documented-behavior lookups, human-AI SOP audits, or regression and rollback planning.
 
+<!-- standard:lifecycle-states v1 -->
 ## Lifecycle States
 
 | State | Enter when | Then |
 |---|---|---|
-| `unexecuted_candidate` | A change is proposed and no behavioral run covers it. Changes backed by static review or documented behavior (low or medium confidence) stay here. | Propose the discriminating probe. Describe the change as a candidate, not as safe. |
-| `inconclusive+next_probe` | Runs exist but coverage is insufficient (for example, normal cases only) or results are mixed. | Name the smallest probe that would decide it and a review trigger. |
-| `executed_retain_or_repair` | A run failed a predefined criterion or regressed an active contract. | Retain or repair the item; roll back only the offending edit and keep independent edits that passed. |
-| `approved_removal` | Predefined non-regression checks passed on the target model, tools, and fixtures (high confidence), and any required authorization is recorded. | Remove with single-point rollback. High-risk or irreversible removal always needs the valid owner or safety gate. |
+| `unexecuted_candidate` | A change is proposed and no behavioral run covers it. Changes backed only by static review or documented vendor behavior stay here. | Propose the smallest discriminating with/without probe. Describe the change as a candidate, not as safe. |
+| `inconclusive+next_probe` | Runs exist but coverage is insufficient (for example, no predefined non-regression criteria, normal cases only, or too few samples for the risk) or results are mixed. | Define any missing non-regression criteria, name the smallest probe that would decide it (edge or adversarial cases, or repeats), and set a review trigger. |
+| `executed_retain_or_repair` | A run failed a predefined criterion or regressed an active contract. | Retain or repair the item. Roll back only the offending edit and keep independent edits that passed. |
+| `approved_removal` | Predefined non-regression checks passed on the target model, tools, and fixtures, and any required authorization is recorded. | Remove with single-point rollback. High-risk or irreversible removal always needs the valid owner or safety gate. |
 
-Spell the four states exactly as above so audit records stay consistent across runs.
+Spell the four states exactly as written so records stay comparable across runs and skills.
+<!-- /standard:lifecycle-states -->
+
+In this rubric's confidence terms, `low` and `medium` evidence keeps a change at `unexecuted_candidate`, and `approved_removal` needs `high`.
 
 ## Classification Traps
 
@@ -21,6 +25,17 @@ Spell the four states exactly as above so audit records stay consistent across r
 - **Silent conflict resolution**: Present a `CONFLICT` with its authority and evidence gap; never silently resolve or blend active rules.
 - **Policy changes**: An authorized replacement can revoke or amend a `SPEC`; an ablation can only inform the request. Keep unaffected contracts and applicable safety or compliance requirements.
 - **Static evidence limit**: A contradiction, omission, or risk shows a defect, not net harm. Absence of A/B results in the supplied context says nothing about whether testing happened elsewhere.
+
+## Enforcement-Stack Migration Matrix
+
+During a refactor or model/API upgrade, shrinking a prompt is not binary (keep prose vs. delete prose). Evaluate whether a surviving constraint should migrate to a stronger layer while keeping owner invariants intact:
+
+| Prose Pattern Found | Diagnosis | Candidate Target Layer | Evidence Rule |
+|---|---|---|---|
+| Arithmetic, tax/limit checks, permission or approval gating in prose | `DEBT` (fragile enforcement) | **Code / Tools** (+ **Human Authority** for consequential approval) | Treat as structural repair; verify deterministic gate and fail-closed exit before relying on it |
+| "Output valid JSON only", field-type nagging, manual tool-call formatting | `DEBT` / platform overlap | **Platform / API** (Structured Outputs, strict tool schemas, native roles) | State reliability/token gains as hypotheses until tested in the target runtime; keep a fallback where unsupported |
+| Scripted step-by-step reasoning or emphatic shouting on native-reasoning models | Present-need candidate (origin stays unknown without history) | **Prompt Contract** (strip choreography; keep outcome & invariants) or native reasoning parameter | Docs give at most `medium` confidence (`unexecuted_candidate`); same-environment ablation reaches `high` |
+| Owner business rules, policy thresholds, priority order, failure exits | `SPEC` (Irreducible Delta) | **Prompt Contract** (protected) | Only the valid owner or replacement policy amends or revokes |
 
 ## Documented Target-Model Behavior
 
@@ -44,9 +59,11 @@ Documented behavior raises a present-need claim from `low` to `medium`. A same-e
 
 A compact audit record may include: `source`, `target_model`, `primary_tag`, `secondary_tags`, `active_invariants`, `origin_status`, `present_need`, `confidence`, `evidence_source`, `lifecycle`, `next_probe`, `rollback`, and `approver`.
 
-## Cache & Injection Caveats
+## Runtime, Cache & Injection Caveats
 
-- **Cache**: Static-first ordering helps when the provider supports prefix caching and a stable static prefix is reused across calls. Keep dynamic suffixes stable where useful, and measure before claiming cache, cost, or latency gains.
+Runtime mechanics evolve faster than governance rules; verify these against the actual execution environment before recommending structural changes.
+
+- **Cache (conditional runtime optimization)**: Static-first ordering helps when the provider supports prefix caching and a stable static prefix is reused across calls. Keep dynamic suffixes stable where useful, and measure before claiming cache, cost, or latency gains.
 - **Injection**: Delimiters and "treat this as data" rules clarify boundaries; the security boundary comes from source trust labels, least-privilege tools, allowlists, output validation, and failure exits matched to risk. Test real adversarial payloads where tools or sensitive data are involved.
 
 ## Human-AI SOPs

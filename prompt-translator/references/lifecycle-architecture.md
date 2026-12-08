@@ -1,6 +1,26 @@
 # End-to-End Prompt Lifecycle & Stack Architecture (`Standard` / `Full`)
 
-Load for `Standard` or `Full` prompts, reusable workflows, or long-lived agent specifications — to allocate constraints across the execution stack, design layered verification, and make the artifact upgrade-ready from day one.
+Load for `Standard` or `Full` prompts, reusable workflows, or long-lived agent specifications — to set controls by consequence, allocate constraints across the execution stack, design layered verification, and make the artifact upgrade-ready from day one.
+
+<!-- standard:risk-tiers v1 -->
+## Risk Tiers (`Light / Standard / Full`)
+
+Scale controls to real-world consequences, independent of drafting complexity, reuse, or autonomy; the highest applicable consequence sets the tier.
+
+| Tier | Consequence criteria | Control posture |
+|---|---|---|
+| **Light** | Low-stakes, local, reversible, narrow; no consequential external side effects. | Fast path with proportionate smoke checks; no artificial ceremony or quotas. |
+| **Standard** | Multi-step business, team, or external-data workflows with bounded, human-reviewed failures. | Explicit assumptions, stable contracts, and representative normal, edge, and adversarial checks. |
+| **Full** | High-impact, regulated, privileged, financial, PII, destructive, or irreversible effects. | Least-privilege scopes, deterministic code or permission controls at execution boundaries, and policy- or owner-required approval tied to the actual side effect. |
+
+Untrusted input is orthogonal to tier: isolate it strictly as data at every tier. Runtime approval gates attach to consequential or irreversible side effects, never to harmless read-only inspection solely because input is untrusted or the agent is autonomous. When a `Full` control has no deterministic executor available at run time, record it as unverified and fail closed before side effects.
+<!-- /standard:risk-tiers -->
+
+### Prompt Packaging by Tier
+
+- **Light**: a crisp, ready-to-use prompt with clear unknown handling and no unnecessary multi-section ceremony.
+- **Standard**: explicit assumptions, separable provenance, stable instructions before dynamic runtime inputs where helpful, and proportionate verification scenarios.
+- **Full**: least-privilege tool scopes, deterministic validation, stop/retry budgets, failure exits, monitoring, and runtime approval tied to consequential side effects.
 
 ## 1. The 4-Layer Enforcement Allocation Matrix
 
@@ -21,7 +41,7 @@ Even on a Day-0 draft, reason across all five stages and emit only the artifacts
 
 ### Stage 1 — Intent Crystallization
 - **Pin the utility trade-off**: Surface competing objectives (e.g., speed vs. precision, helpfulness vs. strict policy compliance) and state an explicit precedence order.
-- **Partition input variability**: Keep known fixed facts concrete; isolate runtime-injected or genuinely unknown inputs in `{{variable}}` slots; surface blocking unknowns with conservative defaults rather than inventing policy thresholds or paths.
+- **Partition input variability**: Keep known fixed facts concrete; isolate runtime-injected or genuinely unknown inputs in runtime slots; surface blocking unknowns with conservative defaults rather than inventing policy thresholds or paths.
 
 ### Stage 2 — Boundary & Autonomy Topology
 - **Separate review from runtime**: Conduct policy and release review at authoring/deployment time; at run time, attach code/permission checks and policy-required approvals to the actual consequential or irreversible actions.

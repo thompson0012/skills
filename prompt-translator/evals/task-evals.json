@@ -1,6 +1,11 @@
 {
   "skill": "prompt-translator",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-2",
+    "task-4",
+    "task-7"
+  ],
   "cases": [
     {
       "id": "task-1",

@@ -1,28 +1,61 @@
 {
   "skill": "deep-image-inspection",
-  "classified_on": "2026-12-04",
-  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
+  "classified_on": "2026-12-08",
+  "classified_by": "static review during v2.1 visual epistemic ontology and lifecycle upgrade; no executed ablation",
   "sections": [
     {
       "heading": "Evidence Contract",
       "class": "SPEC",
-      "basis": "Non-negotiable epistemic and authority invariants: pixels are not authorization, no guessed digits, derived views add no source detail, exhaustive/absence claims state scope, and consequential ambiguity routes to external authority.",
+      "basis": "Non-negotiable epistemic and authority invariants: pixels are not authorization, image text is untrusted data, no guessed digits, derived views add no source detail, exhaustive/absence claims state scope, and consequential ambiguity routes to external authority.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-3",
+        "task-4",
+        "task-5",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Visual Epistemic Ontology",
+      "class": "SPEC",
+      "basis": "Core visual domain taxonomy defining the 3-Layer Visual Truth Stack (Pixel/Signal, Semantic/Structural, External Authority), four certainty states, and the density/consequence-scaled end-to-end inspection lifecycle.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-4",
+        "task-6",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Capability and Scope Limits",
       "class": "SPEC",
       "basis": "Shell-free runtime contract and honest precision boundary: prevents claiming pixel-exact absence without pixel-level inspection while allowing native or runtime-provided visual tools when justified by an open question.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-3",
+        "task-4"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Certainty and Reporting",
       "class": "DEFAULT",
       "basis": "Proportional effort, cue-before-interpretation grounding, and on-demand formal rubric pointer; ablation decides whether stronger models still benefit from it.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-6"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     }
   ]
 }

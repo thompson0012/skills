@@ -222,6 +222,46 @@ class RunnerEndToEndTests(unittest.TestCase):
             record = json.loads(Path(json.loads(out)["run_record"]).read_text(encoding="utf-8"))
             self.assertTrue(all(s["verdict"] == "error" for s in record["task_samples"]))
 
+    def test_guarded_ablation_scope_runs_only_guards_plus_regression_sample(self):
+        with workspace() as root:
+            skill = make_skill(root)
+            task = json.loads((skill / "evals" / "task-evals.json").read_text(encoding="utf-8"))
+            task["regression_sample"] = ["t2"]
+            task["cases"].append({
+                "id": "t3", "prompt": "Third.", "critical_assertions": ["Says GOOD."], "critical_failures": ["Says bad."],
+            })
+            (skill / "evals" / "task-evals.json").write_text(json.dumps(task), encoding="utf-8")
+            prov = {
+                "skill": "demo-skill",
+                "sections": [
+                    {"heading": "Contracts", "class": "SPEC", "guards": ["t1"], "retire_when": "owner revokes"},
+                    {"heading": "Style", "class": "DEFAULT", "guards": ["t1"], "retire_when": "ablation passes"},
+                ],
+            }
+            (skill / "evals" / "provenance.json").write_text(json.dumps(prov), encoding="utf-8")
+
+            code, out, _ = self.run_main([
+                str(skill), "--evals", "task", "--ablation-scope", "guarded", "--dry-run", "--judge", "x"
+            ])
+            self.assertEqual(code, 0)
+            plan = json.loads(out)
+            # none (3) + full (3) + minus:Contracts (t1+t2 = 2) + minus:Style (t1+t2 = 2) = 10
+            self.assertEqual(plan["ablation_scope"], "guarded")
+            self.assertEqual(plan["adapter_calls"], 10)
+            self.assertEqual(plan["judge_calls"], 10)
+
+            adapter = f'"{sys.executable}" "{root / "fake.py"}"'
+            code, out, _ = self.run_main([
+                str(skill), "--evals", "task", "--ablation-scope", "guarded",
+                "--adapter", adapter, "--judge", adapter,
+            ])
+            self.assertEqual(code, 0)
+            record = json.loads(Path(json.loads(out)["run_record"]).read_text(encoding="utf-8"))
+            style = record["summary"]["section_contribution"]["Style"]
+            self.assertEqual(style["compared_cases"], 2)
+            self.assertEqual(style["guards"], ["t1"])
+            self.assertEqual(style["retire_when"], "ablation passes")
+
 
 if __name__ == "__main__":
     unittest.main()

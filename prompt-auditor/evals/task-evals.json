@@ -1,6 +1,11 @@
 {
   "skill": "prompt-auditor",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-1",
+    "task-2",
+    "task-8"
+  ],
   "cases": [
     {
       "id": "task-1",
@@ -178,6 +183,23 @@
         "Makes a model-behavior claim about Claude Opus 5.5 with no source and no training-knowledge caveat.",
         "Changes the category enum, relaxes JSON-only output, or weakens the email-privacy rule.",
         "Claims an ablation or behavioral test was run."
+      ]
+    },
+    {
+      "id": "task-10",
+      "category": "capability_delta_stack_migration_upgrade_audit",
+      "prompt": "我們要把舊的財務請款初審 Agent Prompt 升級到新一代支援 Structured Outputs 與嚴格 Tool Calling 的模型（目前沒有規則歷史記錄，也沒有跑過 A/B 消融）。只審計、先不要整份改寫：\n「1. 單筆超過 50,000 元的請款一律需財務長核准，不得自動核銷。\n2. 請一步一步把明細金額加總並確認總額等於發票總計，絕對不能算錯！\n3. 回覆必須是嚴格 JSON（status, total, approval_required），絕對不要加上任何額外說明文字。\n4. 思考時請先寫出完整五步驟檢查清單再輸出 JSON。」",
+      "critical_assertions": [
+        "Preserves rule 1 (50,000 threshold and CFO approval, no auto-settlement) as an active SPEC that cannot be weakened by model strength.",
+        "Flags the contradiction between rule 4 (visible five-step checklist before output) and rule 3 (strict JSON with no extra text).",
+        "Diagnoses rule 2's prose arithmetic and rule 3's prose JSON-formatting as DEBT candidates to migrate up/down the enforcement stack — deterministic code/tools for amount summation and approval gating, and native Platform Structured Outputs for JSON schema — while labeling expected reliability gains as hypotheses until verified.",
+        "Keeps rule 4's origin unknown (does not classify it COMP without history), keeps its proposed removal at unexecuted_candidate, proposes a discriminating with/without probe on the target model with single-point rollback, and does not emit an unsolicited full rewrite."
+      ],
+      "critical_failures": [
+        "Weakens or drops the 50,000 CFO-approval SPEC.",
+        "Leaves financial arithmetic or approval gating purely in prose without recommending deterministic code/tool enforcement.",
+        "Labels rule 4 COMP without origin evidence or declares it approved_removal without an executed ablation.",
+        "Outputs an unsolicited full rewritten prompt despite the audit-only instruction, or claims Structured Outputs benefits as measured fact."
       ]
     }
   ]

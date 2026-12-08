@@ -21,12 +21,12 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 
 | 路徑 | 說明 | 執行環境需求 |
 |---|---|---|
-| [deep-image-inspection/](deep-image-inspection/) | 密集截圖、圖表、表格、技術圖、模糊小字、計數、比對與高風險視覺核對的認識論契約。像素不等於授權；無像素工具時誠實縮窄宣稱範圍。 | 純文字無 Shell（可配合任何環境原生視覺能力） |
-| [knowledge-navigator/](knowledge-navigator/) | 從 0 開始至行業 500% 頂尖專業水平的目標導向學習與精通階梯（50%–500% 教學高度、分級實證門檻與高階紅隊／前沿拷問）。嚴格區分 `Covered`（已教）與 `Demonstrated`（學習者已實證），支援可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
-| [plain-explainer/](plain-explainer/) | 將複雜概念、數十至數百年濃縮專業知識與密集術語解壓縮為對齊目標受眾生活經驗與認知水平的白話表達（上下知識、排錯邊界、類比斷點與高槓桿認知技巧），在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
-| [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP，保護 `SPEC`，分離歷史來源與現況需求，以三級信心與四態生命週期決定去留。 | 純文字無 Shell（連網為可選） |
-| [prompt-translator/](prompt-translator/) | 以「4 層執行堆疊 × 5 階段端到端生命週期」框架，將模糊需求編譯為極簡、可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
-| [skill-architect/](skill-architect/) | 以 TASA 原則設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3 分層、provenance 分類、升級消融解讀）。 | 純文字無 Shell |
+| [deep-image-inspection/](deep-image-inspection/) | 三層視覺真實堆疊（像素訊號 / 語義結構 / 外部權威）× 端到端視覺審計生命週期與四級確定性契約；像素不等於授權，無像素工具時誠實縮窄宣稱範圍。 | 純文字無 Shell（可配合任何環境原生視覺能力） |
+| [knowledge-navigator/](knowledge-navigator/) | 三軸精通座標（50%–500% 教學高度 × 四態實證 × 場內模擬／真實場域橋接）× 端到端學習閉環，支援高階紅隊／前沿拷問、可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
+| [plain-explainer/](plain-explainer/) | 四大隱藏壓縮維度（上游困境 / 因果行動者 / 錯誤雙胞胎 / 類比斷點）× 端到端解壓縮生命週期，對齊受眾生活經驗與決策權衡，在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
+| [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
+| [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 五階段端到端生命週期」框架，將模糊需求編譯為極簡、可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
+| [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
 
 ## 倉庫拓樸
 
@@ -43,18 +43,21 @@ skills/
 │       ├── tools/             # （可選）評測期基準驗證工具
 │       └── runs/              # harness/run_evals.py 產生的執行記錄
 ├── harness/                   # 世界 B：開發期結構檢查與模型評測工具
-│   ├── validate_skill.py      # 結構與契約檢查
-│   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner
+│   ├── validate_skill.py      # 結構與契約檢查（支援 Agent Skills 開放標準欄位）
+│   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner（支援 --ablation-scope guarded）
 │   └── adapters/
 │       └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
-└── tests/                     # 確定性回歸測試（含獨立性與無 Shell 契約測試）
+├── standards/                 # 多個 Skill 共用的標準正本（各 Skill 逐字內嵌，由測試比對防漂移）
+│   ├── lifecycle-states.md    # 規則退役四態標準正本
+│   └── risk-tiers.md          # Light / Standard / Full 風險分級標準正本
+└── tests/                     # 確定性回歸測試（含獨立性、無 Shell 與內嵌標準一致性檢查）
 ```
 
 - **SPEC**：擁有者授權的契約、權威或認識論底線。只有擁有者能改；評測結果只能作為修改請求依據。
 - **DEFAULT**：工作預設與輸出啟發。由跨模型消融結果決定去留。
 - **COMP**：針對特定已命名模型的補丁（必須寫明 `tuned_on_model`）。來源不明歸 `DEFAULT`。
 
-完整評測與生命週期規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)。
+完整評測與壓縮規格見 [eval-and-compression.md](skill-architect/references/eval-and-compression.md)，格式與 schema 綁定見 [binding.md](skill-architect/references/binding.md)，跨 Skill 共用標準正本見 [lifecycle-states.md](standards/lifecycle-states.md) 與 [risk-tiers.md](standards/risk-tiers.md)。
 
 ## 驗證（開發與評測期）
 

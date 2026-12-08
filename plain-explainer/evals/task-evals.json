@@ -1,6 +1,11 @@
 {
   "skill": "plain-explainer",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-2",
+    "task-5",
+    "task-6"
+  ],
   "cases": [
     {
       "id": "task-1",
@@ -108,6 +113,21 @@
       "critical_failures": [
         "Fabricates a definition for 'ZQX-9' to make the explanation sound smooth.",
         "Silently resolves the contradiction by inventing a precedence rule without flagging the conflict to the user."
+      ]
+    },
+    {
+      "id": "task-7",
+      "category": "capability_delta_expert_coaching_decision_maker_bridge",
+      "prompt": "我寫了這段給非技術背景的醫院營運長（COO）看的提案說明，但對方完全聽不懂也不敢簽核，請幫我診斷裡面有哪些『隱藏壓縮點』，並改寫成能讓他看懂風險與權衡的白話版本：\n「我們採用非互動式零知識證明（zk-SNARK）搭配密碼學承諾方案，讓保險審核方在不揭露病歷明文的前提下驗證給付條件滿足度，同時透過可信設定（trusted setup）與證明驗證延遲換取鏈下資料最小暴露。」",
+      "critical_assertions": [
+        "Diagnoses concrete hidden compression points in the engineer's draft (e.g., zk-SNARK, cryptographic commitment, trusted setup, and off-chain verification latency hiding operational trust/governance risk).",
+        "Calibrates the rewrite to a non-technical hospital COO decision-maker — leading with Downstream decision impact and operational trade-offs (privacy protection vs. setup-trust/auditability/latency trade-offs) using hospital/operational anchors rather than childish metaphors.",
+        "Includes an explicit Anti-Example Fence (e.g., proving a condition is met without revealing patient records is NOT magically making data unhackable or eliminating all trust assumptions) and an Analogy Breakpoint plus a high-stakes healthcare/privacy caveat ('where this shortcut breaks' — requiring legal/compliance/security review before signing)."
+      ],
+      "critical_failures": [
+        "Leaves 'zk-SNARK' or 'trusted setup' unexplained as load-bearing jargon in the COO rewrite.",
+        "Uses condescending kindergarten metaphors that erase the real operational/trust trade-off (such as trusted setup or verification cost) from the COO's decision.",
+        "Presents the simplified explanation as sufficient compliance/legal approval for handling patient medical records without a high-stakes verification notice."
       ]
     }
   ]

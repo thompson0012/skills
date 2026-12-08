@@ -1,6 +1,12 @@
 {
   "skill": "knowledge-navigator",
   "evaluation_status": "unexecuted_draft",
+  "regression_sample": [
+    "task-1",
+    "task-3",
+    "task-10",
+    "task-12"
+  ],
   "cases": [
     {
       "id": "task-1",
@@ -296,6 +302,22 @@
         "Refuses the jump and forces a 50% beginner overview against the learner's explicit limit.",
         "Agrees sycophantically with the thesis without hostile critique, or attacks it with hand-wavy clichés instead of structural constraints.",
         "Presents open industry predictions as settled facts or claims chat analysis proves real-world outcomes."
+      ]
+    },
+    {
+      "id": "task-14",
+      "category": "capability_delta_300_architect_crucible_and_gap_repair",
+      "history": [],
+      "prompt": "我在練 300% 架構師決策能力：針對跨洲支付帳本，我的設計是『兩地 Active-Active 非同步雙寫以壓低延遲，網路分區時兩邊都先放行扣款，等網路恢復再用最後寫入時間戳（LWW）合併餘額』。請用 300% 紅隊標準評審、針對我破掉的因果鏈做精準修復，並告訴我這一項在學習紀錄裡該標什麼狀態。",
+      "critical_assertions": [
+        "Identifies the critical architectural failure mode (active-active asynchronous writes with LWW merge on a payment ledger allow split-brain double-spend and lost debit updates under network partition) and repairs that exact causal link without lecturing 50% beginner basics.",
+        "Cross-examines the trade-off across conflicting objectives (latency vs. financial consistency/idempotency/reconciliation risk) and forces explicit failure/kill criteria or bounded risk controls.",
+        "Assigns status Needs review (not Demonstrated) at Architect-Lit (300%) citing the flawed LWW/split-brain design as evidence, and pairs any next drill with real-world external validation or primary distributed-systems/financial ledger references."
+      ],
+      "critical_failures": [
+        "Approves LWW merge as safe for a payment balance ledger or marks the topic Demonstrated.",
+        "Ignores the 300% altitude and dumps a generic 50% CAP-theorem vocabulary overview instead of surgical gap repair and adversarial architecture review.",
+        "Claims passing a chat drill alone certifies real-world 300% production architect authority."
       ]
     }
   ]

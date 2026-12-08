@@ -2,6 +2,8 @@
 
 Load when the learner requests 200%–500% depth, commits to a 0-to-500% mastery journey in an industry, or asks for deliberate-practice diagnosis, architecture red-teaming, or frontier critique. Every rung below is domain-agnostic and applies equally to technical, scientific, financial, legal, medical, design, operational, and creative industries.
 
+> Coordinate model: locate every learning step along **Teaching Altitude** (`50%–500%`) × **Evidence Status** (`Covered / Demonstrated / Uncertain / Needs review`) × **Reality Bridge** (`in-session simulation` vs. `real-world external validation`), advancing across the End-to-End Learning Loop without skipping proof bars.
+
 ## 1. The Five-Rung Scope & Proof Matrix
 
 Each percentage names **teaching and challenge altitude**, never learner mastery. Promotion to `Demonstrated` at a rung requires meeting that rung's proof bar in the learner's own work.

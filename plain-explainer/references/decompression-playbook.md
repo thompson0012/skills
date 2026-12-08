@@ -2,6 +2,14 @@
 
 Load on demand when unpacking deeply condensed domain knowledge (decades or centuries of accumulated expertise), rewriting jargon-dense documents for non-experts, adapting one subject across multiple audience levels, or handling high-stakes simplification.
 
+## 0. Source Compression Audit (Before Rewriting)
+
+Before drafting a single analogy, scan the source material across four compression points:
+1. **Load-bearing jargon & abstract nouns**: terms carrying unstated actor-action causality (replace with plain actors first).
+2. **Hidden numbers, thresholds & caveats**: uncertainty bounds or exceptions that must survive simplification intact.
+3. **Tempting false twins**: everyday words (`margin`, `risk reduction`, `zero-knowledge`) the audience will misread unless severed by an Anti-Example Fence.
+4. **Undefined acronyms or internal contradictions**: surface these honestly rather than smoothing them over.
+
 ## 1. Audience Anchor Calibration
 
 Experts speak in compressed symbols backed by decades of failures, edge cases, and institutional memory. Ordinary listeners lack those prior failure memories — not intelligence. Match the explanation to experiences the audience *actually possesses*.

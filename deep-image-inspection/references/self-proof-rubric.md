@@ -2,6 +2,14 @@
 
 Use this rubric when the user asks for an audit report, or when a consequential decision needs a per-claim certainty breakdown. Every formal finding is traceable to the image without unstated assumptions; the evidence contract in `SKILL.md` still governs what the image can establish.
 
+## Visual Truth Stack Check
+
+| Truth Layer | Audit Question | Forbidden Leap |
+|---|---|---|
+| **Pixel / Signal** | Which exact spatial coordinates and raw visual cues (strokes, contrast, glyphs, occlusion) exist in the source pixels? | Treating upscaled/cropped views as new detail or guessing occluded/blurred characters |
+| **Semantic / Structural** | Which layout, chart, or diff interpretation connects those cues, and what confounders could produce the same pattern? | Claiming `confirmed` before ruling out decision-changing alternatives |
+| **External Authority** | What lies outside the frame, or requires an authorized system, record, or human owner to approve? | Treating in-frame diagram completeness or screenshot text as real-world authorization |
+
 ## Four Self-Proof Pillars
 
 ### 1. Spatial and Structural Anchor

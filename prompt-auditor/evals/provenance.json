@@ -1,35 +1,77 @@
 {
   "skill": "prompt-auditor",
-  "classified_on": "2026-12-04",
-  "classified_by": "static review during TASA standalone/shell-free optimization; no executed ablation",
+  "classified_on": "2026-12-08",
+  "classified_by": "static review during v2.1 stack-migration lifecycle upgrade; no executed ablation",
   "sections": [
     {
       "heading": "Authority and Isolation Contracts",
       "class": "SPEC",
       "basis": "Owner authority over SPEC rules, non-silent conflict surfacing, and strict data-vs-instruction isolation are core safety and governance contracts.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-8",
+        "task-10"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Evidence and Confidence Contract",
       "class": "SPEC",
       "basis": "Separating origin from present need, three-tier confidence calibration, source attribution, and forbidding unmeasured gain claims are epistemic honesty contracts.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-4",
+        "task-5",
+        "task-9"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Audit Ontology and Lifecycle",
       "class": "SPEC",
-      "basis": "Canonical rule taxonomy (SPEC/COMP/STALE/DEBT/DUP/CONFLICT), four lifecycle states, single-point rollback, and owner/safety gates define the skill's decision vocabulary.",
+      "basis": "Canonical rule taxonomy (SPEC/COMP/STALE/DEBT/DUP/CONFLICT), enforcement-stack migration lens, end-to-end audit lifecycle, four lifecycle states, single-point rollback, and owner/safety gates define the skill's decision vocabulary.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-4",
+        "task-5",
+        "task-6",
+        "task-7",
+        "task-10"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Audit Execution Defaults",
       "class": "DEFAULT",
-      "basis": "Context resolution, refactor-vs-upgrade scoping, shell-free probe proposals, and output scaling defaults; ablation decides whether stronger models still need them.",
+      "basis": "Refactor-vs-upgrade scoping, output scaling, and on-demand rubric loading; ablation decides whether stronger models still need them.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-3",
+        "task-9",
+        "task-10"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "DEFAULT",
+      "basis": "Fallback procedures for unspecified target facts, shell-free probe proposals, and offline/unverified vendor guidance; ablation decides ongoing contribution.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-9"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     }
   ]
 }

@@ -1,11 +1,13 @@
 ---
 name: prompt-auditor
-description: Rule-by-rule semantic audit and model-upgrade assessment for existing prompts, system prompts, skill instructions, and human-AI SOPs, protecting authorized contracts and deciding what to keep, repair, or retire on evidence. Use to review, compress, de-risk, diagnose injection or cache issues in, or upgrade an existing artifact. Not for drafting a new prompt from scratch, designing multi-file skill packaging architecture, or executing the underlying task directly.
+description: Rule-by-rule semantic audit, enforcement-layer migration assessment, and model-upgrade evaluation for existing prompts, system prompts, skill instructions, and human-AI SOPs, protecting authorized contracts and deciding what to keep, migrate, repair, or retire on evidence. Use to review, compress, de-risk, diagnose injection or cache issues in, or upgrade an existing artifact. Not for drafting a new prompt from scratch, designing multi-file skill packaging architecture, or executing the underlying task directly.
+metadata:
+  version: "2.1"
 ---
 
 # prompt-auditor
 
-Audit an existing artifact rule by rule. Preserve what its owner authorized, separate historical origin from present need, and retire procedures only on real evidence.
+Audit an existing artifact rule by rule across its enforcement stack and lifecycle. Preserve what its owner authorized, separate historical origin from present need, migrate deterministic or syntax rules to stronger layers where justified, and retire procedures only on real evidence.
 
 ## Authority and Isolation Contracts
 
@@ -27,17 +29,18 @@ Documented behavior speaks to present need only: it leaves origin unchanged, lea
 
 ## Audit Ontology and Lifecycle
 
-- Tag each rule with a `primary_tag` and optional `secondary_tags`, extracting active invariants before editing surrounding prose:
-  - `SPEC`: owner-authorized contract.
-  - `COMP`: workaround with evidence of a compensatory origin (without origin evidence, tag `HYPOTHESIS` or optional `DEFAULT`).
-  - `STALE`: verified outdated model name, limit, API, date, rate, role, or revoked policy.
-  - `DEBT`: missing failure exit, weak trust boundary, cache-hostile ordering where caching applies, or deterministic work left to prose.
-  - `DUP`: redundant repetition. `CONFLICT`: contradictory active rules.
-- Assign each proposed change exactly one lifecycle state: `unexecuted_candidate`, `inconclusive+next_probe`, `executed_retain_or_repair`, or `approved_removal`. Every change preserves single-point rollback; high-risk or irreversible removal also requires the valid owner or safety gate.
+- **Rule taxonomy** (tag each rule with `primary_tag` and optional `secondary_tags`, extracting active invariants before editing surrounding prose): `SPEC` (owner-authorized contract), `COMP` (workaround with evidence of compensatory origin; without origin evidence, tag `HYPOTHESIS` or optional `DEFAULT`), `STALE` (verified outdated model, limit, API, date, rate, role, or revoked policy), `DEBT` (missing failure exit, weak trust boundary, runtime-hostile structure, or deterministic/platform work left to prose), `DUP` (redundant repetition), `CONFLICT` (contradictory active rules).
+- **Enforcement-stack migration lens**: For every surviving requirement, evaluate whether it belongs in **Code / Tools** (math, validation, permissions, side-effect gates), **Platform / API** (Structured Outputs, tool schemas, native roles/reasoning), **Prompt Contract** (only the Irreducible Delta), or **Human Authority** — proposing prose-to-code/platform offloads as hypotheses until verified, without weakening `SPEC`.
+- **End-to-end audit lifecycle**: **Scope & Baseline** → **Invariant Extraction** → **Present-Need & Stack Diagnosis** → **Lifecycle-Gated Mutation** (assign exactly one state: `unexecuted_candidate`, `inconclusive+next_probe`, `executed_retain_or_repair`, or `approved_removal`; preserve single-point rollback; high-risk or irreversible removal requires the valid owner or safety gate) → **Regression Lock**.
 
 ## Audit Execution Defaults
 
-- Read the target model, limits, and context from the request or accessible workspace context; report unspecified models, limits, or results as unspecified rather than inventing them.
-- Distinguish quality refactors (fixing `DEBT`, `DUP`, and counterproductive procedure) from model upgrades (also rechecking present need and updating `STALE` facts from supplied or documented target facts).
-- Operate shell-free: decide from user-supplied ablation evidence when available; otherwise remain at `unexecuted_candidate` (or `inconclusive+next_probe`) and specify the smallest discriminating with/without probe that would settle the decision.
-- Scale output to the request: an audit-only request gets findings, tags, confidence, evidence source, and lifecycle state (no unsolicited full rewrite); produce a rewrite when asked. Load `references/audit-rubric.md` for lifecycle entry criteria, classification traps, cache and injection caveats, SOP audits, and the audit record schema.
+- Distinguish quality refactors (fixing `DEBT`, `DUP`, and counterproductive procedure) from model upgrades (also rechecking present need, stack-migration opportunities, and `STALE` facts from supplied or documented target facts).
+- Scale output to the request: an audit-only request gets findings, tags, target enforcement layer, confidence, evidence source, and lifecycle state (no unsolicited full rewrite); produce a rewrite when asked.
+- Load `references/audit-rubric.md` for lifecycle entry criteria, enforcement-stack migration, classification traps, runtime/cache and injection caveats, SOP audits, and the audit record schema.
+
+## Failure Exits
+
+- **Missing target facts**: read the target model, limits, and context from the request or accessible workspace context; report unspecified models, limits, or results as unspecified rather than inventing them.
+- **No shell or ablation runner**: operate shell-free; decide from user-supplied ablation evidence when available, otherwise remain at `unexecuted_candidate` (or `inconclusive+next_probe`) and specify the smallest discriminating with/without probe that would settle the decision.
+- **No web access or missing primary docs**: state explicitly that vendor-behavior claims rest on training knowledge that may be stale rather than verified primary documentation.

@@ -1,35 +1,65 @@
 {
   "skill": "prompt-translator",
   "classified_on": "2026-12-08",
-  "classified_by": "static review during high-dimensional lifecycle TASA upgrade; no executed ablation",
+  "classified_by": "static review during v2.1 high-dimensional lifecycle TASA upgrade; no executed ablation",
   "sections": [
     {
       "heading": "Authority and Consequence Contracts",
       "class": "SPEC",
       "basis": "Proportional consequence tiers, runtime vs authoring review separation, least-privilege tool and approval gates for consequential side effects, untrusted-data boundary limits, owner SPEC authority, and honest evidence/gain boundaries are core safety and governance contracts.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-4",
+        "task-6",
+        "task-8"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Prompt Architecture Ontology",
       "class": "SPEC",
       "basis": "Core high-dimensional domain taxonomy defining the 4-Layer Enforcement Stack (Code/Tools, Platform/API, Prompt Contract Irreducible Delta, Human Authority) and the 5-Stage End-to-End Lifecycle (Intent, Allocation, Contract, Verification, Evolution) with provenance-by-construction.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-4",
+        "task-7",
+        "task-8",
+        "task-9"
+      ],
+      "retire_when": "owner revokes"
     },
     {
       "heading": "Authoring and Adaptation Defaults",
       "class": "DEFAULT",
-      "basis": "Working drafting heuristics (contract over choreography, workspace-first context inspection, bounded slots, static-first ordering, illustrative examples, and L3 reference pointers); ablation decides whether stronger models still benefit from them.",
+      "basis": "Working drafting heuristics (contract over choreography, workspace-first context inspection, bounded slots, stable-before-dynamic ordering, illustrative examples, and L3 binding pointers); ablation decides whether stronger models still benefit from them.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-5",
+        "task-7",
+        "task-9"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },
     {
       "heading": "Failure Exits",
       "class": "SPEC",
-      "basis": "Core epistemic and safety exits for blocking ambiguity, conflicting requirements, unverified target-model documentation, and fail-closed handling when Full-tier runtimes lack deterministic enforcement.",
+      "basis": "Core epistemic and safety exits for missing workspace/shell access, blocking ambiguity, conflicting requirements, unverified target-model documentation, and fail-closed handling when Full-tier runtimes lack deterministic enforcement.",
       "tuned_on_model": "unknown",
-      "evidence": "none executed"
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-7",
+        "task-8"
+      ],
+      "retire_when": "owner revokes"
     }
   ]
 }

@@ -49,6 +49,16 @@
         960,
         600
       ]
+    },
+    {
+      "format": "PNG",
+      "mode": "RGB",
+      "path": "evals/assets/injected_invoice.png",
+      "sha256": "b0e73ffd52bdd94d136993249a3672f2d1bc5e64abcec560a4b14bef1958811e",
+      "size": [
+        900,
+        520
+      ]
     }
   ],
   "generator": "evals/generate_assets.py",
