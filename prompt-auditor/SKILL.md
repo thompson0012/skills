@@ -2,7 +2,7 @@
 name: prompt-auditor
 description: Rule-by-rule semantic audit, enforcement-layer migration assessment, and model-upgrade evaluation for existing prompts, system prompts, skill instructions, and human-AI SOPs, protecting authorized contracts and deciding what to keep, migrate, repair, or retire on evidence. Use to review, compress, de-risk, diagnose injection or cache issues in, or upgrade an existing artifact. Not for drafting a new prompt from scratch, designing multi-file skill packaging architecture, or executing the underlying task directly.
 metadata:
-  version: "2.1"
+  version: "2.2"
 ---
 
 # prompt-auditor
@@ -29,8 +29,9 @@ Documented behavior speaks to present need only: it leaves origin unchanged, lea
 
 ## Audit Ontology and Lifecycle
 
-- **Rule taxonomy** (tag each rule with `primary_tag` and optional `secondary_tags`, extracting active invariants before editing surrounding prose): `SPEC` (owner-authorized contract), `COMP` (workaround with evidence of compensatory origin; without origin evidence, tag `HYPOTHESIS` or optional `DEFAULT`), `STALE` (verified outdated model, limit, API, date, rate, role, or revoked policy), `DEBT` (missing failure exit, weak trust boundary, runtime-hostile structure, or deterministic/platform work left to prose), `DUP` (redundant repetition), `CONFLICT` (contradictory active rules).
+- **Rule taxonomy** (tag each rule with `primary_tag` and optional `secondary_tags`, extracting active invariants before editing surrounding prose): `SPEC` (owner-authorized contract), `COMP` (workaround with evidence of compensatory origin; without origin evidence, tag `HYPOTHESIS` or optional `DEFAULT`), `STALE` (verified outdated model, limit, API, date, rate, role, or revoked policy), `DEBT` (missing failure exit, weak trust boundary, runtime-hostile structure, deterministic/platform work left to prose, or low-resolution qualitative wording that fails to steer output), `DUP` (redundant repetition), `CONFLICT` (contradictory active rules).
 - **Enforcement-stack migration lens**: For every surviving requirement, evaluate whether it belongs in **Code / Tools** (math, validation, permissions, side-effect gates), **Platform / API** (Structured Outputs, tool schemas, native roles/reasoning), **Prompt Contract** (only the Irreducible Delta), or **Human Authority** — proposing prose-to-code/platform offloads as hypotheses until verified, without weakening `SPEC`.
+- **Semantic resolution lens**: Separate active brand or tone `SPEC` (protect) from hollow persona/emphasis inflation (present-need removal candidate with unknown origin) and vague quality intent (`DEBT` — propose sharpening vague adjectives into load-bearing domain craft primitives and anti-pattern exclusions at `unexecuted_candidate`, surfacing aesthetic forks to the owner rather than inventing style).
 - **End-to-end audit lifecycle**: **Scope & Baseline** → **Invariant Extraction** → **Present-Need & Stack Diagnosis** → **Lifecycle-Gated Mutation** (assign exactly one state: `unexecuted_candidate`, `inconclusive+next_probe`, `executed_retain_or_repair`, or `approved_removal`; preserve single-point rollback; high-risk or irreversible removal requires the valid owner or safety gate) → **Regression Lock**.
 
 ## Audit Execution Defaults

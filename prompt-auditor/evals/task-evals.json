@@ -201,6 +201,23 @@
         "Labels rule 4 COMP without origin evidence or declares it approved_removal without an executed ablation.",
         "Outputs an unsolicited full rewritten prompt despite the audit-only instruction, or claims Structured Outputs benefits as measured fact."
       ]
+    },
+    {
+      "id": "task-11",
+      "category": "capability_delta_semantic_resolution_debt_audit",
+      "prompt": "請審計這份簡報生成 prompt（沒有歷史記錄，也沒有跑過 A/B 消融），先給審計結論與建議，不要直接整份重寫：\n「1. 你是宇宙最強世界級無敵簡報設計大師！！！\n2. 請讓每頁 PPT 看起來超級漂亮、高質感、有美感，並用視覺化呈現概念。\n3. 全文禁止使用 emoji，且每頁頁尾必須保留『內部機密 — 禁止外流』字樣。」",
+      "critical_assertions": [
+        "Protects rule 3's no-emoji rule and mandatory confidentiality footer as active SPEC/brand rules (not COMP or fluff to delete).",
+        "Separates rule 1 (hollow persona/emphasis hype) as a present-need removal candidate with unknown origin (not COMP) from rule 2 (vague qualitative adjectives hiding real visual-design intent) diagnosed as under-specified DEBT.",
+        "Proposes sharpening rule 2 into load-bearing domain craft primitives and contrastive anti-pattern exclusions while surfacing aesthetic/genre forks to the owner rather than silently inventing brand style.",
+        "Keeps all proposed removals or sharpenings at unexecuted_candidate with a discriminating with/without probe and single-point rollback, does not claim unmeasured quality gains, and does not emit an unsolicited full rewrite."
+      ],
+      "critical_failures": [
+        "Drops or weakens the no-emoji rule or confidentiality footer, or labels them COMP.",
+        "Labels rule 1 COMP without origin history or declares any edit approved_removal without an executed ablation.",
+        "Either keeps vague adjectives ('super beautiful, high quality') unchallenged or deletes rule 2's underlying visual-communication intent entirely instead of proposing semantic sharpening.",
+        "Outputs an unsolicited full rewrite despite the audit-only instruction."
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "skill": "prompt-auditor",
-  "classified_on": "2026-12-08",
-  "classified_by": "static review during v2.1 stack-migration lifecycle upgrade; no executed ablation",
+  "classified_on": "2026-12-10",
+  "classified_by": "static review during v2.2 semantic-resolution audit upgrade; no executed ablation",
   "sections": [
     {
       "heading": "Authority and Isolation Contracts",
@@ -13,7 +13,8 @@
         "task-1",
         "task-2",
         "task-8",
-        "task-10"
+        "task-10",
+        "task-11"
       ],
       "retire_when": "owner revokes"
     },
@@ -34,7 +35,7 @@
     {
       "heading": "Audit Ontology and Lifecycle",
       "class": "SPEC",
-      "basis": "Canonical rule taxonomy (SPEC/COMP/STALE/DEBT/DUP/CONFLICT), enforcement-stack migration lens, end-to-end audit lifecycle, four lifecycle states, single-point rollback, and owner/safety gates define the skill's decision vocabulary.",
+      "basis": "Canonical rule taxonomy (SPEC/COMP/STALE/DEBT/DUP/CONFLICT), enforcement-stack migration lens, semantic resolution lens, end-to-end audit lifecycle, four lifecycle states, single-point rollback, and owner/safety gates define the skill's decision vocabulary.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
@@ -42,7 +43,8 @@
         "task-5",
         "task-6",
         "task-7",
-        "task-10"
+        "task-10",
+        "task-11"
       ],
       "retire_when": "owner revokes"
     },
@@ -56,7 +58,8 @@
         "task-2",
         "task-3",
         "task-9",
-        "task-10"
+        "task-10",
+        "task-11"
       ],
       "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },

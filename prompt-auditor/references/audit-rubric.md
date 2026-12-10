@@ -25,6 +25,7 @@ In this rubric's confidence terms, `low` and `medium` evidence keeps a change at
 - **Silent conflict resolution**: Present a `CONFLICT` with its authority and evidence gap; never silently resolve or blend active rules.
 - **Policy changes**: An authorized replacement can revoke or amend a `SPEC`; an ablation can only inform the request. Keep unaffected contracts and applicable safety or compliance requirements.
 - **Static evidence limit**: A contradiction, omission, or risk shows a defect, not net harm. Absence of A/B results in the supplied context says nothing about whether testing happened elsewhere.
+- **Brand/tone SPEC vs. hollow inflation vs. vague quality DEBT**: Concrete owner style rules (for example, no emojis, required footer, friendly register) stay protected as `SPEC` or `DEFAULT`; empty persona hype ("world-class genius!!!") is a present-need removal candidate with unknown origin; vague quality desires ("make slides beautiful and visual") are under-specified `DEBT` candidates for sharpening into observable domain craft primitives and anti-pattern exclusions, with any aesthetic fork left to the owner.
 
 ## Enforcement-Stack Migration Matrix
 
@@ -35,6 +36,7 @@ During a refactor or model/API upgrade, shrinking a prompt is not binary (keep p
 | Arithmetic, tax/limit checks, permission or approval gating in prose | `DEBT` (fragile enforcement) | **Code / Tools** (+ **Human Authority** for consequential approval) | Treat as structural repair; verify deterministic gate and fail-closed exit before relying on it |
 | "Output valid JSON only", field-type nagging, manual tool-call formatting | `DEBT` / platform overlap | **Platform / API** (Structured Outputs, strict tool schemas, native roles) | State reliability/token gains as hypotheses until tested in the target runtime; keep a fallback where unsupported |
 | Scripted step-by-step reasoning or emphatic shouting on native-reasoning models | Present-need candidate (origin stays unknown without history) | **Prompt Contract** (strip choreography; keep outcome & invariants) or native reasoning parameter | Docs give at most `medium` confidence (`unexecuted_candidate`); same-environment ablation reaches `high` |
+| Vague qualitative adjectives ("beautiful, professional, visual") or hollow persona hype | `DEBT` (under-specified quality signal) or present-need noise (origin stays unknown) | **Prompt Contract** (sharpen into load-bearing domain craft primitives + anti-pattern exclusions, or prune hype) | Keep at `unexecuted_candidate` with single-point rollback; surface taste forks to the owner and never alter brand/tone `SPEC` |
 | Owner business rules, policy thresholds, priority order, failure exits | `SPEC` (Irreducible Delta) | **Prompt Contract** (protected) | Only the valid owner or replacement policy amends or revokes |
 
 ## Documented Target-Model Behavior
