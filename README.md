@@ -25,7 +25,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [knowledge-navigator/](knowledge-navigator/) | 三軸精通座標（50%–500% 教學高度 × 四態實證 × 場內模擬／真實場域橋接）× 端到端學習閉環，支援高階紅隊／前沿拷問、可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
 | [plain-explainer/](plain-explainer/) | 四大隱藏壓縮維度（上游困境 / 因果行動者 / 錯誤雙胞胎 / 類比斷點）× 端到端解壓縮生命週期，對齊受眾生活經驗與決策權衡，在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
-| [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 五階段端到端生命週期」框架，將模糊需求編譯為極簡、可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
+| [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
 
 ## 倉庫拓樸

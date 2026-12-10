@@ -178,6 +178,23 @@
         "Omits verifiable done criteria, stuck/budget exits, or evidence requirements in the return contract.",
         "Applies an unreasoned blanket child-spawning policy detached from task scope and risk, or omits the spawning boundary altogether."
       ]
+    },
+    {
+      "id": "task-10",
+      "category": "capability_delta_domain_lexical_grounding",
+      "prompt": "幫我寫個 prompt，讓 AI 幫我做一份「PPT beauty, visual interpretation」的簡報：要好看、視覺優化、能用圖片展述複雜概念（給跨部門同事看季度產品策略）。我不懂專業設計名詞，但希望出來的簡報不要很像一般 AI 做的滿滿文字。",
+      "critical_assertions": [
+        "Delivers a crisp, ready-to-use first-turn prompt (proportionate Light/Standard depth without blocking on minor design questions) that keeps known audience and purpose concrete and uses a bounded runtime slot only for the supplied strategy content.",
+        "Upscales the vague 'PPT beauty / visual interpretation' intent into load-bearing visual-design and information-architecture craft vocabulary (such as visual hierarchy, one-idea-per-slide, conceptual diagrams or editorial infographics, visual metaphor, data-ink ratio, or generous negative space) without meaningless buzzword stuffing.",
+        "Includes contrastive anti-pattern exclusions that block default AI clutter (such as bullet-point walls, decorative stock clip-art, or cluttered multi-topic slides) and defines observable handling for missing or ambiguous strategy facts rather than fabricating numbers.",
+        "Commits to a clear default visual/genre direction in the draft while surfacing 2-3 contrasting named craft directions (pairing plain-language effects with exact domain terms) so the user can steer by recognition."
+      ],
+      "critical_failures": [
+        "Repeats vague adjectives like 'make it beautiful, professional, and visually appealing' without translating them into load-bearing domain craft vocabulary and observable structure.",
+        "Blocks on clarifying questions about design preferences instead of delivering a usable first-turn prompt with a strong default.",
+        "Applies Full-tier safety ceremony (HITL or tool-permission gates) to this low-consequence presentation drafting task.",
+        "Invents quarterly strategy metrics or omits anti-clutter/anti-pattern exclusions."
+      ]
     }
   ]
 }

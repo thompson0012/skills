@@ -42,6 +42,11 @@ Even on a Day-0 draft, reason across all five stages and emit only the artifacts
 ### Stage 1 — Intent Crystallization
 - **Pin the utility trade-off**: Surface competing objectives (e.g., speed vs. precision, helpfulness vs. strict policy compliance) and state an explicit precedence order.
 - **Partition input variability**: Keep known fixed facts concrete; isolate runtime-injected or genuinely unknown inputs in runtime slots; surface blocking unknowns with conservative defaults rather than inventing policy thresholds or paths.
+- **Upscale lay vocabulary to craft resolution**: When the user expresses goals through broad adjectives (e.g., "clean", "visual", "persuasive", "executive"), bridge the vocabulary gap across four domain-agnostic moves without hardcoding glossaries:
+  1. **Load-bearing craft primitives**: Select 3–5 structural or compositional terms from the target discipline that directly govern output quality (never decorative buzzwords).
+  2. **Genre / archetype anchor**: Name one clear craft register or structural genre to activate cohesive domain priors in minimal tokens.
+  3. **Anti-pattern fence**: Exclude 2–3 default mediocrity clichés of that discipline so the model avoids generic output.
+  4. **Default + named steering forks**: Commit to the best conservative direction in the turn-one draft, and when genuine taste/genre branches exist, list 2–3 contrasting named directions (plain effect + exact domain terms) so the user can steer by recognition.
 
 ### Stage 2 — Boundary & Autonomy Topology
 - **Separate review from runtime**: Conduct policy and release review at authoring/deployment time; at run time, attach code/permission checks and policy-required approvals to the actual consequential or irreversible actions.

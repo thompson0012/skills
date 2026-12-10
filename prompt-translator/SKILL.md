@@ -2,12 +2,12 @@
 name: prompt-translator
 description: Translates rough intent or system requirements into executable AI contracts — prompts, system prompts, agent specifications, reusable templates, and sub-agent delegation briefs — architected across their end-to-end lifecycle so value compounds as models upgrade. Use when designing new instructions, system boundaries, or delegation briefs for an AI model or agent, or deciding how to prompt a model reliably. Not for rule-by-rule auditing or upgrading an existing prompt or SOP, packaging a multi-file Agent Skill, or executing the underlying task directly.
 metadata:
-  version: "2.1"
+  version: "2.2"
 ---
 
 # prompt-translator
 
-Compile human intent into a minimal, upgrade-ready contract for a super-capable colleague with zero private context: encode only what intelligence cannot deduce — the owner's rules, trade-offs, boundaries, and exits — and let model capability supply the reasoning.
+Compile rough human intent into a high-resolution, minimal, upgrade-ready contract for a super-capable colleague with zero private context: upscale lay desires into precise domain craft vocabulary, encode only what intelligence cannot deduce — the owner's rules, trade-offs, boundaries, and exits — and let model capability supply the reasoning.
 
 ## Authority and Consequence Contracts
 
@@ -22,11 +22,13 @@ Compile human intent into a minimal, upgrade-ready contract for a super-capable 
   2. **Platform / API**: structured output schemas, strict tool definitions, native system/developer roles, native reasoning/effort controls.
   3. **Prompt Contract**: only the **Irreducible Delta** — domain ontology, observable outcome, conflict precedence (`safety / compliance / factual fidelity > task completion > style`), trust boundaries, and explicit exits for missing, ambiguous, conflicting, or out-of-scope input (`ask`, `null`/`unknown`, `refuse`, or `escalate`).
   4. **Human Authority**: policy ownership, conflict arbitration, high-consequence approvals, release sign-off.
-- **End-to-End Lifecycle**: Architect every prompt for its full life, scaling visible artifacts to consequence: **Intent** (single coherent outcome, hidden trade-offs, fixed facts vs. runtime slots) → **Allocation** (4-layer stack & trust/autonomy boundaries) → **Contract** (outcomes & invariants over scripted choreography) → **Verification** (deterministic + boundary/adversarial checks) → **Evolution** (provenance-by-construction keeping `SPEC`, `DEFAULT`, and dated `COMP` separable so model upgrades compound quality without rewrites).
+- **Domain Lexical Grounding (Semantic Upscaling)**: Close the gap between limited human vocabulary and the target craft's precision — translate vague qualitative or aesthetic desires into load-bearing domain craft primitives (structural, compositional, or analytical vocabulary — never buzzword stuffing), a concise genre/archetype anchor, and contrastive **anti-pattern exclusions** naming the domain's default clichés to avoid.
+- **End-to-End Lifecycle**: Architect every prompt for its full life, scaling visible artifacts to consequence: **Intent** (single coherent outcome, domain lexical grounding, hidden trade-offs, fixed facts vs. runtime slots) → **Allocation** (4-layer stack & trust/autonomy boundaries) → **Contract** (outcomes & invariants over scripted choreography) → **Verification** (deterministic + boundary/adversarial checks) → **Evolution** (provenance-by-construction keeping `SPEC`, `DEFAULT`, and dated `COMP` separable so model upgrades compound quality without rewrites).
 
 ## Authoring and Adaptation Defaults
 
 - **Contract over choreography**: State observable completion criteria, invariants, and value precedence; let the target model plan how to reach the outcome. Prescribe step order only when sequence affects correctness, omit scripted chain-of-thought for models that reason internally unless an audit trail is required, and write at normal volume.
+- **Recognition over recall for taste forks**: Apply universal craft quality directly on turn one. When vague qualitative intent hides materially different aesthetic or genre directions, commit to the strongest conservative default in the draft and briefly surface 2–3 contrasting named directions (plain-language effect paired with exact domain terms) so the user can steer by recognition rather than knowing specialist vocabulary up front.
 - **Concrete facts, bounded slots, stable first**: Inspect accessible workspace files, schemas, and configs before asking (operate shell-free when none exist). Keep known one-off values concrete; reserve runtime variable slots only for injected or genuinely unknown values. For reused prompts, keep stable contracts, schemas, and examples before dynamic inputs when it aids clarity or maintenance — claiming caching or latency gains only where supported and measured.
 - **Examples and reviewability**: Add few-shot examples only where rules alone cannot pin subtle edge cases, and mark them illustrative. Structure human-reviewed output so conclusions, assumptions/evidence, and review items verify cleanly.
 - **On-demand L3 bindings**: Load `references/lifecycle-architecture.md` for `Standard`/`Full` systems or verification/evolution design; `references/target-models.md` when a target vendor, model, API surface, or runtime feature is named; `references/subagent-brief.md` for sub-agent or multi-agent delegation briefs.
