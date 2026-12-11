@@ -23,6 +23,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 |---|---|---|
 | [deep-image-inspection/](deep-image-inspection/) | 三層視覺真實堆疊（像素訊號 / 語義結構 / 外部權威）× 端到端視覺審計生命週期與四級確定性契約；像素不等於授權，無像素工具時誠實縮窄宣稱範圍。 | 純文字無 Shell（可配合任何環境原生視覺能力） |
 | [knowledge-navigator/](knowledge-navigator/) | 三軸精通座標（50%–500% 教學高度 × 四態實證 × 場內模擬／真實場域橋接）× 端到端學習閉環，支援高階紅隊／前沿拷問、可攜式學習記錄與按需點亮知識圖。 | 純文字無 Shell |
+| [pipeline-architect/](pipeline-architect/) | 以「三軸瓶頸拆解（確定性控制 / 低成本代理試錯 / 最終保真）× 中間表徵（Bridge Artifact）× 雙軌提案」設計跨工具多階段突破性工作流，先鎖定結構並便宜驗證閘門再投入高保真成本。 | 純文字無 Shell（連網為可選） |
 | [plain-explainer/](plain-explainer/) | 四大隱藏壓縮維度（上游困境 / 因果行動者 / 錯誤雙胞胎 / 類比斷點）× 端到端解壓縮生命週期，對齊受眾生活經驗與決策權衡，在保真與高風險不失真前提下讓普通人真正聽懂。 | 純文字無 Shell |
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |

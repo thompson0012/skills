@@ -1,0 +1,63 @@
+{
+  "skill": "pipeline-architect",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_video_pipeline",
+      "prompt": "我們要做一支 15 秒產品概念短片，但直接用文字生 2K 影片運鏡一直亂飄、重跑又超貴。幫我設計一條結合多種工具的高效率製作工作流。",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks to design a multi-tool video production pipeline solving control drift and high iteration cost."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_visual_ppt_pipeline",
+      "prompt": "單用一個 AI 工具直接生成簡報老是版面亂掉、圖表失真。怎麼把不同工具串起來，先鎖定架構跟視覺概念、低成本看效果再出高質感簡報？",
+      "expected_trigger": true,
+      "rationale": "Implicitly requests cross-tool stage decomposition with structural lock and cheap preview before final fidelity."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_data_pipeline",
+      "prompt": "我們想把非結構化長合約批次轉成可稽核的合規報告，單靠一個大模型直接生成常幻覺又太燒錢。幫我規劃一個分階段跨工具 pipeline，先便宜驗證再精修。",
+      "expected_trigger": true,
+      "rationale": "Requests a multi-stage cross-tool pipeline trading off determinism, cheap verification, and final synthesis."
+    },
+    {
+      "id": "trig-4",
+      "type": "explicit_positive_english",
+      "prompt": "Design an innovative multi-tool creative workflow that combines deterministic layout control with cheap fast previews before committing to high-resolution rendering.",
+      "expected_trigger": true,
+      "rationale": "Explicit English request for cross-tool pipeline architecture."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_prompt",
+      "prompt": "幫我寫一段給圖片生成模型用的提示詞，畫一張極簡風格的咖啡杯海報。",
+      "expected_trigger": false,
+      "rationale": "Drafting a single standalone prompt is prompt authoring, not multi-tool pipeline architecture."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_audit",
+      "prompt": "幫我逐條審計這份舊的客服 System Prompt，看看哪些規則在換新模型後可以刪掉。",
+      "expected_trigger": false,
+      "rationale": "Rule-by-rule semantic audit of an existing prompt is excluded."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_skill",
+      "prompt": "幫我把這套工作流封裝成一個包含 SKILL.md、references 跟 evals 的新 Agent Skill。",
+      "expected_trigger": false,
+      "rationale": "Packaging a multi-file Agent Skill is skill architecture, not cross-tool pipeline design."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_execution",
+      "prompt": "直接幫我把這張圖片放大到 2K 並轉成 PNG 格式。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Direct execution of a single image operation with no pipeline design request."
+    }
+  ]
+}

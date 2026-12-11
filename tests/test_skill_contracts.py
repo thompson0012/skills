@@ -22,6 +22,7 @@ SKILLS = (
     "skill-architect",
     "prompt-auditor",
     "prompt-translator",
+    "pipeline-architect",
     "knowledge-navigator",
     "plain-explainer",
     "deep-image-inspection",

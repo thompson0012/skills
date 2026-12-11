@@ -1,0 +1,59 @@
+{
+  "skill": "pipeline-architect",
+  "classified_on": "2026-12-11",
+  "classified_by": "static review during v1.0 TASA authoring; no executed ablation",
+  "sections": [
+    {
+      "heading": "Epistemic and Resource Contracts",
+      "class": "SPEC",
+      "basis": "Core safety, honesty, and economics contracts: verified tool claims over fabrication, gating costly/irreversible commits, untrusted-data isolation, owner constraint preservation, and rejecting multi-tool theater.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-4",
+        "task-5"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Pipeline Synthesis Ontology",
+      "class": "SPEC",
+      "basis": "Core high-dimensional domain taxonomy defining 3-Axis Bottleneck Decomposition (Control/Determinism, Exploration/Proxy Economics, Final Fidelity), Bridge Artifact handoffs, and the 5-stage end-to-end pipeline lifecycle.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Synthesis and Two-Track Defaults",
+      "class": "DEFAULT",
+      "basis": "Working synthesis heuristics (Track A low-friction baseline vs Track B cross-tool breakthrough, swappable stage contracts, first-turn defaults, and L3 pattern pointer); ablation decides whether stronger models still benefit from them.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-6"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Core honest fallback exits for missing tools/budgets, single-tool sufficiency restraint, and conflicting compliance/budget constraints or unverified tools.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-3",
+        "task-4"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}
