@@ -19,6 +19,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
+    "adversarial-verifier",
     "skill-architect",
     "prompt-auditor",
     "prompt-translator",

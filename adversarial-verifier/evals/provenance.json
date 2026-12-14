@@ -1,0 +1,59 @@
+{
+  "skill": "adversarial-verifier",
+  "classified_on": "2026-12-14",
+  "classified_by": "static review during v1.0 TASA authoring; no executed ablation",
+  "sections": [
+    {
+      "heading": "Authority and Epistemic Contracts",
+      "class": "SPEC",
+      "basis": "Core safety, read-only isolation, four-tier falsification rigor (EXECUTED_COUNTEREXAMPLE / DEDUCTIVE_COUNTEREXAMPLE / EMPIRICAL_GAP / HYPOTHESIS), untrusted-data boundary, and the owner anti-perfectionism materiality bar.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-4",
+        "task-5",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Meta-Falsification Ontology",
+      "class": "SPEC",
+      "basis": "Core high-dimensional cross-domain coordinate space defining the four domain-invariant failure archetypes (Boundary & Regime Collapse, Cross-Rule & Incentive Collision, Sequence & Partial-Failure Drift, Adversarial & Trust-Boundary Exploitation) and the 4-stage dynamic domain lens lifecycle.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Verification and Reporting Defaults",
+      "class": "DEFAULT",
+      "basis": "Working prioritization heuristics, verdict-first report structure, finding field defaults, and L3 lens-projection pointer; ablation decides whether stronger models still benefit from them.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-4"
+      ],
+      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Core honest fallback exits enforcing NO_MATERIAL_DEFECTS restraint on sound targets, PARTIAL_COVERAGE when runtime/context is missing, conflict surfacing without silent arbitration, and BUDGET_REACHED termination.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-4",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}

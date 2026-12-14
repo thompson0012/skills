@@ -1,0 +1,64 @@
+{
+  "skill": "adversarial-verifier",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_software_logic",
+      "prompt": "幫我對這段併發快取與重試機制做對抗測試，用 edge case 和邏輯推理找出會死鎖或資料錯亂的失敗用例，不用挑命名跟排版。",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks for adversarial edge-case falsification on software logic without perfectionist nitpicking."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_contract_policy",
+      "prompt": "我們起草了一份 B2B SaaS SLA 與賠償條款草案，請站在對方惡意法務的角度幫我找裡面互相打架的條款或會被鑽空子的漏洞。",
+      "expected_trigger": true,
+      "rationale": "Requests adversarial cross-clause contradiction and bad-faith exploit hunting in a non-software legal/policy domain."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_business_incentive",
+      "prompt": "Stress-test this new sales commission and referral bonus scheme. Find perverse incentives, arbitrage loopholes, or cash-flow cliff scenarios that could break our unit economics.",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks for adversarial falsification of a business/financial incentive design."
+    },
+    {
+      "id": "trig-4",
+      "type": "implicit_positive_research_claim",
+      "prompt": "這份內部實驗報告宣稱新模型把轉換率提升了 28%，請幫我紅隊拷問它的實驗設計、分母定義和數據推論有沒有致命漏洞。",
+      "expected_trigger": true,
+      "rationale": "Requests red-team falsification of empirical research methodology and statistical claims."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_copy_polish",
+      "prompt": "幫我潤飾這份季度報告的英文語氣，讓它讀起來更流暢、更符合高管簡報風格。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Cosmetic copy editing and tone polishing is explicitly excluded."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_prompt_draft",
+      "prompt": "幫我從零寫一份客服退款 Agent 的 System Prompt，包含工具呼叫規範和輸出格式。",
+      "expected_trigger": false,
+      "rationale": "Drafting a new prompt from scratch is prompt authoring, not adversarial verification."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_prompt_audit",
+      "prompt": "幫我逐條審計這份舊的 System Prompt，分類每條規則的歷史來源，決定換新模型後哪些可以退役。",
+      "expected_trigger": false,
+      "rationale": "Rule-by-rule prompt lifecycle auditing is excluded."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_direct_fix",
+      "prompt": "直接幫我重構 auth.go 並把所有 nil pointer 錯誤修掉後跑測試提交。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Directly modifying code to fix bugs is implementation, not read-only adversarial verification."
+    }
+  ]
+}
