@@ -1,0 +1,67 @@
+{
+  "skill": "design-architect",
+  "classified_on": "2026-12-15",
+  "classified_by": "static review during v1.0 TASA authoring (post-adversarial revision); no executed ablation",
+  "sections": [
+    {
+      "heading": "Authority and Epistemic Contracts",
+      "class": "SPEC",
+      "basis": "Core owner authority, untrusted-data isolation, one-way vs. two-way door discipline, honest three-state epistemic ledger (confirmed / assumed / unknown), and utility-defense symmetry preventing unusable over-hardening.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-4",
+        "task-5",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Design Coordinate System",
+      "class": "SPEC",
+      "basis": "Core high-dimensional cross-domain coordinate frame: 2x2 Regime Calibration (Probe-First / Containment-First Probe / Minimal-Invariant / Axiomatic), Four-Layer Pace-Layered Stack with domain-native lawful enforcers (Deterministic Control, Governance/Legal Enforcement, Incentive Equilibrium, Informal Convention) and L3 reference pointer, plus Dissolve Over Patch axiomatic compression.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-5",
+        "task-6",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Synthesis and Handoff Defaults",
+      "class": "DEFAULT",
+      "basis": "Working end-to-end design lifecycle ordering, alternative-contrasting default, falsification-ready handoff structure, and provisional turn-one usability heuristic; ablation determines whether stronger models still benefit from them.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-4",
+        "task-5",
+        "task-6",
+        "task-7"
+      ],
+      "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Honest exits enforcing Probe-First vs. Containment-First restraint on uncertain ideas, PENDING OWNER LOCK provisional precedence for under-specified one-way doors, explicit conflict surfacing without fake compromises, and deductive vs. empirical_gap labeling.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-3",
+        "task-4",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "skill": "design-architect",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_software_and_schema",
+      "prompt": "我們正準備從零建置跨倉儲冷鏈藥品的批次追蹤與召回系統，現在還沒定案資料模型與狀態流轉，想請你幫我做整體架構、核心概念模型與關鍵不變量設計。",
+      "expected_trigger": true,
+      "rationale": "Greenfield system and domain-model design before schema lock-in."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_marketplace_legal_incentive",
+      "prompt": "我們要設計一個創作者素材交易市場的授權條款、版稅結算與侵權下架爭議處理機制，要兼顧創作者入駐體驗、防刷量騙取版稅與平台賠償風險，請幫我設計整體方案。",
+      "expected_trigger": true,
+      "rationale": "Cross-domain commercial, legal, and incentive mechanism design balancing utility and defense."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_ops_governance_redesign",
+      "prompt": "Our customer-support refund approval process is deadlocked because risk requires three sign-offs on every $5 refund and agents are gaming ticket categories to bypass it. Help us redesign the governance model and escalation tiers.",
+      "expected_trigger": true,
+      "rationale": "Redesigning an operational governance mechanism around utility-defense symmetry and incentive alignment."
+    },
+    {
+      "id": "trig-4",
+      "type": "implicit_positive_uncertain_high_stakes_pilot",
+      "prompt": "我打算做一個 0 到 1 的臨床用藥交互作用 AI 語音試點，還不知道醫師實際問診時願不願意用，但一開始就會碰到真實病患用藥紀錄，請幫我設計合理的試點架構。",
+      "expected_trigger": true,
+      "rationale": "Design-phase posture calibration under low certainty combined with high irreversible safety/privacy risk."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_red_team_only",
+      "prompt": "這份財務清分規格已經拍板定案，不要改動原設計，請你單純扮演攻擊者找出裡面的邊界漏洞、併發競態與會被鑽空子的反例清單。",
+      "expected_trigger": false,
+      "rationale": "Read-only adversarial verification of a fixed artifact without redesigning it."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_multi_tool_production_workflow",
+      "prompt": "我手邊有 Blender、草圖生成工具、超解析算圖和語音合成，想做出穩定一致的 60 秒產品宣傳片，幫我規劃怎麼把這些工具接成低成本試錯再到高畫質輸出的製作流程。",
+      "expected_trigger": false,
+      "rationale": "Cross-tool multi-modality production workflow orchestration rather than system/domain design."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_agent_prompt_and_delegation_brief",
+      "prompt": "我們已經決定好客服機器人的業務流程了，請幫我寫一份正式的 System Prompt 和派給退款子代理的委派指令，讓它照流程穩定輸出 JSON。",
+      "expected_trigger": false,
+      "rationale": "Authoring standalone agent instructions and sub-agent delegation briefs once flow is decided."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_sop_rule_audit",
+      "prompt": "這份運行了兩年的電商客服人工與 AI 混合 SOP 一共有 47 條細則，請幫我逐條審查哪些是因為舊模型太弱才加的補丁、哪些屬於不可動的合規紅線，並給出退役建議。",
+      "expected_trigger": false,
+      "rationale": "Rule-by-rule lifecycle audit of an existing human-AI SOP rather than greenfield/structural redesign."
+    },
+    {
+      "id": "trig-9",
+      "type": "lookalike_non_trigger_skill_packaging",
+      "prompt": "我們把團隊常用的週報彙整方法整理好了，想封裝成一份可以複製到不同 Agent 環境運作的 Skill 套件，包含觸發說明、參考檔和測試題。",
+      "expected_trigger": false,
+      "rationale": "Packaging a recurring workflow into a portable Agent Skill."
+    },
+    {
+      "id": "trig-10",
+      "type": "lookalike_non_trigger_settled_implementation",
+      "prompt": "OpenAPI 規格、資料庫 migration 跟錯誤碼都已經定案在 repo 裡，請直接幫我把 `POST /v1/shipments/recall` 的服務層實作與整合測試寫完。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Implementing code from an already-settled specification is direct execution."
+    }
+  ]
+}
