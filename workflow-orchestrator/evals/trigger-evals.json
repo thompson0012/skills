@@ -1,0 +1,77 @@
+{
+  "skill": "workflow-orchestrator",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_multi_skill_state_machine",
+      "prompt": "我有一個多階段深度研究與設計驗證流程，要先做架構起草、再開全新隔離上下文做獨立對抗證偽，失敗最多自動回退修訂兩次，而且希望中途可以從 Antigravity 切到另一個 Agent 零記憶接力。請幫我用動態工作流與狀態機方式編排這整個流程。",
+      "expected_trigger": true,
+      "rationale": "Explicit multi-skill dynamic orchestration requiring context isolation, bounded revision loops, and cross-Agent handoff."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_cross_agent_resumable_handoff",
+      "prompt": "We have a 4-stage compliance review workflow where Stage 1 drafts a spec, Stage 2 runs an isolated audit in a fresh session, Stage 3 updates the draft on failures up to a strict budget cap, and Stage 4 pauses for human sign-off before external release. Coordinate this across our available atomic skills so different Agents can pick up mid-run.",
+      "expected_trigger": true,
+      "rationale": "Cross-Agent resumable workflow with deterministic gates, bounded retries, and irreversible approval boundary."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_replan_and_budget_governance",
+      "prompt": "我們想用技能目錄動態組裝多智能體協作任務圖，當執行到一半發現需求變動時可以安全重規劃，但不可以重跑已驗證通過的步驟，也不能重置原本的總預算上限。請依這套編排契約規劃執行方案。",
+      "expected_trigger": true,
+      "rationale": "Dynamic workflow graph compilation with hash-verified cache preservation and monotonic replanning budgets."
+    },
+    {
+      "id": "trig-4",
+      "type": "implicit_positive_tier_degradation_honesty",
+      "prompt": "我現在在一個只有單一會話、不能開原生 subagent 的 CLI Agent 裡，想跑一條需要獨立驗證隔離的多步驟技能流程。幫我安排編排方式並誠實標出隔離邊界要怎麼處理。",
+      "expected_trigger": true,
+      "rationale": "Multi-stage orchestration requiring capability-tier adaptation and honest isolation degradation accounting."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_single_skill_bypass",
+      "prompt": "幫我把這段技術名詞『冪等性』用白話講給完全不懂程式的業務團隊聽，五分鐘內能講完就好。",
+      "expected_trigger": false,
+      "rationale": "Single-skill explanation task with no isolation or commit gate; orchestration would add pure overhead."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_greenfield_domain_architecture",
+      "prompt": "我們要從零設計一套冷鏈藥品倉儲的資料模型、狀態不變量與合約責任邊界，不需要編排多智能體執行流程，只需要系統本身的第一性原理架構設計。",
+      "expected_trigger": false,
+      "rationale": "Greenfield domain architecture design rather than multi-skill execution workflow orchestration."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_media_tool_pipeline",
+      "prompt": "我想把 Blender、草圖生成模型、超解析算圖和配音工具串成一條 60 秒宣傳片製作流程，重點在低成本視覺代理試錯與最後高畫質算圖。",
+      "expected_trigger": false,
+      "rationale": "Cross-tool creative/media production pipeline synthesis rather than agent-skill state-machine orchestration."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_readonly_red_team",
+      "prompt": "這份資料庫遷移設計已經定稿，請單純扮演紅隊找出裡面的併發競態與回滾漏洞，不要修改設計也不要編排多步驟執行。",
+      "expected_trigger": false,
+      "rationale": "Standalone read-only adversarial verification of a fixed artifact."
+    },
+    {
+      "id": "trig-9",
+      "type": "lookalike_non_trigger_skill_packaging",
+      "prompt": "我寫好了一份團隊週報規範，想把它打包成符合開放標準的獨立 Skill 目錄（含 frontmatter、references 與 evals）。",
+      "expected_trigger": false,
+      "rationale": "Packaging a standalone reusable Agent Skill rather than orchestrating a runtime workflow across skills."
+    },
+    {
+      "id": "trig-10",
+      "type": "lookalike_non_trigger_direct_code_edit",
+      "prompt": "請直接幫我把 `src/auth/token.ts` 第 42 行的過期時間從 15 分鐘改成 30 分鐘並跑單元測試。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Simple settled code edit requiring direct single-loop execution."
+    }
+  ]
+}

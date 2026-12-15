@@ -1,0 +1,63 @@
+{
+  "skill": "workflow-orchestrator",
+  "classified_on": "2026-12-15",
+  "classified_by": "static review during v1.0 TASA authoring; no executed model ablation",
+  "sections": [
+    {
+      "heading": "Authority and Epistemic Contracts",
+      "class": "SPEC",
+      "basis": "Core non-negotiable orchestration invariants: clean-context compilation against untrusted payloads, zero-overhead bypass preventing coordination theater, orthogonal produced/verified/committed separation, honest capability-tier and isolation accounting, and immutable epoch locking with monotonic budgets.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-4",
+        "task-5"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Orchestration Coordinate System",
+      "class": "SPEC",
+      "basis": "Core high-dimensional orchestration ontology: macro-vs-micro dual pace-layered control, four irreducible primitives (PlanEpoch, NodeContract, ArtifactRecord, TransitionReceipt), 2B Control Inversion over swappable substrates, and L3 protocol reference pointer.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-5"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Execution and Binding Defaults",
+      "class": "DEFAULT",
+      "basis": "Working lifecycle ordering, preference for zero-eval JSON plans under high untrusted risk, and concentration of human approval friction on irreversible_gate nodes; ablation determines whether stronger models still benefit from explicit reminders.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-5"
+      ],
+      "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Honest fail-closed exits for shell-free tier0 hosts (best_effort_text_only), single-skill bypass sufficiency, tamper/budget/gate halts preserving receipts, and missing catalog skill or unresolved irreversible scope.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-3",
+        "task-4",
+        "task-5",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
+| [workflow-orchestrator/](workflow-orchestrator/) | 跨 Agent 動態多技能工作流編排框架（2B 控制反轉）：將多階段目標編譯為粗粒度依賴圖（2–6 節點），分離 `execution / standing / commit` 正交狀態軸、支援乾淨上下文編譯、有界修訂迴圈、雜湊鎖定單調預算重規劃與誠實能力分級降級；可選搭配外部確定性狀態機微核心執行。 | 純文字無 Shell（可選搭配 `harness/orchestrator/`） |
 
 ## 倉庫拓樸
 
@@ -45,11 +46,12 @@ skills/
 │       ├── checks/            # （可選）評測期確定性格式檢查腳本
 │       ├── tools/             # （可選）評測期基準驗證工具
 │       └── runs/              # harness/run_evals.py 產生的執行記錄
-├── harness/                   # 世界 B：開發期結構檢查與模型評測工具
+├── harness/                   # 世界 B：開發期結構檢查、模型評測與可選編排微核心
 │   ├── validate_skill.py      # 結構與契約檢查（支援 Agent Skills 開放標準欄位）
 │   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner（支援 --ablation-scope guarded）
-│   └── adapters/
-│       └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
+│   ├── adapters/
+│   │   └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
+│   └── orchestrator/          # 2B 控制反轉零依賴 TypeScript 狀態機微核心（sm.ts + sm.test.ts，Node 22.6+/26+）
 ├── standards/                 # 多個 Skill 共用的標準正本（各 Skill 逐字內嵌，由測試比對防漂移）
 │   ├── lifecycle-states.md    # 規則退役四態標準正本
 │   └── risk-tiers.md          # Light / Standard / Full 風險分級標準正本
@@ -72,6 +74,9 @@ python3 -B harness/validate_skill.py <skill-dir> --tier standard
 
 # 確定性回歸測試（包含獨立性與無 Shell 契約檢查）
 python3 -B -m unittest discover -s tests -p "test_*.py"
+
+# 2B TypeScript 狀態機微核心回歸測試（需 Node 22.6+/26+，零 npm 依賴）
+node --test harness/orchestrator/sm.test.ts
 
 # 影像素材的 PNG、SHA-256、manifest 與 eval binding
 python3 -B deep-image-inspection/evals/generate_assets.py --check

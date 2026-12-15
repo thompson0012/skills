@@ -25,6 +25,7 @@ SKILLS = (
     "prompt-auditor",
     "prompt-translator",
     "pipeline-architect",
+    "workflow-orchestrator",
     "knowledge-navigator",
     "plain-explainer",
     "deep-image-inspection",
