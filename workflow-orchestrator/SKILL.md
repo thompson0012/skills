@@ -2,7 +2,7 @@
 name: workflow-orchestrator
 description: Agent-agnostic dynamic multi-skill workflow orchestration via 2B Control Inversion — compiles messy multi-phase goals into coarse-grained dependency graphs (skill-bound or native nodes), enforces orthogonal execution/standing/commit axes, automatic input-taint propagation with isolated verifier gates, lease recovery, hash-bound owner approval, and monotonic replanning across heterogeneous Agents while keeping atomic skills decoupled. Use when coordinating multi-stage work requiring context isolation, deterministic phase gates, cross-session/cross-Agent handoff, or bounded revise loops. Not for single-skill tasks without isolation or commit gates, designing domain architectures from scratch, designing multi-tool creative/media pipelines without state-machine orchestration, red-teaming an already-fixed artifact alone, or packaging a multi-file Agent Skill.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # workflow-orchestrator
@@ -27,7 +27,7 @@ Separate macro control from micro execution: compile multi-phase goals into a mi
   2. **`NodeContract`**: Coarse work unit (`depends_on`, optional `skill_ref`, `node_role: worker | verifier_gate`, `input_artifacts`, unique `output_artifact`, `isolation_mode`, `effect_class`, `required_standing`, objective verification predicate, bounded `max_attempts` / `revise_target`, optional frozen-context `when` guard).
   3. **`ArtifactRecord`**: Durable, content-hashed file carrying `provenance_tier`, `audited_input_taint`, and `evidence_refs` — the sole authoritative handoff substrate across sessions and Agents (chat history is never state; failed checks never overwrite prior verified artifacts).
   4. **`TransitionReceipt`**: Append-only audit log recording `seq` fencing token, `actor_host`, `actor_tier`, pre-cascade orthogonal axis transitions, check results, degradation flags, and remaining budget.
-- **2B Control Inversion over Swappable Substrates**: The host Agent queries deterministic readiness (`next`), acquires a TTL-bounded fencing lease (`start`), executes natively (parallel subagents on Tier 2, sequential or cross-session relay on Tier 1), reclaims crashed leases (`reclaim`), and commits evidence (`advance`) through an external deterministic state-machine binding when available; atomic skills stay completely unaware of the orchestrator.
+- **2B Control Inversion & Detached Execution Plane**: The host Agent queries deterministic readiness (`next`), acquires a TTL-bounded fencing lease (`start`), executes natively or delegates long-running background execution to a detached runner with hard wall-clock/idle watchdogs and automatic `reclaim`, adjusts mid-run via `pause`/`resume`/`steer` without blocking foreground dialogue, reuses verified progress across runs via artifact seeding, and commits evidence (`advance`) with semantic no-progress loop breaking; atomic skills stay completely unaware of the orchestrator.
 
 ## Execution and Binding Defaults
 

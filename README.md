@@ -51,7 +51,7 @@ skills/
 │   ├── run_evals.py           # none / full / minus:<section> 對照評測 runner（支援 --ablation-scope guarded）
 │   ├── adapters/
 │   │   └── openai_chat.py     # OpenAI 相容 API 單輪 adapter
-│   └── orchestrator/          # 2B 控制反轉零依賴 TypeScript 狀態機微核心（sm.ts + sm.test.ts，Node 22.6+/26+）
+│   └── orchestrator/          # 2B 控制反轉零依賴 TypeScript 狀態機微核心與背景執行器（sm.ts + runner.ts + 測試，Node 22.6+/26+）
 ├── standards/                 # 多個 Skill 共用的標準正本（各 Skill 逐字內嵌，由測試比對防漂移）
 │   ├── lifecycle-states.md    # 規則退役四態標準正本
 │   └── risk-tiers.md          # Light / Standard / Full 風險分級標準正本
@@ -75,8 +75,8 @@ python3 -B harness/validate_skill.py <skill-dir> --tier standard
 # 確定性回歸測試（包含獨立性與無 Shell 契約檢查）
 python3 -B -m unittest discover -s tests -p "test_*.py"
 
-# 2B TypeScript 狀態機微核心回歸測試（需 Node 22.6+/26+，零 npm 依賴）
-node --test harness/orchestrator/sm.test.ts
+# 2B TypeScript 狀態機微核心與背景執行器回歸測試（需 Node 22.6+/26+，零 npm 依賴）
+node --test harness/orchestrator/sm.test.ts harness/orchestrator/runner.test.ts
 
 # 影像素材的 PNG、SHA-256、manifest 與 eval binding
 python3 -B deep-image-inspection/evals/generate_assets.py --check

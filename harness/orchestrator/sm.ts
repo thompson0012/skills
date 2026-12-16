@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Frozen Micro-Kernel State Machine v1.1 (2B Control Inversion) — zero-dep Node 22.6+/26+ native TS. */
+/** Frozen Micro-Kernel State Machine v1.2 (2B Control Inversion + Control Plane) — zero-dep Node 22.6+/26+ native TS. */
 import { createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -17,7 +17,7 @@ export type EffectClass = "reversible_local" | "irreversible_gate";
 export type NodeRole = "worker" | "verifier_gate";
 export type CapabilityTier = "tier2_subagent" | "tier1_single_shell" | "tier0_chat_only";
 export type ProvenanceTier = "owner_directive" | "internal_verified" | "untrusted_external";
-export type RunStatus = "ACTIVE" | "REPLANNING" | "BLOCKED_GATE" | "DONE" | "HALTED_BUDGET" | "ABORTED";
+export type RunStatus = "ACTIVE" | "PAUSED" | "REPLANNING" | "BLOCKED_GATE" | "DONE" | "HALTED_BUDGET" | "ABORTED";
 export type AdvanceOutcome = "produced" | "disputed" | "replan";
 
 export interface InputArtifactView {
@@ -108,6 +108,14 @@ interface RuntimeNode {
   active_tier?: CapabilityTier;
   recorded_input_hashes: Record<string, string>;
   revision_feedback_artifact: string | null;
+  last_failure_fingerprint: string | null;
+}
+
+interface SteeringNote {
+  seq: number;
+  timestamp: string;
+  node_id: string | null;
+  note: string;
 }
 
 export interface ArtifactRecord {
@@ -140,6 +148,7 @@ interface State {
   topo_order: string[];
   nodes: Record<string, RuntimeNode>;
   artifacts: Record<string, ArtifactRecord>;
+  steering_notes: SteeringNote[];
 }
 
 interface LoadedHooks {
@@ -544,6 +553,7 @@ function validateSpec(
 const newRuntime = (spec: StoredNodeSpec): RuntimeNode => ({
   spec, execution_axis: "pending", standing_axis: "none", commit_axis: "none",
   attempts: 0, active_token: null, lease_expires_at: null, recorded_input_hashes: {}, revision_feedback_artifact: null,
+  last_failure_fingerprint: null,
 });
 
 function artifactIntact(art: ArtifactRecord | undefined, expectedHash?: string): boolean {
@@ -665,6 +675,19 @@ function evalStatus(state: State, hooks: LoadedHooks): Record<string, unknown> {
     }
     return { run_status: "DONE", ready_nodes: [], budget: state.budget };
   }
+  if (state.run_status === "PAUSED") {
+    const now = Date.now();
+    const running = state.topo_order
+      .filter((id) => nodes[id].execution_axis === "running")
+      .map((id) => ({
+        node_id: id,
+        active_host: nodes[id].active_host ?? null,
+        attempt: nodes[id].attempts,
+        lease_expires_at: nodes[id].lease_expires_at,
+        expired: nodes[id].lease_expires_at ? now >= Date.parse(nodes[id].lease_expires_at) : false,
+      }));
+    return { run_status: "PAUSED", running_nodes: running, ready_nodes: [], budget: state.budget };
+  }
   if (state.run_status === "HALTED_BUDGET" || state.run_status === "ABORTED" || state.run_status === "REPLANNING") {
     return { run_status: state.run_status, ...(state.halt_reason ? { halt_reason: state.halt_reason } : {}), ready_nodes: [], budget: state.budget };
   }
@@ -735,6 +758,7 @@ function evalStatus(state: State, hooks: LoadedHooks): Record<string, unknown> {
         path: artifacts[a].path, content_sha256: artifacts[a].content_sha256, provenance_tier: artifacts[a].provenance_tier,
       }]),
     );
+    const applicableSteering = (state.steering_notes ?? []).filter((s) => s.node_id === null || s.node_id === nid);
     ready.push({
       node_id: nid,
       node_role: n.spec.node_role,
@@ -748,6 +772,7 @@ function evalStatus(state: State, hooks: LoadedHooks): Record<string, unknown> {
       max_attempts: n.spec.max_attempts,
       revision_feedback: n.revision_feedback_artifact ? (artifacts[n.revision_feedback_artifact] ?? null) : null,
       input_artifacts: resolvedInputs,
+      steering_notes: applicableSteering,
     });
   }
 
@@ -761,7 +786,7 @@ function evalStatus(state: State, hooks: LoadedHooks): Record<string, unknown> {
 
 function parseFlags(argv: string[]): { cmd: string; flags: Record<string, string | boolean> } {
   const [cmd, ...rest] = argv;
-  if (!cmd) fail("USAGE", "Subcommand required: init | next | start | advance | reclaim | replan | approve");
+  if (!cmd) fail("USAGE", "Subcommand required: init | next | start | advance | reclaim | pause | resume | steer | replan | approve | export-artifacts");
   const boolFlags = new Set(["force", "allow-verifier-cmd"]);
   const flags: Record<string, string | boolean> = {};
   for (let i = 0; i < rest.length; i += 1) {
@@ -794,10 +819,66 @@ async function main(): Promise<void> {
     const sp = path.resolve(reqStr(flags, "spec"));
     const cat = path.resolve(reqStr(flags, "catalog-root"));
     const allowVcmd = Boolean(flags["allow-verifier-cmd"]);
+    const seedPath = typeof flags["seed-artifacts"] === "string" ? path.resolve(flags["seed-artifacts"]) : null;
     if (!fs.existsSync(cat) || !fs.statSync(cat).isDirectory()) fail("CATALOG_NOT_FOUND", `Catalog not found: ${cat}`);
+    if (seedPath && (!fs.existsSync(seedPath) || !fs.statSync(seedPath).isFile())) fail("PATH_NOT_FOUND", `Seed manifest not found: ${seedPath}`);
     // Validate BEFORE touching any existing state or receipts (M12)
-    const { spec } = await loadSpecModule(sp);
+    const { spec, hooks } = await loadSpecModule(sp);
     const { topo, nodes, skillPaths } = validateSpec(spec, cat, allowVcmd);
+
+    const seedArtifacts: Record<string, ArtifactRecord> = {};
+    const seedStandings: Record<string, StandingAxis> = {};
+    if (seedPath) {
+      const manifest = JSON.parse(fs.readFileSync(seedPath, "utf8"));
+      for (const [aid, entry] of Object.entries<any>(manifest.artifacts ?? {})) {
+        if (!entry?.path || !entry?.content_sha256 || !VALID_PROV.has(entry.provenance_tier)) continue;
+        const ap = path.resolve(entry.path);
+        if (!fs.existsSync(ap) || !fs.statSync(ap).isFile() || sha256File(ap) !== entry.content_sha256) continue;
+        seedArtifacts[aid] = {
+          artifact_id: aid, path: ap, content_sha256: entry.content_sha256,
+          produced_by_node: "seeded", produced_in_epoch: 0,
+          provenance_tier: entry.provenance_tier,
+          ...(entry.audited_input_taint ? { audited_input_taint: true } : {}),
+          evidence_refs: Array.isArray(entry.evidence_refs) ? entry.evidence_refs : [],
+          evidence_paths: Array.isArray(entry.evidence_paths) ? entry.evidence_paths : [],
+        };
+        if (entry.standing_axis && entry.standing_axis in STANDING_RANK) {
+          seedStandings[aid] = entry.standing_axis as StandingAxis;
+        }
+      }
+    }
+
+    const runtimeNodes: Record<string, RuntimeNode> = {};
+    const activeArtifacts: Record<string, ArtifactRecord> = { ...seedArtifacts };
+    const seededNodes: string[] = [];
+    for (const nid of topo) {
+      const ns = nodes[nid];
+      const rn = newRuntime(ns);
+      const seededArt = seedArtifacts[ns.output_artifact];
+      const seededStanding = seedStandings[ns.output_artifact];
+      let canSeed = Boolean(
+        seededArt && seededStanding
+        && ns.effect_class !== "irreversible_gate"
+        && STANDING_RANK[seededStanding] >= STANDING_RANK[ns.required_standing]
+        && ns.depends_on.every((d) => seededNodes.includes(d))
+        && ns.input_artifacts.every((a) => Boolean(activeArtifacts[a])),
+      );
+      if (canSeed && ns.declarative_checks) {
+        if (!runDeclarativeChecks(ns.declarative_checks, fs.readFileSync(seededArt.path, "utf8")).ok) canSeed = false;
+      }
+      if (canSeed && hooks.verify[nid]) {
+        const res = await hooks.verify[nid](buildVerifyContextFromArtifacts(activeArtifacts, ns.input_artifacts, seededArt.path, seededArt.content_sha256, seededArt.evidence_paths?.[0] ?? null));
+        if (!res.ok) canSeed = false;
+      }
+      if (canSeed) {
+        rn.execution_axis = "skipped_cached";
+        rn.standing_axis = seededStanding;
+        rn.commit_axis = "staged";
+        rn.recorded_input_hashes = Object.fromEntries(ns.input_artifacts.map((a) => [a, activeArtifacts[a].content_sha256]));
+        seededNodes.push(nid);
+      }
+      runtimeNodes[nid] = rn;
+    }
 
     await withStateLock(sdir, () => {
       const sf = path.join(sdir, "state.json");
@@ -812,11 +893,11 @@ async function main(): Promise<void> {
         catalog_root: cat, skill_paths: skillPaths, root_budget_limit: spec.root_budget,
         budget: { transitions_remaining: spec.root_budget.max_transitions, replans_remaining: spec.root_budget.max_replans },
         attempt_ledger: { by_node: {}, by_output: {} },
-        topo_order: topo, nodes: Object.fromEntries(topo.map((id) => [id, newRuntime(nodes[id])])), artifacts: {},
+        topo_order: topo, nodes: runtimeNodes, artifacts: activeArtifacts, steering_notes: [],
       };
       saveState(sdir, state);
-      logReceipt(sdir, state, "INIT");
-      emit({ status: "INITIALIZED", epoch_id: 1, spec_sha256: state.spec_sha256, topo_order: topo, budget: state.budget });
+      logReceipt(sdir, state, "INIT", { seeded_nodes: seededNodes });
+      emit({ status: "INITIALIZED", epoch_id: 1, spec_sha256: state.spec_sha256, topo_order: topo, seeded_nodes: seededNodes, budget: state.budget });
     });
   }
 
@@ -872,6 +953,81 @@ async function main(): Promise<void> {
     emit(out);
   }
 
+  if (cmd === "pause") {
+    const reason = typeof flags.reason === "string" ? flags.reason : "owner_pause";
+    const out = await withStateLock(sdir, async () => {
+      const { state, hooks } = await loadVerified(sdir);
+      if (state.run_status !== "ACTIVE") fail("INVALID_PAUSE", `Can only pause an ACTIVE run (current: ${state.run_status}).`);
+      state.run_status = "PAUSED";
+      state.seq += 1;
+      const nxt = evalStatus(state, hooks);
+      saveState(sdir, state);
+      const rec = logReceipt(sdir, state, "PAUSE", { reason });
+      return { receipt: rec, next: nxt };
+    });
+    emit(out);
+  }
+
+  if (cmd === "resume") {
+    const out = await withStateLock(sdir, async () => {
+      const { state, hooks } = await loadVerified(sdir);
+      if (state.run_status !== "PAUSED") fail("INVALID_RESUME", `Can only resume a PAUSED run (current: ${state.run_status}).`);
+      state.run_status = "ACTIVE";
+      state.seq += 1;
+      const nxt = evalStatus(state, hooks);
+      saveState(sdir, state);
+      const rec = logReceipt(sdir, state, "RESUME");
+      return { receipt: rec, next: nxt };
+    });
+    emit(out);
+  }
+
+  if (cmd === "steer") {
+    const note = reqStr(flags, "note");
+    const targetNode = typeof flags.node === "string" ? flags.node : null;
+    const out = await withStateLock(sdir, async () => {
+      const { state } = await loadVerified(sdir);
+      if (state.run_status !== "ACTIVE" && state.run_status !== "PAUSED" && state.run_status !== "REPLANNING") {
+        fail("STEER_FORBIDDEN_STATE", `Cannot steer run in terminal/gate state (${state.run_status}).`);
+      }
+      if (targetNode && !state.nodes[targetNode]) fail("UNKNOWN_NODE", `Unknown target node: ${targetNode}`);
+      state.seq += 1;
+      const entry: SteeringNote = { seq: state.seq, timestamp: new Date().toISOString(), node_id: targetNode, note };
+      state.steering_notes = [...(state.steering_notes ?? []), entry];
+      saveState(sdir, state);
+      const rec = logReceipt(sdir, state, "STEER", { target_node: targetNode, note });
+      return { receipt: rec, steering_count: state.steering_notes.length };
+    });
+    emit(out);
+  }
+
+  if (cmd === "export-artifacts") {
+    const outPath = path.resolve(reqStr(flags, "out"));
+    const res = await withStateLock(sdir, async () => {
+      const { state } = await loadVerified(sdir);
+      const exported: Record<string, unknown> = {};
+      for (const n of Object.values(state.nodes)) {
+        if (!isSatisfied(n, state.artifacts) || n.execution_axis === "skipped_branch") continue;
+        if (STANDING_RANK[n.standing_axis] < STANDING_RANK.deterministic_passed) continue;
+        const aid = n.spec.output_artifact;
+        const art = state.artifacts[aid];
+        if (art && artifactIntact(art)) {
+          exported[aid] = {
+            path: art.path, content_sha256: art.content_sha256,
+            provenance_tier: art.provenance_tier, standing_axis: n.standing_axis,
+            audited_input_taint: Boolean(art.audited_input_taint),
+            evidence_refs: art.evidence_refs, evidence_paths: art.evidence_paths ?? [],
+          };
+        }
+      }
+      const manifest = { exported_from_goal: state.goal, exported_at: new Date().toISOString(), artifacts: exported };
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+      return { status: "EXPORTED", out: outPath, artifact_ids: Object.keys(exported) };
+    });
+    emit(res);
+  }
+
   if (cmd === "reclaim") {
     const nid = reqStr(flags, "node");
     const reason = typeof flags.reason === "string" ? flags.reason : "";
@@ -913,7 +1069,7 @@ async function main(): Promise<void> {
 
     // Phase 1 (outside lock): pre-validate token and execute potentially slow deterministic checks (C2)
     const pre = await loadVerified(sdir);
-    if (pre.state.run_status !== "ACTIVE" || !pre.state.nodes[nid]) fail("INVALID_ADVANCE", `run_status=${pre.state.run_status}, node=${nid}`);
+    if ((pre.state.run_status !== "ACTIVE" && pre.state.run_status !== "PAUSED") || !pre.state.nodes[nid]) fail("INVALID_ADVANCE", `run_status=${pre.state.run_status}, node=${nid}`);
     const preNode = pre.state.nodes[nid];
     if (preNode.execution_axis !== "running") fail("NOT_RUNNING", `Node ${nid} is not running.`);
     if (preNode.active_token !== token) fail("STALE_FENCING_TOKEN", `Token mismatch for ${nid}.`, { expected_token: preNode.active_token, provided_token: token });
@@ -946,10 +1102,10 @@ async function main(): Promise<void> {
       }
     }
 
-    // Phase 2 (under exclusive state lock): re-verify CAS state & commit atomically
+    // Phase 2 (under exclusive state lock): re-verify CAS state & commit atomically (allow in-flight worker to finish cleanly while PAUSED)
     const out = await withStateLock(sdir, async () => {
       const { state, hooks } = await loadVerified(sdir);
-      if (state.run_status !== "ACTIVE" || !state.nodes[nid]) fail("INVALID_ADVANCE", `run_status=${state.run_status}, node=${nid}`);
+      if ((state.run_status !== "ACTIVE" && state.run_status !== "PAUSED") || !state.nodes[nid]) fail("INVALID_ADVANCE", `run_status=${state.run_status}, node=${nid}`);
       const n = state.nodes[nid];
       if (n.execution_axis !== "running") fail("NOT_RUNNING", `Node ${nid} is no longer running.`);
       if (n.active_token !== token) fail("STALE_FENCING_TOKEN", `Token changed while verifying ${nid}.`, { expected_token: n.active_token, provided_token: token });
@@ -1000,11 +1156,21 @@ async function main(): Promise<void> {
         n.commit_axis = "staged";
       } else if (ranDet && !detOk) {
         // M11: Do NOT overwrite state.artifacts on failed deterministic check
+        // v1.2: Semantic no-progress circuit breaker (identical failed artifact + reason twice -> halt immediately)
         commitArtifact = false;
         n.execution_axis = "failed";
         n.standing_axis = "disputed";
         n.commit_axis = "none";
+        const failReason = String(checkRes?.reason ?? checkRes?.stderr_tail ?? checkRes?.returncode ?? "failed");
+        const failFp = sha256Text(`${ah}|${failReason}`);
+        if (n.last_failure_fingerprint === failFp) {
+          flagsOut.push("no_progress_loop");
+          state.run_status = "HALTED_BUDGET";
+          state.halt_reason = `No-progress loop detected on '${nid}': identical failed artifact and reason repeated.`;
+        }
+        n.last_failure_fingerprint = failFp;
       } else {
+        n.last_failure_fingerprint = null;
         n.execution_axis = "produced";
         n.standing_axis = ranDet ? "deterministic_passed" : "self_reported";
         if (effectiveProv === "untrusted_external") flagsOut.push("tainted_provenance");
@@ -1106,8 +1272,8 @@ async function main(): Promise<void> {
 
     // Phase 1 (outside lock): load & validate new plan and run async cache re-verification against incremental Epoch-2 state (C2 + H6)
     const pre = await loadVerified(sdir);
-    if (pre.state.run_status !== "ACTIVE" && pre.state.run_status !== "REPLANNING") {
-      fail("REPLAN_FORBIDDEN_STATE", `replan is only permitted in ACTIVE or REPLANNING (current: ${pre.state.run_status}).`);
+    if (pre.state.run_status !== "ACTIVE" && pre.state.run_status !== "REPLANNING" && pre.state.run_status !== "PAUSED") {
+      fail("REPLAN_FORBIDDEN_STATE", `replan is only permitted in ACTIVE, PAUSED, or REPLANNING (current: ${pre.state.run_status}).`);
     }
     const activeRunning = Object.keys(pre.state.nodes).filter((id) => pre.state.nodes[id].execution_axis === "running");
     if (activeRunning.length > 0) {

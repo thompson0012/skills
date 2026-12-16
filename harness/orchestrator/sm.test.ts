@@ -620,6 +620,57 @@ test("[R2-1..5] Round-2 red-team regressions: template/regex import bypass, 0-by
   });
 });
 
+test("[v1.2] pause/resume/steer, semantic no-progress loop circuit breaker, and cross-run export-artifacts / --seed-artifacts reuse", () => {
+  withTemp((base, cat, sdir) => {
+    const spec = writeTsPlan(base, "v12.ts", `{
+      goal: "Test v1.2 control plane & no-progress breaker",
+      root_budget: { max_transitions: 10, max_replans: 1, max_node_attempts: 4 },
+      nodes: [
+        { node_id: "n1", skill_ref: null, output_artifact: "a1", required_standing: "deterministic_passed", max_attempts: 4, declarative_checks: { required_substrings: ["OK"] } },
+        { node_id: "n2", depends_on: ["n1"], skill_ref: "skill-a", input_artifacts: ["a1"], output_artifact: "a2", max_attempts: 2 },
+      ],
+    }`);
+    assert.equal(runSm(["init", "--spec", spec, "--catalog-root", cat, "--state-dir", sdir]).rc, 0);
+
+    // Pause blocks next ready_nodes; steer attaches notes delivered upon resume
+    assert.equal(runSm(["pause", "--reason", "check", "--state-dir", sdir]).out.next.run_status, "PAUSED");
+    assert.equal(runSm(["steer", "--note", "Global focus", "--state-dir", sdir]).rc, 0);
+    assert.equal(runSm(["steer", "--node", "n1", "--note", "Node1 hint", "--state-dir", sdir]).rc, 0);
+    const res = runSm(["resume", "--state-dir", sdir]).out;
+    assert.equal(res.next.run_status, "ACTIVE");
+    assert.equal(res.next.ready_nodes[0].steering_notes.length, 2);
+
+    // No-progress loop breaker: submitting exact same failing file twice halts immediately despite attempts remaining (2 < 4)
+    const badFile = path.join(base, "bad.md");
+    fs.writeFileSync(badFile, "STILL FAILED", "utf8");
+    const t1 = runSm(["start", "--node", "n1", "--host", "h", "--tier", "tier1_single_shell", "--state-dir", sdir]).out.fencing_token;
+    const adv1 = runSm(["advance", "--node", "n1", "--token", String(t1), "--artifact", badFile, "--state-dir", sdir]).out;
+    assert.equal(adv1.next.run_status, "ACTIVE");
+    const t2 = runSm(["start", "--node", "n1", "--host", "h", "--tier", "tier1_single_shell", "--state-dir", sdir]).out.fencing_token;
+    const adv2 = runSm(["advance", "--node", "n1", "--token", String(t2), "--artifact", badFile, "--state-dir", sdir]).out;
+    assert.ok(adv2.receipt.degradation_flags.includes("no_progress_loop"));
+    assert.equal(adv2.next.run_status, "HALTED_BUDGET");
+
+    // Cross-run progress reuse: finish n1 in Run A -> export-artifacts -> init Run B with --seed-artifacts -> n1 starts skipped_cached!
+    const sdirA = path.join(base, ".smA");
+    runSm(["init", "--spec", spec, "--catalog-root", cat, "--state-dir", sdirA]);
+    const a1 = path.join(base, "a1.md");
+    fs.writeFileSync(a1, "OK reusable research artifact", "utf8");
+    const ta = runSm(["start", "--node", "n1", "--host", "h", "--tier", "tier1_single_shell", "--state-dir", sdirA]).out.fencing_token;
+    runSm(["advance", "--node", "n1", "--token", String(ta), "--artifact", a1, "--provenance", "untrusted_external", "--state-dir", sdirA]);
+    const manifest = path.join(base, "seed.json");
+    const exp = runSm(["export-artifacts", "--out", manifest, "--state-dir", sdirA]).out;
+    assert.deepEqual(exp.artifact_ids, ["a1"]);
+
+    const sdirB = path.join(base, ".smB");
+    const initB = runSm(["init", "--spec", spec, "--catalog-root", cat, "--seed-artifacts", manifest, "--state-dir", sdirB]).out;
+    assert.deepEqual(initB.seeded_nodes, ["n1"]);
+    const nxtB = runSm(["next", "--state-dir", sdirB]).out;
+    assert.deepEqual(nxtB.ready_nodes.map((n: any) => n.node_id), ["n2"]);
+    assert.equal(nxtB.ready_nodes[0].input_artifacts.a1.provenance_tier, "untrusted_external");
+  });
+});
+
 test("conditional when() branch skips node cleanly + real workspace ../.. catalog validates probe1_plan.ts", () => {
   withTemp((base, cat, sdir) => {
     const spec = writeTsPlan(base, "cond.ts", `{
