@@ -4,9 +4,9 @@
 
 ## 目錄內容
 
-- `sm.ts`：固定零依賴確定性狀態機微核心（支援 Discriminated Unions、內嵌型別化 `verify(ctx)`、確定性條件分支 `when(ctx)`、自包含 import 守衛，並向下相容 `.json` 規格）。
+- `sm.ts`：固定零依賴確定性狀態機微核心 v1.1（支援 Discriminated Unions、自動輸入污染傳遞與 `verifier_gate`、`O_EXCL` 狀態鎖、租約 TTL 與 `reclaim`、雜湊綁定 `approve`、`skill_ref: null` 原生節點、零求值 JSON `declarative_checks`、凍結 `when`/`verify` 上下文與閉包安全重規劃快取）。
 - `../../workflow-orchestrator/SKILL.md`：跨 Agent 純文字編排 Skill（世界 A）。
-- `sm.test.ts`：Node 內建 `node --test` 確定性不變量與故障注入測試套件。
+- `sm.test.ts`：Node 內建 `node --test` 確定性不變量、併發鎖與 14 項紅隊回歸測試套件。
 - `examples/probe1_plan.ts`：跨 3 個原子 Skill（`design-architect` → `adversarial-verifier` → `plain-explainer`）的型別化 Probe 1 規格（含內嵌 `verify` 與條件分支 `when`）。
 
 ---

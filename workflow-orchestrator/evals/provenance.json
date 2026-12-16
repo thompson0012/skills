@@ -1,7 +1,7 @@
 {
   "skill": "workflow-orchestrator",
-  "classified_on": "2026-12-15",
-  "classified_by": "static review during v1.0 TASA authoring; no executed model ablation",
+  "classified_on": "2026-12-16",
+  "classified_by": "static review during v1.1 post-red-team hardening; no executed model ablation",
   "sections": [
     {
       "heading": "Authority and Epistemic Contracts",
@@ -14,7 +14,8 @@
         "task-2",
         "task-3",
         "task-4",
-        "task-5"
+        "task-5",
+        "task-7"
       ],
       "retire_when": "owner revokes"
     },
@@ -28,7 +29,8 @@
         "task-1",
         "task-2",
         "task-3",
-        "task-5"
+        "task-5",
+        "task-7"
       ],
       "retire_when": "owner revokes"
     },
@@ -55,7 +57,8 @@
         "task-3",
         "task-4",
         "task-5",
-        "task-6"
+        "task-6",
+        "task-7"
       ],
       "retire_when": "owner revokes"
     }
