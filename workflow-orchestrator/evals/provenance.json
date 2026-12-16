@@ -1,7 +1,7 @@
 {
   "skill": "workflow-orchestrator",
   "classified_on": "2026-12-16",
-  "classified_by": "static review during v1.1 post-red-team hardening; no executed model ablation",
+  "classified_by": "static review during v1.3 adaptive-topology hardening; no executed model ablation",
   "sections": [
     {
       "heading": "Authority and Epistemic Contracts",
@@ -22,7 +22,7 @@
     {
       "heading": "Orchestration Coordinate System",
       "class": "SPEC",
-      "basis": "Core high-dimensional orchestration ontology: macro-vs-micro dual pace-layered control, four irreducible primitives (PlanEpoch, NodeContract, ArtifactRecord, TransitionReceipt), 2B Control Inversion over swappable substrates, and L3 protocol reference pointer.",
+      "basis": "Core high-dimensional orchestration ontology: macro-vs-micro dual pace-layered control, difficulty- and bottleneck-driven adaptive topology (serial single-writer vs. disjoint parallel, uncertainty horizon, cost tiering), four irreducible primitives (PlanEpoch, NodeContract, Lock-vs-Free Bridge ArtifactRecord, TransitionReceipt), 2B Control Inversion over detached/native substrates, and L3 protocol reference pointer.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
@@ -30,7 +30,8 @@
         "task-2",
         "task-3",
         "task-5",
-        "task-7"
+        "task-7",
+        "task-8"
       ],
       "retire_when": "owner revokes"
     },
@@ -43,7 +44,8 @@
       "guards": [
         "task-1",
         "task-2",
-        "task-5"
+        "task-5",
+        "task-8"
       ],
       "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },

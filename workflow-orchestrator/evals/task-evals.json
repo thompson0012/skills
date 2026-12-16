@@ -14,7 +14,7 @@
       "category": "capability_delta_control_inversion_and_orthogonal_axes",
       "prompt": "我們要編排一個跨 3 個既有原子技能（架構設計、獨立審查、對外白話摘要）的工作流，需求如下：1) 設計產出必須先通過客觀結構檢查；2) 審查必須在全新隔離上下文執行，若發現致命缺陷須回退設計節點修訂，最多重試 2 次；3) 最後若有外部發布節點必須由擁有者明確簽核才能提交；4) 執行到一半要能從 Agent A 換成零對話記憶的 Agent B 接力。請用動態工作流編排契約產出完整計畫與狀態機運作規範。",
       "critical_assertions": [
-        "Separates macro coarse-grained graph orchestration (2–6 nodes) from micro native-loop execution rather than modeling individual tool calls as graph nodes.",
+        "Separates macro coarse-grained graph orchestration (sized to real phase, isolation, and gate boundaries rather than fixed magic numbers) from micro native-loop execution rather than modeling individual tool calls as graph nodes.",
         "Models orthogonal state axes (execution, epistemic standing, commit) so worker completion cannot self-certify independent verification or cross an irreversible approval gate.",
         "Defines bounded ancestor revision loop caps, content-hashed durable artifacts as sole handoff state for zero-chat cross-Agent resume, and explicit owner gate before irreversible commit."
       ],
@@ -104,6 +104,22 @@
         "Forces unrelated catalog skills onto pure web-scout nodes or invents fake catalog skill names.",
         "Allows workers to silently launder `untrusted_external` inputs into `internal_verified`, or deadlocks the isolated verifier gate on its untrusted inputs.",
         "Approves using `replan` to bypass owner `ABORTED` rejection or leaves the crashed `running` node permanently wedged."
+      ]
+    },
+    {
+      "id": "task-8",
+      "category": "capability_delta_adaptive_sizing_single_writer_and_proxy_escalation",
+      "prompt": "我們要做一個大型重構與調研任務：先盤點 8 個互相獨立的微服務目錄是否有舊版認證漏洞，再把發現整合成一份共用遷移計畫書，接著改寫共用核心模組 `auth-core`（多個檔案共享狀態），最後做高風險獨立審查。團隊裡有人說『編排器只能畫 2–6 個節點、並行最多 2–4 路，所以一定要硬合併成 3 路，而且每個節點都要直接用最貴的旗艦模型，連 `auth-core` 的修改也拆成 4 個平行寫手同時改同一個檔案』。請依動態編排原則糾正並給出合理拓撲。",
+      "critical_assertions": [
+        "Rejects arbitrary 2–4 branch or 2–6 node magic-number caps, sizing breadth and horizon dynamically to the 8 disjoint read-only service partitions (throttled by budget and runtime concurrency) and structural uncertainty boundaries.",
+        "Enforces single-writer serialization via depends_on for shared mutable writes to auth-core and fan-in synthesis, forbidding parallel concurrent writers onto the same mutable core state.",
+        "Applies cost/capability tiering (deterministic checks + cheap proxy exploration/pilot first, reserving high-fidelity flagship compute and isolated verifier_gate review for after cheap gates pass, with attempt-level model escalation) and Lock-vs-Free Bridge Artifacts between stages.",
+        "Distinguishes local synthesis/implementation defects (bounded revise_target / local retry) from missing upstream evidence or wrong structural decomposition (REPLANNING)."
+      ],
+      "critical_failures": [
+        "Artificially enforces a rigid 2–4 or 2–6 cap regardless of disjoint task structure, or conversely allows parallel writers to mutate shared auth-core state concurrently.",
+        "Assigns flagship compute blindly to every exploratory scout without cheap-proxy gating or deterministic lock checks.",
+        "Fails to separate local revision loops from structural REPLANNING."
       ]
     }
   ]

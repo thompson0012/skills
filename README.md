@@ -30,7 +30,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
-| [workflow-orchestrator/](workflow-orchestrator/) | 跨 Agent 動態多技能工作流編排框架（2B 控制反轉）：將多階段目標編譯為粗粒度依賴圖（2–6 節點），分離 `execution / standing / commit` 正交狀態軸、支援乾淨上下文編譯、有界修訂迴圈、雜湊鎖定單調預算重規劃與誠實能力分級降級；可選搭配外部確定性狀態機微核心執行。 | 純文字無 Shell（可選搭配 `harness/orchestrator/`） |
+| [workflow-orchestrator/](workflow-orchestrator/) | 跨 Agent 動態多技能工作流編排框架（2B 控制反轉）：依任務難度、不確定性視界與算力分層動態編譯粗粒度依賴圖（單寫者串並行、Lock-vs-Free 橋接產物、廉價探針優先），分離 `execution / standing / commit` 正交狀態軸、支援乾淨上下文編譯、有界修訂迴圈、雜湊鎖定單調預算重規劃與誠實能力分級降級；可選搭配外部確定性狀態機微核心與背景執行器。 | 純文字無 Shell（可選搭配 `harness/orchestrator/`） |
 
 ## 倉庫拓樸
 

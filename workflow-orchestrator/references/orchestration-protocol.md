@@ -1,4 +1,4 @@
-# 2B Control-Inversion Orchestration Protocol (v1.2)
+# 2B Control-Inversion Orchestration Protocol (v1.3)
 
 Load on demand when compiling a dynamic multi-skill workflow plan, binding a host Agent to an external deterministic state-machine kernel, handling cross-Agent resume or crashed lease recovery, or auditing security boundaries.
 
@@ -34,7 +34,19 @@ For long-running (>2 min) or multi-host workflows, run a thin detached backgroun
 - **Dual-Timer OS Watchdog**: Enforces both hard `wall_timeout_ms` and `idle_timeout_ms` (tracking stdout/stderr and target artifact mtime); on timeout or unadvanced exit, kills the worker cleanly, invokes `reclaim`, and optionally routes the next attempt to a configured fallback host adapter.
 - **Reactive Notification Boundary**: Emits live status snapshots (`runner-status.json`) and exits only on terminal/gate events (`DONE`, `BLOCKED_GATE`, `HALTED_BUDGET`, `ABORTED`, `REPLANNING`), eliminating foreground polling loops.
 
-## 3. Cross-Agent Capability Tier Matrix
+## 3. Difficulty-Driven Topology, Bridge Contracts & Compute Tiering
+
+Reject arbitrary node-count or branch-count caps (no hardcoded `2–4` or `2–6` defaults). Size every wave dynamically from task properties:
+
+| Orchestration Axis | Governing Signal | Dynamic Compilation Rule |
+|---|---|---|
+| **Breadth (Serial vs. Parallel)** | Write disjointness × compute cost | Parallelize read-only exploration and strictly disjoint write partitions (wide cheap proxies allowed, throttled only by `root_budget` and runtime `max_concurrency`); serialize shared mutable writes, fan-in synthesis, and verification/commit gates as single-writer `depends_on`. |
+| **Horizon (Planning Distance)** | Structural certainty vs. discovery risk | When downstream structure is already certain (e.g., `N` known independent modules), compile the full wave upfront; when upstream discoveries may change downstream topology, stop at a cheap exploration/pilot checkpoint and expand via `replan` (or `when` branches) after evidence lands. |
+| **Depth & Cost Tiering** | Drift sensitivity × failure consequence | Layer compute by bottleneck: (1) **Deterministic Lock** (`declarative_checks` / `verify` on schemas, URLs, invariants at near-zero cost) → (2) **Cheap Exploration Proxy** (fast/low-cost model or pilot slice; use per-node attempt escalation ladders `[proxy_adapter, flagship_adapter]` so gate failures automatically escalate compute on retry) → (3) **High-Fidelity Commit & Isolated Gate** (flagship reasoning, isolated `verifier_gate`, and hash-bound `irreversible_gate` only after cheap gates pass). |
+| **Bridge Artifact (Lock-vs-Free)** | Coupling vs. micro-autonomy | Design every `output_artifact` as a Bridge Artifact: explicitly state its **Locked axis** (machine-checkable invariants downstream must preserve) and its **Free axis** (reasoning/creative space delegated to the next node's native loop). |
+| **Failure-Axis Re-Entry** | Local defect vs. root-cause break | Route local synthesis/polish/check failures with intact upstream inputs to local retry (with model escalation) or `revise_target` on the immediate reversible producer; route missing upstream evidence, broken assumptions, or wrong decomposition to `REPLANNING` rather than brute-forcing retries downstream. |
+
+## 4. Cross-Agent Capability Tier Matrix
 
 | Capability Tier | Typical Host | Parallel `ready_nodes` | Fulfilling `fresh_context_required` | Honesty Guarantee |
 |---|---|---|---|---|
@@ -42,13 +54,13 @@ For long-running (>2 min) or multi-host workflows, run a thin detached backgroun
 | **`tier1_single_shell`** | Single-session CLI/IDE host with filesystem and shell | Execute ready nodes sequentially | Prefer pausing after upstream `advance` so a clean session or second Agent resumes via `next` (`isolation_honored=true`); if executed in-session, pass `isolation_honored=false` → kernel logs `isolation_degraded` and blocks `independently_verified` | Never fakes independent verification |
 | **`tier0_chat_only`** | Pure web chat without local shell or state-machine tool | Manual sequential text steps | Declare `enforcement: best_effort_text_only`; keep lightweight text ledger; do not claim deterministic enforcement or independent isolation | Honest exit and narrowed claim |
 
-## 4. Compact Plan Contract & Honest Security Boundaries
+## 5. Compact Plan Contract & Honest Security Boundaries
 
 ```text
 PlanSpec:
   goal: string
   root_budget: { max_transitions: int >= 1, max_replans: int >= 0, max_node_attempts: int >= 1 }
-  nodes[2..6]:
+  nodes[1..N]: # dynamically sized to real task boundaries & uncertainty horizon (0 nodes = bypass)
     node_id, depends_on[], skill_ref (catalog whitelist or null for native task),
     node_role (worker | verifier_gate), input_artifacts[], unique output_artifact,
     isolation_mode (none | fresh_context_required),
