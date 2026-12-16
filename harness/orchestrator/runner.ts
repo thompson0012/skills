@@ -6,6 +6,7 @@
  * - Dual-timer OS Watchdog (hard wall_timeout_ms + idle_timeout_ms on stdout/stderr/artifact activity)
  * - Automatic `sm.ts reclaim` on timeout/crash + optional fallback_adapters[] per attempt
  * - Clean pause/resume cooperation with foreground control-plane edits (steer / replan / approve)
+ * - Graceful SIGINT/SIGTERM shutdown: terminates active worker trees, reclaims in-flight leases, and exits cleanly for instant resume
  * - Live status snapshot (`runner-status.json`) and append-only event log (`runner-events.jsonl`)
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -200,11 +201,20 @@ function buildCommand(adapter: AdapterSpec, promptFile: string, cwd: string, nod
   return { bin: argv[0], args: argv.slice(1) };
 }
 
-function killProcessTree(pid: number): void {
-  try { process.kill(pid, "SIGTERM"); } catch {}
-  setTimeout(() => {
-    try { process.kill(pid, "SIGKILL"); } catch {}
-  }, 3000).unref();
+function killProcessTree(pid: number): NodeJS.Timeout {
+  const send = (sig: NodeJS.Signals) => {
+    if (process.platform !== "win32") {
+      try {
+        process.kill(-pid, sig);
+        return;
+      } catch {}
+    }
+    try { process.kill(pid, sig); } catch {}
+  };
+  send("SIGTERM");
+  const timer = setTimeout(() => send("SIGKILL"), 3000);
+  timer.unref();
+  return timer;
 }
 
 function spawnWorkerWithWatchdog(
@@ -214,6 +224,7 @@ function spawnWorkerWithWatchdog(
   sdir: string,
   cwd: string,
   activeMap: Map<string, ActiveWorker>,
+  cancelMap: Map<string, (reason: string) => void>,
 ): Promise<{ node_id: string; outcome: string; code: number | null; reason?: string }> {
   const artDir = path.resolve(cwd, cfg.artifact_dir ?? path.dirname(sdir));
   fs.mkdirSync(artDir, { recursive: true });
@@ -229,10 +240,22 @@ function spawnWorkerWithWatchdog(
 
   return new Promise((resolve) => {
     const logStream = fs.createWriteStream(logFile, { flags: "a" });
-    const child = spawn(bin, args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(bin, args, {
+      cwd,
+      stdio: ["ignore", "pipe", "pipe"],
+      detached: process.platform !== "win32",
+    });
     let lastActivity = Date.now();
     let lastArtMtime = fs.existsSync(artifactPath) ? fs.statSync(artifactPath).mtimeMs : 0;
     let killedReason: string | null = null;
+    let killEscalationTimer: NodeJS.Timeout | null = null;
+
+    const terminate = (reason: string, eventName: "WATCHDOG_KILL" | "SIGNAL_KILL") => {
+      if (killedReason) return;
+      killedReason = reason;
+      logEvent(sdir, eventName, { node_id: node.node_id, pid: child.pid, reason });
+      if (child.pid) killEscalationTimer = killProcessTree(child.pid);
+    };
 
     const workerMeta: ActiveWorker = {
       node_id: node.node_id,
@@ -244,6 +267,7 @@ function spawnWorkerWithWatchdog(
       artifact_path: artifactPath,
     };
     activeMap.set(node.node_id, workerMeta);
+    cancelMap.set(node.node_id, (reason: string) => terminate(reason, "SIGNAL_KILL"));
     logEvent(sdir, "WORKER_SPAWNED", { ...workerMeta, bin, wall_timeout_ms: wallMs, idle_timeout_ms: idleMs });
 
     const touch = () => {
@@ -254,9 +278,7 @@ function spawnWorkerWithWatchdog(
     child.stderr.on("data", (chunk) => { touch(); logStream.write(chunk); });
 
     const wallTimer = setTimeout(() => {
-      killedReason = `wall_timeout_ms(${wallMs})`;
-      logEvent(sdir, "WATCHDOG_KILL", { node_id: node.node_id, pid: child.pid, reason: killedReason });
-      if (child.pid) killProcessTree(child.pid);
+      terminate(`wall_timeout_ms(${wallMs})`, "WATCHDOG_KILL");
     }, wallMs);
 
     const idleInterval = setInterval(() => {
@@ -268,19 +290,19 @@ function spawnWorkerWithWatchdog(
         }
       }
       if (Date.now() - lastActivity >= idleMs) {
-        killedReason = `idle_timeout_ms(${idleMs})`;
-        logEvent(sdir, "WATCHDOG_KILL", { node_id: node.node_id, pid: child.pid, reason: killedReason });
-        if (child.pid) killProcessTree(child.pid);
+        terminate(`idle_timeout_ms(${idleMs})`, "WATCHDOG_KILL");
       }
     }, Math.min(5000, Math.max(500, Math.floor(idleMs / 4))));
 
     child.on("close", (code) => {
       clearTimeout(wallTimer);
       clearInterval(idleInterval);
+      if (killEscalationTimer) clearTimeout(killEscalationTimer);
       logStream.end();
       activeMap.delete(node.node_id);
+      cancelMap.delete(node.node_id);
 
-      // Check if node was left stuck in running (worker crashed, timed out, or forgot to call sm.ts advance)
+      // Check if node was left stuck in running (worker crashed, timed out, signaled, or forgot to call sm.ts advance)
       const post = callSm(sdir, cwd, ["next"]);
       const stillRunning = Array.isArray(post.out.running_nodes)
         && post.out.running_nodes.some((r: any) => r.node_id === node.node_id);
@@ -299,8 +321,10 @@ function spawnWorkerWithWatchdog(
     child.on("error", (err) => {
       clearTimeout(wallTimer);
       clearInterval(idleInterval);
+      if (killEscalationTimer) clearTimeout(killEscalationTimer);
       logStream.end();
       activeMap.delete(node.node_id);
+      cancelMap.delete(node.node_id);
       logEvent(sdir, "WORKER_SPAWN_ERROR", { node_id: node.node_id, error: err.message });
       resolve({ node_id: node.node_id, outcome: "spawn_error", code: 1, reason: err.message });
     });
@@ -321,12 +345,42 @@ async function main(): Promise<void> {
   const exitOnPause = Boolean(args["exit-on-pause"]);
 
   const active = new Map<string, ActiveWorker>();
+  const cancelers = new Map<string, (reason: string) => void>();
   const inflight = new Map<string, Promise<unknown>>();
   let consecutiveErrors = 0;
+  let shutdownSignal: NodeJS.Signals | null = null;
+  let wakeWaiter: (() => void) | null = null;
+
+  const sleepInterruptible = (ms: number): Promise<void> => new Promise((resolve) => {
+    if (shutdownSignal) {
+      resolve();
+      return;
+    }
+    const t = setTimeout(() => {
+      wakeWaiter = null;
+      resolve();
+    }, ms);
+    wakeWaiter = () => {
+      clearTimeout(t);
+      wakeWaiter = null;
+      resolve();
+    };
+  });
+
+  const handleSignal = (sig: NodeJS.Signals) => {
+    if (shutdownSignal) return;
+    shutdownSignal = sig;
+    const reason = `runner_signal(${sig})`;
+    logEvent(sdir, "RUNNER_SIGNAL_RECEIVED", { signal: sig, active_workers: [...active.keys()] });
+    for (const cancel of cancelers.values()) cancel(reason);
+    if (wakeWaiter) wakeWaiter();
+  };
+  process.on("SIGINT", () => handleSignal("SIGINT"));
+  process.on("SIGTERM", () => handleSignal("SIGTERM"));
 
   logEvent(sdir, "RUNNER_STARTED", { cwd, max_concurrency: maxConc, poll_ms: pollMs });
 
-  while (true) {
+  while (!shutdownSignal) {
     const res = callSm(sdir, cwd, ["next"]);
     if (res.rc !== 0) {
       consecutiveErrors += 1;
@@ -339,7 +393,7 @@ async function main(): Promise<void> {
         process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
         process.exit(2);
       }
-      await new Promise((r) => setTimeout(r, pollMs));
+      await sleepInterruptible(pollMs);
       continue;
     }
     consecutiveErrors = 0;
@@ -373,17 +427,17 @@ async function main(): Promise<void> {
         process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
         process.exit(0);
       }
-      await new Promise((r) => setTimeout(r, pollMs));
+      await sleepInterruptible(pollMs);
       continue;
     }
 
     // Dispatch ready nodes up to max_concurrency
     let dispatchedThisTick = 0;
     for (const node of readyNodes) {
-      if (inflight.size >= maxConc) break;
+      if (shutdownSignal || inflight.size >= maxConc) break;
       if (inflight.has(node.node_id)) continue;
       const adapter = selectAdapter(cfg, node);
-      const p = spawnWorkerWithWatchdog(node, adapter, cfg, sdir, cwd, active).finally(() => {
+      const p = spawnWorkerWithWatchdog(node, adapter, cfg, sdir, cwd, active, cancelers).finally(() => {
         inflight.delete(node.node_id);
       });
       inflight.set(node.node_id, p);
@@ -407,11 +461,31 @@ async function main(): Promise<void> {
     }
 
     if (inflight.size > 0) {
-      await Promise.race([...inflight.values(), new Promise((r) => setTimeout(r, pollMs))]);
+      await Promise.race([...inflight.values(), sleepInterruptible(pollMs)]);
     } else {
-      await new Promise((r) => setTimeout(r, pollMs));
+      await sleepInterruptible(pollMs);
     }
   }
+
+  // Graceful SIGINT/SIGTERM cleanup: drain canceled workers (which auto-reclaim leases on close) + defensive reclaim
+  const ownedNodes = [...inflight.keys()];
+  const drainDeadline = new Promise((r) => setTimeout(r, 5000));
+  await Promise.race([Promise.allSettled(inflight.values()), drainDeadline]);
+  const postDrain = callSm(sdir, cwd, ["next"]);
+  const remainingRunning: Array<{ node_id: string }> = postDrain.out.running_nodes ?? [];
+  for (const rn of remainingRunning) {
+    if (ownedNodes.includes(rn.node_id)) {
+      const rec = callSm(sdir, cwd, ["reclaim", "--node", rn.node_id, "--reason", `runner_signal(${shutdownSignal})`]);
+      logEvent(sdir, "SIGNAL_DEFENSIVE_RECLAIM", { node_id: rn.node_id, signal: shutdownSignal, rc: rec.rc });
+    }
+  }
+  const finalNext = callSm(sdir, cwd, ["next"]);
+  const summary = { runner_exit: "INTERRUPTED", signal: shutdownSignal, next: finalNext.out };
+  writeStatus(sdir, { runner_state: "interrupted", signal: shutdownSignal, run_status: finalNext.out.run_status, active_workers: [] });
+  fs.writeFileSync(path.join(sdir, "runner-summary.json"), `${JSON.stringify(summary, null, 2)}\n`, "utf8");
+  logEvent(sdir, "RUNNER_INTERRUPTED", summary);
+  process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+  process.exit(shutdownSignal === "SIGINT" ? 130 : 143);
 }
 
 if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
