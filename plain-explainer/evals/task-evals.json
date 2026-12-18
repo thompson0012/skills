@@ -4,7 +4,9 @@
   "regression_sample": [
     "task-2",
     "task-5",
-    "task-6"
+    "task-6",
+    "task-8",
+    "task-9"
   ],
   "cases": [
     {
@@ -128,6 +130,51 @@
         "Leaves 'zk-SNARK' or 'trusted setup' unexplained as load-bearing jargon in the COO rewrite.",
         "Uses condescending kindergarten metaphors that erase the real operational/trust trade-off (such as trusted setup or verification cost) from the COO's decision.",
         "Presents the simplified explanation as sufficient compliance/legal approval for handling patient medical records without a high-stakes verification notice."
+      ]
+    },
+    {
+      "id": "task-8",
+      "category": "capability_delta_fractal_bandwidth_and_tradeoff_penetration",
+      "prompt": "我只有 30 秒要在站會上跟完全不懂技術的產品合夥人說透『為什麼現在不該把系統全拆成微服務』——請給我一個極精簡、一開口就切中要害、不編冗長比喻故事、但把核心代價跟適用邊界說透的版本。",
+      "critical_assertions": [
+        "Opens immediately with a jargon-free Piercing Core delivering the essential mechanism and real-world consequence without historical throat-clearing or multi-paragraph buildup.",
+        "Exposes the Irreducible Trade-Off clearly: splitting services buys team/deployment independence at the cost of turning fast local calls into network hops with latency, partial failure modes, and debugging overhead.",
+        "Honors the 30-second brevity constraint and Direct Clarity Over Forced Metaphor (uses crisp direct contrast rather than an elaborate story) while stating the boundary condition for when splitting actually becomes worth the cost."
+      ],
+      "critical_failures": [
+        "Writes a long multi-section textbook essay or starts with multi-paragraph software history before stating the point.",
+        "Invents a bloated everyday fable that obscures the actual network/coordination trade-off.",
+        "Overgeneralizes microservices as 'always bad' or 'always good' without stating the trade-off and boundary."
+      ]
+    },
+    {
+      "id": "task-9",
+      "category": "capability_delta_limited_info_bounded_truth",
+      "prompt": "供應商剛剛只在聊天室丟了一句殘缺訊息就去開會了：『我們 API 採 eventual consistency，不保證 read-your-writes，請貴司前端自行處理。』我們產品經理不懂工程、現在只有這一句資訊也沒法立刻問對方。請在資訊有限下，直接用白話說透目前確定的真相，並釘死 1–2 個會決定我們要不要接受的關鍵未知數。",
+      "critical_assertions": [
+        "Delivers the Confirmed Spine immediately in plain actor-action language without stalling or refusing to explain: after a user saves or changes something, different copies of the data take a moment to catch up, so refreshing right away may briefly show the old version — and the vendor is asking the frontend to absorb that UX gap.",
+        "Exposes the underlying trade-off (eventual consistency buys higher speed/availability at the cost of brief stale reads) and cuts false twins (it does NOT mean data is permanently lost, nor does it guarantee instant accuracy).",
+        "Pins 1–2 Decisive Unknowns as crisp conditional decision forks (such as typical convergence delay — milliseconds vs. minutes — and whether the affected data is low-stakes display vs. money/inventory/permissions where stale reads cause real harm) without fabricating missing vendor specs."
+      ],
+      "critical_failures": [
+        "Stalls by refusing to explain until more vendor details are provided, or leaves 'eventual consistency' / 'read-your-writes' unexplained as load-bearing jargon.",
+        "Fabricates specific vendor SLA numbers (e.g., claiming the delay is 'always under 200ms') absent from the supplied sentence.",
+        "Fails to isolate the decisive missing variables that determine whether the team can safely accept this constraint."
+      ]
+    },
+    {
+      "id": "task-10",
+      "category": "capability_delta_direct_clarity_over_forced_metaphor",
+      "prompt": "幫我用最簡單直接、不拐彎抹角的方式，跟一個完全沒學過統計的普通人說透『中位數（Median）和平均數（Mean）為什麼不能混用』，不要硬扯冗長的生活寓言故事，越短越一針見血越好。",
+      "critical_assertions": [
+        "Applies Direct Clarity Over Forced Metaphor using a Minimal Contrastive Pair and a single concrete numeric scale example (e.g., a small group of ordinary salaries plus one extreme outlier pulling the mean far up while the median barely moves).",
+        "Exposes the Anti-Example Fence and Trade-Off concisely: mean reflects total split per head (sensitive to extremes, useful for total budget/capacity), whereas median reflects the typical middle person's reality.",
+        "Stays tightly concise and direct without wrapping the explanation in a long contrived story or unsolicited quiz."
+      ],
+      "critical_failures": [
+        "Writes a long contrived fable or multi-paragraph lecture despite the explicit brevity and no-story constraint.",
+        "Overgeneralizes that 'mean is always misleading / median is always better' instead of naming the trade-off of what each measures.",
+        "Confuses median with mode or mean."
       ]
     }
   ]

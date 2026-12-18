@@ -1,12 +1,12 @@
 {
   "skill": "plain-explainer",
-  "classified_on": "2026-12-08",
-  "classified_by": "static review during v2.1 decompression ontology and lifecycle upgrade; no executed ablation",
+  "classified_on": "2026-12-18",
+  "classified_by": "static review during v3.0 fractal-bandwidth, piercing-core, direct-clarity, tradeoff-penetration, and bounded-truth upgrade; no executed ablation",
   "sections": [
     {
       "heading": "Fidelity and Safety Contracts",
       "class": "SPEC",
-      "basis": "Owner core contracts: causal fidelity over fluency, mandatory Analogy Breakpoint where literalism misleads, audience/user-constraint respect, intuition-before-label, untrusted-source isolation with contradiction surfacing, and high-stakes shortcut-limit warnings.",
+      "basis": "Owner core contracts: causal fidelity over fluency, direct clarity with mandatory Analogy Breakpoint where literalism misleads, audience/bandwidth/user-constraint respect, intuition-before-label, untrusted-source isolation with contradiction surfacing, and high-stakes shortcut-limit warnings.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
@@ -15,14 +15,17 @@
         "task-4",
         "task-5",
         "task-6",
-        "task-7"
+        "task-7",
+        "task-8",
+        "task-9",
+        "task-10"
       ],
       "retire_when": "owner revokes"
     },
     {
-      "heading": "Decompression Ontology and Lifecycle",
+      "heading": "Penetration Ontology and Lifecycle",
       "class": "SPEC",
-      "basis": "Core domain taxonomy defining the 4 Hidden Compression Dimensions (Upstream Impasse, Causal Actors, False Twins / Anti-Example Fence, Validity Boundaries) and the user-bounded end-to-end decompression lifecycle.",
+      "basis": "Core domain taxonomy defining the 5 Load-Bearing Dimensions (Piercing Core, Irreducible Trade-Off, Causal Actors, False Twins / Anti-Example Fence, Validity & Info Boundaries), Fractal Bandwidth Calibration (10s / 60s / 3m), and the bounded end-to-end clarity lifecycle.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
@@ -30,35 +33,41 @@
         "task-2",
         "task-3",
         "task-4",
-        "task-7"
+        "task-7",
+        "task-8",
+        "task-9",
+        "task-10"
       ],
       "retire_when": "owner revokes"
     },
     {
-      "heading": "Decompression Heuristics",
+      "heading": "Clarity Heuristics",
       "class": "DEFAULT",
-      "basis": "Working communication heuristics (Upstream-Core-Downstream framing, selective Prediction Trap / Anti-Example Fence / Daily Observation Lens / Reverse-Explain Probe, and on-demand L3 playbook pointer); ablation governs retention as models improve.",
+      "basis": "Working communication heuristics (Piercing Core first with no throat-clearing, Direct Clarity Over Forced Metaphor priority ordering, selective cognitive levers, and on-demand L3 playbook pointer); ablation governs retention as models improve.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
         "task-1",
         "task-2",
         "task-4",
-        "task-7"
+        "task-7",
+        "task-8",
+        "task-10"
       ],
       "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },
     {
       "heading": "Failure Exits",
-      "class": "DEFAULT",
-      "basis": "Default layperson calibration when audience is unspecified and blocking-question exit for ambiguous inputs; ablation decides ongoing contribution.",
+      "class": "SPEC",
+      "basis": "Core honesty exits for Bounded Truth under limited or incomplete information (Confirmed Spine + Decisive Unknowns without stalling or fabricating), default audience/bandwidth calibration, and explicit contradiction/undefined-acronym surfacing.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
         "task-1",
-        "task-6"
+        "task-6",
+        "task-9"
       ],
-      "retire_when": "minus: variant passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+      "retire_when": "owner revokes"
     }
   ]
 }

@@ -74,6 +74,20 @@
       "expected_trigger": false,
       "expected_route": "direct_execution",
       "rationale": "Fix-only technical execution explicitly asking for no explanation."
+    },
+    {
+      "id": "trig-11",
+      "type": "explicit_positive_limited_time_penetrating",
+      "prompt": "只有 30 秒可以跟不懂技術的合夥人講清楚：為什麼系統不要一開始就全拆微服務？幫我用最簡單直接的方式一刀說透核心代價。",
+      "expected_trigger": true,
+      "rationale": "Explicitly asks for a tight time-budget, direct, trade-off-penetrating plain explanation for a non-technical partner."
+    },
+    {
+      "id": "trig-12",
+      "type": "implicit_positive_incomplete_info_bounded_truth",
+      "prompt": "客戶剛在群組只丟了一句『我們這邊只支援 T+1 淨額結算，不能做即時全額』就去開會了，資訊只有這一句，但我完全不懂金融術語，幫我立刻用白話說透它代表什麼、有什麼代價，以及我最該先確認哪個未知條件。",
+      "expected_trigger": true,
+      "rationale": "Requests immediate plain-language penetration under limited, fragmentary information plus identifying decisive unknowns."
     }
   ]
 }
