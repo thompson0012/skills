@@ -80,6 +80,20 @@
       "prompt": "幫我把這段充滿專有名詞的保險理賠條款跟醫學報告改寫成讓 20 歲普通人一聽就懂的白話，不用追蹤學習進度也不用出練習題。",
       "expected_trigger": false,
       "rationale": "One-shot plain-language simplification and jargon rewriting for a lay audience is excluded by L1."
+    },
+    {
+      "id": "trig-12",
+      "type": "explicit_positive_ai_era_100x_1x",
+      "prompt": "幫我用 AI 時代 100x 學習法快速掌握大型語言模型推論與落地架構，但工作流維持 1x 複雜度：先幫我篩掉該交給 AI 查的細節、只鎖核心公理，再用一個擬真翻車假對案測我。",
+      "expected_trigger": true,
+      "rationale": "Explicitly requests AI-era retention filtering, 1x-workflow onboarding, and a failure-epitope vaccine probe."
+    },
+    {
+      "id": "trig-13",
+      "type": "implicit_positive_shadow_diff_mode",
+      "prompt": "這是我剛寫好的 RAG 檢索方案，請直接幫我修成可用版本；同時開影子學習模式（Shadow Diff），只有當我的做法跟資深架構師有高價值分叉時，最後附 3 行點破原因，不用上課也不用出測驗。",
+      "expected_trigger": true,
+      "rationale": "Requests embedded Shadow-Diff deliberate practice alongside executing a real task."
     }
   ]
 }

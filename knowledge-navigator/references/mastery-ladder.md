@@ -47,7 +47,7 @@ Passive reading plateaus around 100%. Above 100%, shift progressively from **exp
 
 ## 4. Anti-Illusion & Real-World Field Bridge
 
-- **Fluency is not mastery**: Echoing sophisticated terminology, agreeing with an analysis, or recognizing patterns in hindsight never earns `Demonstrated`. Require generative production under novel constraints.
+- **Fluency and AI-assisted output are not mastery**: Echoing sophisticated terminology, agreeing with an analysis, recognizing patterns in hindsight, or accepting smooth AI-generated artifacts that pass happy-path checks never earns `Demonstrated`. Require unaided generative production or discrimination under novel constraints (see `references/ai-era-delta-protocols.md` for Unaided Anti-Atrophy Checks).
 - **No fabricated "insider secrets"**: 500% depth comes from first-principles rigor, synthesis of constraints, and honest frontier mapping — never from inventing unverifiable anecdotes, secret formulas, or false consensus.
 - **Chat simulation is not field authority**: Conversation can sharpen mental models, diagnosis, and argumentation dramatically, but true 200%–500% professional competence requires real-world stakes, tacit feedback, and external verification.
   - At 200%–500%, pair simulation drills with concrete **external artifacts** the learner can build, inspect, or test in the real world (primary standards/papers/filings, real codebases or case files, live experiments, mentor/peer critiques, production metrics).

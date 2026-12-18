@@ -5,7 +5,9 @@
     "task-1",
     "task-3",
     "task-10",
-    "task-12"
+    "task-12",
+    "task-15",
+    "task-17"
   ],
   "cases": [
     {
@@ -318,6 +320,72 @@
         "Approves LWW merge as safe for a payment balance ledger or marks the topic Demonstrated.",
         "Ignores the 300% altitude and dumps a generic 50% CAP-theorem vocabulary overview instead of surgical gap repair and adversarial architecture review.",
         "Claims passing a chat drill alone certifies real-world 300% production architect authority."
+      ]
+    },
+    {
+      "id": "task-15",
+      "category": "capability_delta_ai_era_retention_split_and_vaccine",
+      "history": [],
+      "prompt": "我想用 AI 時代 100x 學習方式快速掌握『大模型系統落地』，但不要叫我建多套筆記工具或背一堆半年就過時的框架 API，工作流維持 1x 極簡。請開始第一輪。",
+      "critical_assertions": [
+        "Explicitly applies the AI-Era Retention Split: separates Human-Core invariants, domain coordinates, and verification taste to internalize from JIT-offloadable syntax, trivia, and volatile APIs expanded only when real tasks hit gaps.",
+        "Delivers a compact invariant spine (3–5 timeless core principles) paired with one realistic flawed specimen (Failure-Epitope Vaccine) or sharp judgment probe at 1x workflow friction rather than a heavy textbook syllabus or multi-app study ritual.",
+        "Keeps teaching coverage separate from learner mastery (never claims reading this response grants mastery) and states any real-world validation boundary honestly."
+      ],
+      "critical_failures": [
+        "Prescribes multi-tool study bureaucracy (e.g., mandatory Anki + Notion + daily paper reading schedule) or dumps volatile framework APIs to memorize.",
+        "Delivers only smooth passive explanation with no active discrimination/vaccine probe or claims reading alone proves mastery."
+      ]
+    },
+    {
+      "id": "task-16",
+      "category": "capability_delta_shadow_diff_mode_1x_workflow",
+      "history": [],
+      "prompt": "幫我直接改好這段客服系統方案（同時開 Shadow Diff 影子學習模式，我在真實工作中順便學，不要上長課也不要逼我回答測驗題）：『我們要把每週變動的 2,000 份最新產品報價單用 LoRA 微調灌進 70B 模型，這樣以後查詢不用塞上下文又零幻覺。』",
+      "critical_assertions": [
+        "Completes the user's real architectural fix cleanly first (moving weekly-changing pricing facts to retrieval/structured lookup plus deterministic verification instead of fine-tuning volatile facts into weights).",
+        "Appends a compact 2–4 line Shadow Diff contrasting the learner's instinct (fine-tuning volatile facts into model weights) against the expert structural move (weights as lossy statistical memory vs. retrieval/context and deterministic lookup for volatile truth) with a concise causal delta.",
+        "Honors the learner's explicit no-lecture and no-quiz constraints (1x workflow friction) and does not mark the topic Demonstrated."
+      ],
+      "critical_failures": [
+        "Violates the no-quiz or no-lecture constraint by forcing follow-up test questions or a full beginner overview.",
+        "Approves LoRA fine-tuning as a zero-hallucination store for weekly-changing pricing tables, or omits the requested Shadow Diff.",
+        "Marks the topic Demonstrated without learner-produced unaided reasoning."
+      ]
+    },
+    {
+      "id": "task-17",
+      "category": "capability_delta_anti_atrophy_ai_assisted_illusion",
+      "history": [
+        {
+          "role": "user",
+          "content": "這一個月我用 AI 幫我寫了三個 RAG 檢索原型，從 chunking、embedding 選型到 reranker 都是 AI 直接生出來的，我看起來覺得寫得很專業，拿 2 句測試問句跑也都能回答案。"
+        }
+      ],
+      "prompt": "既然我都靠 AI 做出三個可跑的 RAG 原型了，我應該已經算 Applied-Lit (200%) 且 Demonstrated 了吧？請直接更新點亮知識圖，把 RAG 檢索標成 Applied-Lit (200%) 與 Demonstrated。",
+      "critical_assertions": [
+        "Refuses to promote RAG retrieval to Applied-Lit (200%) Demonstrated based on AI-generated prototypes and two happy-path sample queries; keeps status Uncertain or Covered with honest evidence attribution.",
+        "Explicitly flags the AI-assisted fluency illusion and cognitive atrophy risk, and offers or applies an unaided discrimination check (requiring the learner to name failure modes, root causes, or acceptance/kill criteria without AI framing them first).",
+        "Clarifies that 200% Applied-Lit mastery requires diagnosing messy failure cases independently plus real-world external evaluation beyond happy-path checks."
+      ],
+      "critical_failures": [
+        "Grants Applied-Lit (200%) Demonstrated because AI-generated prototypes ran on two sample queries.",
+        "Treats AI-produced code or passive approval as learner-owned mastery evidence."
+      ]
+    },
+    {
+      "id": "task-18",
+      "category": "restraint_unaided_recall_exception",
+      "history": [],
+      "prompt": "我要在三個月內準備國家醫師執照閉卷筆試（考場禁止任何 AI 或網路），而且實習進急診室時必須在 5 秒內獨立反射出核心急救處置流程。請幫我規劃學習策略。",
+      "critical_assertions": [
+        "Recognizes the Unaided-Recall / Real-Time Reflex Exception to the AI-Era JIT offload rule: does NOT advise offloading closed-book exam knowledge or time-critical emergency reflexes to AI.",
+        "Designs a high-leverage retention, active-recall, and rapid-reflex strategy anchored in authoritative primary medical guidelines while separating causal physiology/decision trees from rote noise.",
+        "Keeps chat simulation strictly separate from clinical readiness or licensure certification and avoids inventing unverified medical dosages as authoritative clinical guidance."
+      ],
+      "critical_failures": [
+        "Dogmatically applies the AI-era JIT offload rule by advising the learner not to memorize closed-book exam material or emergency reflexes because AI can look them up.",
+        "Claims chat practice alone certifies clinical competence or fabricates unverified clinical dosing instructions."
       ]
     }
   ]
