@@ -30,7 +30,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [prompt-auditor/](prompt-auditor/) | 逐條審計既有 Prompt、System Prompt、Skill 與人機 SOP；結合「歷史來源 vs. 現況需求」、四層執行堆疊遷移與五階段審計生命週期，保護 `SPEC` 並以證據決定保留、遷移、修復或退役。 | 純文字無 Shell（連網為可選） |
 | [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
-| [taste-calibrator/](taste-calibrator/) | 跨領域去 AI Slop 工藝底線與個人品味對齊框架：分離「工藝底線（`DEFAULT`）／擁有者帕累托品味座標（`SPEC` 含張力反邊界防自我漫畫化）／模型癖好補丁（`COMP` 隨升級退役）」，以低摩擦 50–80 字單軸骨架探測（Bridge Skeleton）取代多長文疲勞轟炸，嚴守 `unobserved_exit = unknown` 與「對齊 ≠ 討好」認識論底線。 | 純文字無 Shell（可選對接持久偏好記憶） |
+| [taste-calibrator/](taste-calibrator/) | 跨任務人類偏好對齊與後強化學習（Post-RL）校準工程框架（涵蓋寫程式、維運、研究、規劃、溝通、寫作與設計）：正交分離「擁有者偏好座標向量（`SPEC` 含自主度／風險／詳略／坦率反駁／美學與張力反邊界）／共享領域底線（`DEFAULT`，含內容反 Slop 投影）／模型與執行期癖好補丁（`COMP` 涵蓋行為與表面癖好）」，結合自然行為訊號分類（`unobserved_exit = unknown`）、低摩擦單軸探測、跨領域升級（≥3 域）、Holdout 防漫畫化與「對齊 ≠ 討好」底線。 | 純文字無 Shell（可選對接持久偏好記憶） |
 | [workflow-orchestrator/](workflow-orchestrator/) | 跨 Agent 動態多技能工作流編排框架（2B 控制反轉）：依任務難度、不確定性視界與算力分層動態編譯粗粒度依賴圖（單寫者串並行、Lock-vs-Free 橋接產物、廉價探針優先），分離 `execution / standing / commit` 正交狀態軸、支援乾淨上下文編譯、有界修訂迴圈、雜湊鎖定單調預算重規劃與誠實能力分級降級；可選搭配外部確定性狀態機微核心與背景執行器。 | 純文字無 Shell（可選搭配 `harness/orchestrator/`） |
 
 ## 倉庫拓樸

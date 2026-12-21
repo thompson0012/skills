@@ -1,26 +1,26 @@
 {
   "skill": "taste-calibrator",
   "classified_on": "2026-12-21",
-  "classified_by": "static review during v1.0 TASA authoring (post-adversarial design contract); no executed ablation",
+  "classified_by": "static review during v2.0 scope broadening (generalizing from anti-slop craft to cross-task human preference alignment and post-RL feedback engineering); no executed ablation",
   "sections": [
     {
       "heading": "Authority and Alignment Contracts",
       "class": "SPEC",
-      "basis": "Non-negotiable owner authority and epistemic boundaries: alignment never overrides truth/safety into sycophancy, untrusted feedback/sample isolation, four-state feedback epistemology (`unobserved_exit` = `unknown`), and zero approval-inbox friction.",
+      "basis": "Non-negotiable owner authority and epistemic boundaries across all Agent tasks: alignment never overrides truth/safety into sycophancy, untrusted feedback/sample isolation, four-state feedback epistemology (`unobserved_exit` = `unknown`), and zero approval-inbox friction.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
         "task-1",
-        "task-4",
         "task-5",
-        "task-6"
+        "task-6",
+        "task-7"
       ],
       "retire_when": "owner revokes"
     },
     {
-      "heading": "Craft and Preference Coordinate System",
+      "heading": "Preference Coordinate System",
       "class": "SPEC",
-      "basis": "Core orthogonal decomposition separating Anti-Slop Craft Floor (`DEFAULT`), Owner Pareto Taste Coordinates (`SPEC` with mandatory tension counter-bounds to prevent Goodhart self-caricature), and Model Compensation Crutches (`COMP` bound to `tuned_on_model`), governed by Context Lattice specificity.",
+      "basis": "Orthogonal cross-task decomposition separating Owner Preference Coordinates (`SPEC` Pareto vector across collaboration, reasoning, and expression with mandatory tension counter-bounds), Shared Domain Baselines (`DEFAULT`), and Model/Runtime Compensations (`COMP` covering both behavioral and surface quirks bound to `tuned_on_model`), governed by Context Lattice specificity and cross-domain promotion.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
@@ -31,29 +31,31 @@
       "retire_when": "owner revokes"
     },
     {
-      "heading": "Probing and Flywheel Defaults",
+      "heading": "Post-RL Probing and Flywheel Defaults",
       "class": "DEFAULT",
-      "basis": "Working collaboration heuristics: uncertainty-gated `K=1` direct commit vs. 50-80 word Single-Axis Bridge Skeleton probing, recurrence threshold (`>= 2` episodes) before durable promotion, and swappable persistent store / stateless Taste Delta Capsule binding.",
+      "basis": "Working alignment engineering heuristics: end-to-end post-RL lifecycle, uncertainty-gated `K=1` execution vs. minimal single-axis probes adapted to task medium (dry-run scope, framing fork, or structural skeleton), immutable raw contrastive evidence for model-upgrade re-distillation, recurrence threshold (`>= 2` episodes), holdout regression gating, temporal decay, and swappable persistent/capsule bindings.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
         "task-1",
+        "task-2",
         "task-3",
-        "task-4"
+        "task-4",
+        "task-5"
       ],
       "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
     },
     {
       "heading": "Failure Exits",
       "class": "SPEC",
-      "basis": "Honest exits for zero-history cold starts (no questionnaires), truth-vs-taste collisions, equal-specificity preference conflicts requiring owner arbitration, and single-sample or injection-tainted feedback quarantine.",
+      "basis": "Honest exits for zero-history cold starts (no questionnaires), truth/safety/irreversibility collisions, equal-specificity preference conflicts requiring owner arbitration, and single-sample drift or injection-tainted payload quarantine.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
-        "task-2",
         "task-3",
-        "task-5",
-        "task-6"
+        "task-4",
+        "task-6",
+        "task-7"
       ],
       "retire_when": "owner revokes"
     }

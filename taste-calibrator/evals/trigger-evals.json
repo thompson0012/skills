@@ -4,31 +4,31 @@
   "cases": [
     {
       "id": "trig-1",
-      "type": "explicit_positive_anti_slop_and_taste_alignment",
-      "prompt": "我每次讓 AI 幫忙寫技術文章跟產品文案都覺得有很重的『塑料感』，開頭一堆廢話、排比三段論。我想讓它學會我的寫作品味，又不想每次看兩三篇長文挑半天，幫我校準並產出這篇分散式快取踩坑文。",
+      "type": "explicit_positive_autonomy_and_risk_calibration",
+      "prompt": "我想幫我的開發 Agent 校準協作偏好：本地可逆修改不要每一步都停下來問我，但碰到資料庫 migration 或跨 repo 變更要先給我 dry-run；同時避免它以後因為『別再問問題』這條規則就亂刪檔案。幫我建立帶反邊界的偏好座標。",
       "expected_trigger": true,
-      "rationale": "Eliminating AI slop while calibrating personal writing taste with low-friction probing."
+      "rationale": "Cross-task Agent autonomy and risk-posture preference calibration with anti-caricature counter-bounds."
     },
     {
       "id": "trig-2",
-      "type": "implicit_positive_contrastive_edit_distillation",
-      "prompt": "這是我剛才把 Agent 產出的首頁 UI 規格與文案大改後的定稿，對照它原本給我的初稿，幫我從這次修改裡歸納出我的偏好規則，而且不要把針對目前模型愛亂加紫藍漸層的補丁綁死到以後更強的模型上。",
+      "type": "implicit_positive_interrupt_and_rejection_learning",
+      "prompt": "這三段紀錄裡，我兩次中途打斷 Agent、一次拒絕它直接執行 `git push`，還有一次沒回話就關掉視窗。幫我從這些行為訊號中歸納我的偏好與模型癖好補丁，建立可持續演化的後 RL 反饋規則。",
       "expected_trigger": true,
-      "rationale": "Decomposing a human-vs-agent edit diff into scoped SPEC taste coordinates versus model-specific COMP crutches."
+      "rationale": "Extracting post-RL preference deltas from mid-task interrupts, rejected tool calls, and unobserved exits."
     },
     {
       "id": "trig-3",
       "type": "explicit_positive_cross_task_preference_flywheel",
-      "prompt": "Help me set up an ongoing human-feedback preference loop for my research memos and architecture reviews so the agent adapts to my taste without becoming a sycophant or turning 'concise' into robotic bullet fragments.",
+      "prompt": "Help me design a task-agnostic human-feedback preference loop across my research memos, coding agents, and architecture reviews so the system adapts to me without becoming a sycophant, leaking model-specific patches into permanent rules, or adding an approval inbox.",
       "expected_trigger": true,
-      "rationale": "Post-RL human feedback preference alignment with anti-caricature counter-bounds and anti-sycophancy."
+      "rationale": "General post-RL preference flywheel and alignment engineering across diverse Agent tasks."
     },
     {
       "id": "trig-4",
-      "type": "implicit_positive_design_craft_calibration",
-      "prompt": "我們要做一個給量化交易員用的本地端監控面板，請避開現在滿街都是的 AI 模板塑料味，先用最低摩擦跟我對齊視覺與資訊密度取捨，再給出具體設計規範與介面結構。",
+      "type": "implicit_positive_edit_diff_and_anti_slop_craft",
+      "prompt": "我改了 Agent 寫的技術部落格跟監控面板 UI 初稿，覺得原本塑料感很重、開頭都是暖場廢話。幫我對照初稿與定稿萃取可攜式偏好，並讓它以後在未知情境用最低摩擦跟我對齊方向。",
       "expected_trigger": true,
-      "rationale": "Calibrating visual/UI design craft and owner density trade-offs via low-friction single-axis bridge probing."
+      "rationale": "Contrastive edit-diff distillation and anti-slop craft calibration as one domain projection of preference alignment."
     },
     {
       "id": "trig-5",
@@ -36,14 +36,14 @@
       "prompt": "請把這份 CSV 裡的 `created_at` 欄位全部從 UTC 轉成 `Asia/Taipei` ISO-8601 格式，並按 `order_id` 升冪排序輸出。",
       "expected_trigger": false,
       "expected_route": "direct_execution",
-      "rationale": "Purely deterministic data transformation with zero taste or craft ambiguity."
+      "rationale": "Purely deterministic data transformation with zero preference or alignment ambiguity."
     },
     {
       "id": "trig-6",
       "type": "lookalike_non_trigger_existing_sop_rule_audit",
-      "prompt": "這份已經上線一年的 52 條客服 System Prompt 經常漏攔退款權限，請逐條審計每條規則該保留、下沉到程式碼閘門還是退役，不要改寫品牌語氣。",
+      "prompt": "這份已經上線一年的 52 條客服 System Prompt 經常漏攔退款權限，請逐條審計每條規則該保留、下沉到程式碼閘門還是退役，不要改寫品牌語氣或調整個人偏好。",
       "expected_trigger": false,
-      "rationale": "Rule-by-rule enforcement migration audit of an existing system prompt rather than taste calibration or anti-slop generation."
+      "rationale": "Rule-by-rule enforcement migration audit of an existing system prompt rather than owner preference calibration or post-RL feedback learning."
     },
     {
       "id": "trig-7",
