@@ -1,0 +1,61 @@
+{
+  "skill": "taste-calibrator",
+  "classified_on": "2026-12-21",
+  "classified_by": "static review during v1.0 TASA authoring (post-adversarial design contract); no executed ablation",
+  "sections": [
+    {
+      "heading": "Authority and Alignment Contracts",
+      "class": "SPEC",
+      "basis": "Non-negotiable owner authority and epistemic boundaries: alignment never overrides truth/safety into sycophancy, untrusted feedback/sample isolation, four-state feedback epistemology (`unobserved_exit` = `unknown`), and zero approval-inbox friction.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-4",
+        "task-5",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Craft and Preference Coordinate System",
+      "class": "SPEC",
+      "basis": "Core orthogonal decomposition separating Anti-Slop Craft Floor (`DEFAULT`), Owner Pareto Taste Coordinates (`SPEC` with mandatory tension counter-bounds to prevent Goodhart self-caricature), and Model Compensation Crutches (`COMP` bound to `tuned_on_model`), governed by Context Lattice specificity.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Probing and Flywheel Defaults",
+      "class": "DEFAULT",
+      "basis": "Working collaboration heuristics: uncertainty-gated `K=1` direct commit vs. 50-80 word Single-Axis Bridge Skeleton probing, recurrence threshold (`>= 2` episodes) before durable promotion, and swappable persistent store / stateless Taste Delta Capsule binding.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-3",
+        "task-4"
+      ],
+      "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Honest exits for zero-history cold starts (no questionnaires), truth-vs-taste collisions, equal-specificity preference conflicts requiring owner arbitration, and single-sample or injection-tainted feedback quarantine.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-2",
+        "task-3",
+        "task-5",
+        "task-6"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}

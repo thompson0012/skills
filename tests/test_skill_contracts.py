@@ -29,6 +29,7 @@ SKILLS = (
     "knowledge-navigator",
     "plain-explainer",
     "deep-image-inspection",
+    "taste-calibrator",
 )
 VALIDATOR_PATH = ROOT / "harness" / "validate_skill.py"
 

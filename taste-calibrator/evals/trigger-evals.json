@@ -1,0 +1,64 @@
+{
+  "skill": "taste-calibrator",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_anti_slop_and_taste_alignment",
+      "prompt": "我每次讓 AI 幫忙寫技術文章跟產品文案都覺得有很重的『塑料感』，開頭一堆廢話、排比三段論。我想讓它學會我的寫作品味，又不想每次看兩三篇長文挑半天，幫我校準並產出這篇分散式快取踩坑文。",
+      "expected_trigger": true,
+      "rationale": "Eliminating AI slop while calibrating personal writing taste with low-friction probing."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_contrastive_edit_distillation",
+      "prompt": "這是我剛才把 Agent 產出的首頁 UI 規格與文案大改後的定稿，對照它原本給我的初稿，幫我從這次修改裡歸納出我的偏好規則，而且不要把針對目前模型愛亂加紫藍漸層的補丁綁死到以後更強的模型上。",
+      "expected_trigger": true,
+      "rationale": "Decomposing a human-vs-agent edit diff into scoped SPEC taste coordinates versus model-specific COMP crutches."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_cross_task_preference_flywheel",
+      "prompt": "Help me set up an ongoing human-feedback preference loop for my research memos and architecture reviews so the agent adapts to my taste without becoming a sycophant or turning 'concise' into robotic bullet fragments.",
+      "expected_trigger": true,
+      "rationale": "Post-RL human feedback preference alignment with anti-caricature counter-bounds and anti-sycophancy."
+    },
+    {
+      "id": "trig-4",
+      "type": "implicit_positive_design_craft_calibration",
+      "prompt": "我們要做一個給量化交易員用的本地端監控面板，請避開現在滿街都是的 AI 模板塑料味，先用最低摩擦跟我對齊視覺與資訊密度取捨，再給出具體設計規範與介面結構。",
+      "expected_trigger": true,
+      "rationale": "Calibrating visual/UI design craft and owner density trade-offs via low-friction single-axis bridge probing."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_deterministic_data_transform",
+      "prompt": "請把這份 CSV 裡的 `created_at` 欄位全部從 UTC 轉成 `Asia/Taipei` ISO-8601 格式，並按 `order_id` 升冪排序輸出。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Purely deterministic data transformation with zero taste or craft ambiguity."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_existing_sop_rule_audit",
+      "prompt": "這份已經上線一年的 52 條客服 System Prompt 經常漏攔退款權限，請逐條審計每條規則該保留、下沉到程式碼閘門還是退役，不要改寫品牌語氣。",
+      "expected_trigger": false,
+      "rationale": "Rule-by-rule enforcement migration audit of an existing system prompt rather than taste calibration or anti-slop generation."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_skill_bundle_packaging",
+      "prompt": "我已經把團隊的資料庫 migration 檢查步驟整理成筆記了，請幫我打包成符合開放標準的 Skill 目錄結構，補齊 frontmatter、provenance 與 trigger eval JSON。",
+      "expected_trigger": false,
+      "rationale": "Packaging an already-settled workflow into an Agent Skill bundle."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_settled_bugfix",
+      "prompt": "`internal/storage/sqlite.go` 第 142 行在 transaction rollback 時漏關 rows cursor 導致連線池卡死，請直接修好並補一個回歸單元測試。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Concrete bug fix with a settled root cause and deterministic verification."
+    }
+  ]
+}
