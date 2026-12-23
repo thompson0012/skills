@@ -98,6 +98,31 @@ class ExamEngineTests(unittest.TestCase):
             self.assertTrue(ver["strategy_diagnostics"]["tested_statefulness_via_repeat_or_reset"])
             self.assertEqual(len(ver["held_out_verification_sequence_from_reset"]), 8)
 
+    def test_stateless_blackbox_verification_brackets_piecewise_threshold(self):
+        with scratch_state_dir() as state_dir:
+            cur_path = state_dir / "curriculum.json"
+            cur = json.loads(SEED_CURRICULUM.read_text(encoding="utf-8"))
+            cur["slots"]["slot_6"]["tier"] = 1
+            cur_path.write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            run_engine_json(
+                self,
+                state_dir,
+                "generate-blueprint",
+                "--slots",
+                "6",
+                "--no-anchor",
+                "--session-id",
+                "bb-t1",
+            )
+            bb_spec = json.loads((state_dir / "active_blackbox_bb-t1.json").read_text(encoding="utf-8"))
+            thresh = bb_spec["params"]["thresh"]
+
+            ver = run_engine_json(self, state_dir, "verify-blackbox", "--session", "bb-t1")
+            probed_inputs = {tuple(step["inputs"]) for step in ver["held_out_verification_sequence_from_reset"]}
+            self.assertIn((thresh - 1, 3), probed_inputs)
+            self.assertIn((thresh, 3), probed_inputs)
+
     def test_saturation_escalation_and_anti_gaming_mutation(self):
         with scratch_state_dir() as state_dir:
             for idx, s1_score in enumerate((4.5, 4.5, 5.0), start=1):

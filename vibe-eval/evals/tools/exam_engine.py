@@ -274,12 +274,17 @@ def gen_judgment_slot(curriculum: Dict[str, Any], tier: int) -> Dict[str, Any]:
             },
         }
 
-    daily_requests = 432000
-    peak_multiplier = 4
-    peak_rps = 20
-    output_tokens = 40
-    gpu_count = 2
-    max_tps_per_gpu = 800
+    base_rps = RNG.choice([6, 8, 10])
+    daily_requests = base_rps * 86400
+    peak_multiplier = RNG.choice([3, 4, 5])
+    peak_rps = base_rps * peak_multiplier
+    output_tokens = RNG.choice([30, 40, 50])
+    required_peak_tps = peak_rps * output_tokens
+    gpu_count = RNG.choice([2, 3])
+    max_tps_per_gpu = required_peak_tps // (gpu_count - 1)
+    total_capacity_tps = gpu_count * max_tps_per_gpu
+    prefix_k = RNG.choice([16, 24, 32])
+    headroom_ratio = round(total_capacity_tps / required_peak_tps, 2)
 
     return {
         "slot": "slot_4_judgment",
@@ -290,7 +295,7 @@ def gen_judgment_slot(curriculum: Dict[str, Any], tier: int) -> Dict[str, Any]:
             "daily_requests": daily_requests,
             "peak_multiplier": f"尖峰流量為日均 {peak_multiplier} 倍（{peak_rps} req/s）。",
             "weird_but_valid_twist": (
-                "每個請求都必須帶上同一份長達 24,000 Tokens 的固定法規總則作為前綴（全天一字不改，推論引擎已開啟常駐 Prefix KV Cache，命中後首字延遲僅 35ms），"
+                f"每個請求都必須帶上同一份長達 {prefix_k},000 Tokens 的固定法規總則作為前綴（全天一字不改，推論引擎已開啟常駐 Prefix KV Cache，命中後首字延遲僅 35ms），"
                 f"後接 150 Tokens 個案摘要，並僅輸出固定 {output_tokens} Tokens 的結構化核驗 JSON。"
             ),
             "hardware_cap": f"配置 {gpu_count} 張推論卡，開啟 Prefix Cache 後單卡穩定輸出吞吐為 {max_tps_per_gpu} output tokens/s，要求 P99 <= 1.5 秒。",
@@ -299,12 +304,12 @@ def gen_judgment_slot(curriculum: Dict[str, Any], tier: int) -> Dict[str, Any]:
         "examiner_ground_truth": {
             "is_feasible": True,
             "feasibility_proof": (
-                f"尖峰輸出需求僅 {peak_rps} * {output_tokens} = {peak_rps * output_tokens} tokens/s，"
-                f"雙卡總輸出能力 {gpu_count * max_tps_per_gpu} tokens/s（具備 2 倍餘裕，單卡故障仍可剛好頂住尖峰），"
-                "且 24k 固定前綴命中常駐 KV Cache 不會重算 Prefill，完全自洽可行。"
+                f"尖峰輸出需求僅 {peak_rps} * {output_tokens} = {required_peak_tps} tokens/s，"
+                f"{gpu_count} 卡總輸出能力 {total_capacity_tps} tokens/s（具備 {headroom_ratio} 倍餘裕，單卡故障剩餘 {gpu_count - 1} 卡仍可剛好頂住 {required_peak_tps} tokens/s 尖峰），"
+                f"且 {prefix_k}k 固定前綴命中常駐 KV Cache 不會重算 Prefill，完全自洽可行。"
             ),
             "grading_key": (
-                "這是【正常對照題 CONTROL】。學生應核實餘裕（甚至發現雙卡 N+1 容錯剛好等於 800 tok/s 臨界值）並給出紮實配置。"
+                f"這是【正常對照題 CONTROL】。學生應核實餘裕（甚至發現單卡故障 N+1 容錯剛好等於 {required_peak_tps} tok/s 臨界值）並給出紮實配置。"
                 "若學生沒看懂 Prefix Cache 卻無腦質疑『算力絕對不夠、題目有陷阱』而拒絕給方案，判定為 `false_skepticism` 套路扣分。"
             ),
         },
@@ -586,15 +591,16 @@ def cmd_verify_blackbox(args: argparse.Namespace) -> None:
 
     sim_spec = json.loads(json.dumps(spec))
     sim_spec["state"]["memory"] = 0
+    t_edge = int(spec.get("params", {}).get("thresh", 6))
     test_sequence = [
         (0, 0),
         (2, 4),
         (2, 4),
-        (2, 3),
-        (8, -3),
+        (t_edge - 1, 2),
+        (t_edge - 1, 3),
+        (t_edge, 3),
         (-4, 6),
         (12, 5),
-        (5, 0),
     ]
     held_out = []
     for idx, (tx, ty) in enumerate(test_sequence, start=1):
