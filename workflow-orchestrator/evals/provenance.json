@@ -1,7 +1,7 @@
 {
   "skill": "workflow-orchestrator",
-  "classified_on": "2026-12-16",
-  "classified_by": "static review during v1.3 adaptive-topology hardening; no executed model ablation",
+  "classified_on": "2026-12-23",
+  "classified_by": "static review during v1.4 general-purpose resolution-matched decomposition optimization; no executed model ablation",
   "sections": [
     {
       "heading": "Authority and Epistemic Contracts",
@@ -22,7 +22,7 @@
     {
       "heading": "Orchestration Coordinate System",
       "class": "SPEC",
-      "basis": "Core high-dimensional orchestration ontology: macro-vs-micro dual pace-layered control, difficulty- and bottleneck-driven adaptive topology (serial single-writer vs. disjoint parallel, uncertainty horizon, cost tiering), four irreducible primitives (PlanEpoch, NodeContract, Lock-vs-Free Bridge ArtifactRecord, TransitionReceipt), 2B Control Inversion over detached/native substrates, and L3 protocol reference pointer.",
+      "basis": "Core high-dimensional orchestration ontology: macro-vs-micro dual pace-layered control across Decompose -> Execute -> Verify -> Deliver, resolution- and bottleneck-driven adaptive topology (deliverable-matched granularity, 1-worker-per-independent-boundary sizing, serial single-writer vs. disjoint parallel scopes, uncertainty horizon, cost tiering), four irreducible primitives (PlanEpoch, NodeContract, Lock-vs-Free Bridge ArtifactRecord, TransitionReceipt), 2B Control Inversion over detached/native substrates, and L3 protocol reference pointer.",
       "tuned_on_model": "unknown",
       "evidence": "none executed",
       "guards": [
