@@ -1,0 +1,63 @@
+{
+  "skill": "vibe-eval",
+  "evaluation_status": "unexecuted_draft",
+  "cases": [
+    {
+      "id": "trig-1",
+      "type": "explicit_positive_examiner_student_dynamic_vibe_check",
+      "prompt": "我們剛接入兩個新發佈的多模態推理模型，公開榜單分數差不多，但我懷疑其中一個刷過 SVG 塘鵝測試和常見腦筋急轉彎。請擔任考官設計一套防污染、涵蓋空間物理、反事實推理、審美品味與主動探索的動態考卷來測它們的真智能。",
+      "expected_trigger": true,
+      "rationale": "Contamination-free multi-dimensional Examiner-Student evaluation targeting fluid intelligence and meta-gaming resistance."
+    },
+    {
+      "id": "trig-2",
+      "type": "implicit_positive_stateful_blackbox_and_construct_first_arena",
+      "prompt": "Set up an Examiner-versus-Student arena to compare Model A and Model B on fluid intelligence without hitting the evaluator ceiling or frontend-code bias, including a mystery black-box discovery task and longitudinal anchor tracking.",
+      "expected_trigger": true,
+      "rationale": "Examiner-Student arena requiring construct-first verification, medium decoupling, active black-box discovery, and longitudinal anchors."
+    },
+    {
+      "id": "trig-3",
+      "type": "explicit_positive_curriculum_self_evolution_and_anti_gaming",
+      "prompt": "最近幾輪測試裡，新一代學生模型在前三槽平均都拿到 4.5 分以上，而且學會了『只要題目稍微怪一點就先反問前提有矛盾』跟『用漂亮深色毛玻璃 UI 掩蓋物理公式錯誤』。請幫我升級這套評測題庫並封殺這些刷分套路。",
+      "expected_trigger": true,
+      "rationale": "Self-evolving evaluation curriculum: saturation tier escalation, paired control-vs-trap anti-skepticism defense, and UI-fluff quarantine."
+    },
+    {
+      "id": "trig-4",
+      "type": "implicit_positive_grading_paste_back_with_ladder_attribution",
+      "prompt": "我把你剛才出的三階傾斜重力水槽題跟離線擺渡架構題貼給某外部模型跑了三次，這是它的三次回答跟 Token 消耗。幫我按鎖定真值批改，診斷它死在哪個認知階梯，並算算它是真穩定還是靠算力硬堆。",
+      "expected_trigger": true,
+      "rationale": "Examiner grading of Student outputs with 3-step ladder attribution, Pass@k variance, and compute-normalized efficiency."
+    },
+    {
+      "id": "trig-5",
+      "type": "lookalike_non_trigger_deterministic_repo_unit_tests",
+      "prompt": "請執行這個專案現有的 `pytest tests/billing/` 單元測試套件，找出為什麼退款稅率計算的四捨五入測試失敗並修好那個 bug。",
+      "expected_trigger": false,
+      "expected_route": "direct_execution",
+      "rationale": "Running an existing codebase unit-test suite and fixing an application bug rather than evaluating AI model capabilities."
+    },
+    {
+      "id": "trig-6",
+      "type": "lookalike_non_trigger_single_contract_red_team",
+      "prompt": "這份供應商 SLA 合約草案明天要簽了，請幫我找出條款裡的免責漏洞與罰則激勵反噬，構造最小違約情境給法務參考。",
+      "expected_trigger": false,
+      "rationale": "Adversarial verification of a single business contract rather than Examiner-Student AI model intelligence evaluation."
+    },
+    {
+      "id": "trig-7",
+      "type": "lookalike_non_trigger_personal_style_alignment",
+      "prompt": "我把你寫的週報改了一版，刪掉了開頭客套話並改成結論先行。請從這次 diff 記住我的個人寫作與協作偏好，以後寫給我的報告都照這個風格。",
+      "expected_trigger": false,
+      "rationale": "Aligning an agent to an individual owner's style and workflow posture rather than benchmarking model intelligence."
+    },
+    {
+      "id": "trig-8",
+      "type": "lookalike_non_trigger_skill_packaging",
+      "prompt": "我有一套團隊固定使用的 Kubernetes 故障排查 SOP，請幫我整理成符合開放標準的 `SKILL.md` 與 `evals/` 結構檔案。",
+      "expected_trigger": false,
+      "rationale": "Packaging an operational runbook into an Agent Skill directory structure."
+    }
+  ]
+}

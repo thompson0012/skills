@@ -5,3 +5,4 @@ tests/.tmp-*/
 .diagnostics/
 .sm*/
 harness/orchestrator/runs/
+*/evals/tools/state/

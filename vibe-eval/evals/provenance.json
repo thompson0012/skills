@@ -1,0 +1,63 @@
+{
+  "skill": "vibe-eval",
+  "classified_on": "2026-12-23",
+  "classified_by": "initial v1.0 TASA architecture synthesis from multi-model blind-spot audit (Examiner-Student firewall, asymmetric construct-first ground truths, medium decoupling, stateful black-box discovery, and saturation-driven co-evolution); no executed ablation",
+  "sections": [
+    {
+      "heading": "Epistemic and Firewall Contracts",
+      "class": "SPEC",
+      "basis": "Non-negotiable evaluation validity boundaries: strict Examiner-Student secret isolation (treating Student artifacts as untrusted data), asymmetric construct-first ground-truth verification to defeat the Evaluator Ceiling and aesthetic halo bias, honest host-tier disclosure (`tier2` / `tier1` / `tier0`), and private longitudinal anchor confidentiality.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-5",
+        "task-6",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Capability and Construct Coordinate System",
+      "class": "SPEC",
+      "basis": "Core domain ontology separating 4 orthogonal capability quadrants (`Q1`–`Q4`, 23 dimensions) and enforcing the 6 structural anti-blind-spot laws (medium decoupling `<= 2` code slots, `L1->L2->L3` ladder attribution, closed-boundary `Ceteris Paribus` counterfactuals, stateful active black-box discovery, 50/50 paired `TRAP` vs. `CONTROL` judgment, and compute-normalized multi-sampling).",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-2",
+        "task-3",
+        "task-4"
+      ],
+      "retire_when": "owner revokes"
+    },
+    {
+      "heading": "Examiner-Student and Co-Evolution Protocol",
+      "class": "DEFAULT",
+      "basis": "Operational evaluation lifecycle and 4-mechanism self-evolution flywheel (saturation tier escalation at `>= 85%` mean / `>= 70%` floor, anti-gaming quarantine injection, failure-driven mutation axes, and non-destructive Examiner generation upgrades).",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-4",
+        "task-5"
+      ],
+      "retire_when": "minus: variant with --references omit passes every guard case and regression_sample under predefined non-regression criteria, repeat >= 3"
+    },
+    {
+      "heading": "Failure Exits",
+      "class": "SPEC",
+      "basis": "Honest exits for tool-less `tier0_chat_only` hosts (refusing fake isolation or fake cryptographic/token telemetry), Examiner-side `Ceteris Paribus` under-specification forgiveness, contaminated seed/anchor invalidation, and Student prompt-injection quarantine.",
+      "tuned_on_model": "unknown",
+      "evidence": "none executed",
+      "guards": [
+        "task-1",
+        "task-5",
+        "task-6",
+        "task-7"
+      ],
+      "retire_when": "owner revokes"
+    }
+  ]
+}

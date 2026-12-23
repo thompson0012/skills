@@ -31,6 +31,7 @@ Skill 內文只保留「超級智慧光靠推論也推導不出來」的四個�
 | [prompt-translator/](prompt-translator/) | 以「四層執行堆疊 × 領域詞彙升維 × 五階段端到端生命週期」框架，將模糊需求編譯為高解析度、極簡且可隨模型升級自動受益的 Prompt、System Prompt、Agent 規範與 Sub-agent 委派簡報，分離 `SPEC / DEFAULT / COMP` 並依風險分級配置控制邊界。 | 純文字無 Shell（連網為可選） |
 | [skill-architect/](skill-architect/) | 以雙重擴展軸（減法步速分層 × 高維度座標系）與端到端 Skill 生命週期設計、重構與評估獨立無 Shell 的 Agent Skill（L1/L2/L3、開放格式綁定、含 `guards`/`retire_when` 的 provenance 與升級消融解讀）。 | 純文字無 Shell |
 | [taste-calibrator/](taste-calibrator/) | 跨任務人類偏好對齊與後強化學習（Post-RL）校準工程框架（涵蓋寫程式、維運、研究、規劃、溝通、寫作與設計）：正交分離「擁有者偏好座標向量（`SPEC` 含自主度／風險／詳略／坦率反駁／美學與張力反邊界）／共享領域底線（`DEFAULT`，含內容反 Slop 投影）／模型與執行期癖好補丁（`COMP` 涵蓋行為與表面癖好）」，結合自然行為訊號分類（`unobserved_exit = unknown`）、低摩擦單軸探測、跨領域升級（≥3 域）、Holdout 防漫畫化與「對齊 ≠ 討好」底線。 | 純文字無 Shell（可選對接持久偏好記憶） |
+| [vibe-eval/](vibe-eval/) | 考官—學生自進化真智能評測框架（Vibe Check 2.0）：橫跨四大象限 23 維能力圖譜，強制考官／學生資訊防火牆、非對稱「先構造真值後出題」（破除考官天花板與美學光環偏見）、載體解耦（≤2 程式碼槽位）、L1→L2→L3 階梯斷點歸因、50/50 成對陷阱與正常對照題（防假懷疑套路）、帶隱藏狀態的黑盒主動科學探索、80/20 動態新題與私密縱向錨點雙軌制，以及飽和自動升階與元套路隔離自進化閉環。 | 純文字無 Shell（可選搭配 `vibe-eval/evals/tools/exam_engine.py`） |
 | [workflow-orchestrator/](workflow-orchestrator/) | 跨 Agent 動態多技能工作流編排框架（2B 控制反轉）：依任務難度、不確定性視界與算力分層動態編譯粗粒度依賴圖（單寫者串並行、Lock-vs-Free 橋接產物、廉價探針優先），分離 `execution / standing / commit` 正交狀態軸、支援乾淨上下文編譯、有界修訂迴圈、雜湊鎖定單調預算重規劃與誠實能力分級降級；可選搭配外部確定性狀態機微核心與背景執行器。 | 純文字無 Shell（可選搭配 `harness/orchestrator/`） |
 
 ## 倉庫拓樸
